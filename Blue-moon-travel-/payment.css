@@ -1,0 +1,558 @@
+/* ============================================================
+   payment.css — BlueMoon Travels  |  Secure Checkout modal
+   Fixes: translucent bg, viewport clipping, icon overlap,
+          close-btn contrast, cramped spacing, button clipping.
+   ============================================================ */
+
+/* ── Tokens ── */
+:root {
+  --pm-midnight : #0F172A;
+  --pm-navy     : #071B33;
+  --pm-royal    : #174F83;
+  --pm-gold     : #C9A24B;
+  --pm-gold-lt  : #DDB96E;
+  --pm-green    : #059669;
+  --pm-surface  : #FFFFFF;
+  --pm-panel    : #F8FAFC;
+  --pm-border   : #E2E8F0;
+  --pm-muted    : #64748B;
+  --pm-error    : #DC2626;
+  --pm-success  : #059669;
+  --pm-shadow   : 0 24px 64px rgba(15,23,42,0.22), 0 4px 16px rgba(15,23,42,0.10);
+}
+
+/* ── Page base ── */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: transparent;
+  color: var(--pm-midnight);
+}
+
+/* ── Page backdrop ── */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 27, 51, 0.70);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  padding: 20px 16px;
+  /* Ensure the whole area scrolls if card is very tall on tiny screens */
+  overflow-y: auto;
+}
+
+/* ── Modal card ── */
+.modal-content {
+  background: var(--pm-surface);          /* solid white — no translucency */
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px;
+  box-shadow: var(--pm-shadow);
+  position: relative;
+  overflow: hidden;                        /* clip internal elements */
+  border: 1px solid var(--pm-border);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;                        /* never taller than viewport */
+  animation: pmSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pmSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Scrollable body ── */
+#mpesaMainContent {
+  overflow-y: auto;
+  flex: 1;
+  /* smooth momentum scroll on iOS */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ── Sticky modal top bar ── */
+.pm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--pm-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--pm-border);
+}
+.pm-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mpesa-logo {
+  height: 28px;
+  display: block;
+}
+.pm-topbar-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pm-midnight);
+  margin: 0;
+}
+
+/* ── Close button — always visible, high-contrast ── */
+.modal-close-icon,
+.pm-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pm-border);
+  background: var(--pm-panel);
+  color: var(--pm-midnight);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.15s;
+  line-height: 1;
+}
+.modal-close-icon:hover,
+.pm-close-btn:hover {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+  transform: scale(1.08);
+}
+
+/* Old absolute close — override to be sticky-bar-aware */
+.modal-close-icon {
+  position: static;    /* removed absolute — now lives in .pm-topbar */
+}
+
+/* ── Summary card ── */
+.booking-summary { padding: 16px 20px 0; }
+
+.summary-card {
+  background: var(--pm-panel);
+  border-radius: 14px;
+  border: 1px solid var(--pm-border);
+  padding: 16px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.summary-item.full { grid-column: 1 / -1; }
+
+.summary-item label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pm-muted);
+  margin-bottom: 3px;
+  font-family: 'Poppins', sans-serif;
+}
+.summary-item span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pm-midnight);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Divider + total row */
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pm-border);
+}
+.total-row label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pm-muted);
+  font-family: 'Poppins', sans-serif;
+}
+.total-amount {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pm-gold);
+  letter-spacing: -0.02em;
+}
+
+/* ── Payment method tab bar ── */
+.payment-method-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px 20px 8px;
+}
+.payment-method-tab {
+  flex: 1 1 auto;
+  min-width: 80px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--pm-border);
+  background: transparent;
+  color: var(--pm-midnight);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.payment-method-tab:hover {
+  border-color: var(--pm-gold);
+  color: var(--pm-gold);
+  background: rgba(201,162,75,0.05);
+}
+.payment-method-tab.active {
+  background: var(--pm-midnight);
+  color: #fff;
+  border-color: var(--pm-midnight);
+  box-shadow: 0 4px 14px rgba(15,23,42,0.18);
+}
+
+/* ── Payment panels ── */
+.payment-method-panel { display: none; }
+.payment-method-panel.active { display: block; }
+
+/* panel wrapper padding */
+.form-area {
+  padding: 8px 20px 20px;
+}
+
+/* Panel visual header (method label row) */
+.panel-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: var(--pm-panel);
+  border: 1px solid var(--pm-border);
+}
+.panel-title {
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--pm-midnight);
+  font-family: 'Poppins', sans-serif;
+}
+.panel-sub {
+  font-size: 0.75rem;
+  color: var(--pm-muted);
+}
+
+/* Card visual (dark preview strip) */
+.card-visual {
+  background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  color: #fff;
+}
+.card-brand  { font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; }
+.card-number {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 2px;
+  opacity: 0.9;
+}
+.card-note {
+  font-size: 11px;
+  color: var(--pm-muted);
+  margin-bottom: 10px;
+}
+
+/* ── Form controls ── */
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pm-midnight);
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 6px;
+}
+
+/* inputs used directly (non-wrapper) */
+.form-group input,
+.form-group select,
+.payment-method-panel .form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1.5px solid var(--pm-border);
+  border-radius: 10px;
+  font-size: 0.925rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--pm-midnight);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--pm-gold);
+  box-shadow: 0 0 0 3px rgba(201,162,75,0.15);
+}
+.form-group input::placeholder { color: #94A3B8; }
+
+/* ── M-Pesa icon input — FIXED icon overlap ── */
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pm-muted);
+  font-size: 0.85rem;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Key fix: left-pad input so text never hides behind icon */
+.input-wrapper input {
+  padding-left: 40px;
+}
+.input-wrapper input:focus {
+  border-color: var(--pm-gold);
+  box-shadow: 0 0 0 3px rgba(201,162,75,0.15);
+}
+.input-wrapper input::placeholder { color: #94A3B8; }
+
+/* Card number monospace */
+.card-number-input {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 2px;
+}
+
+/* Two-col row (expiry + cvv) */
+.form-row { display: flex; gap: 10px; }
+.form-group.half { flex: 1; }
+
+.input-hint {
+  font-size: 11px;
+  color: var(--pm-muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* ── Security badge ── */
+.security-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  background: rgba(5,150,105,0.05);
+  border: 1px solid rgba(5,150,105,0.15);
+  border-radius: 10px;
+  font-size: 11px;
+  color: #374151;
+  line-height: 1.5;
+}
+.security-badge i { color: var(--pm-green); font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ── Payment status ── */
+.payment-status {
+  display: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 0 20px 12px;
+}
+.payment-status.success { color: var(--pm-success); background: rgba(5,150,105,0.08); border: 1px solid rgba(5,150,105,0.2); }
+.payment-status.error   { color: var(--pm-error);   background: rgba(220,38,38,0.07);  border: 1px solid rgba(220,38,38,0.2); }
+
+/* ── STICKY PAY BUTTON FOOTER ── */
+/* This is the key fix for the button being clipped off-screen */
+.pm-action-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background: var(--pm-surface);
+  border-top: 1px solid var(--pm-border);
+  padding: 16px 20px;
+}
+
+.mpesa-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 12px;
+  border: none;
+  background: var(--pm-midnight);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  min-height: 52px;
+}
+.mpesa-btn:hover {
+  background: var(--pm-gold);
+  color: var(--pm-midnight);
+  box-shadow: 0 6px 20px rgba(201,162,75,0.4);
+  transform: translateY(-1px);
+}
+.mpesa-btn:active  { transform: translateY(0); }
+.mpesa-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading spinner inside button */
+.mpesa-btn .btn-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: pmSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+.mpesa-btn.loading .btn-spinner { display: block; }
+.mpesa-btn.loading .btn-label   { opacity: 0.7; }
+
+@keyframes pmSpin { to { transform: rotate(360deg); } }
+
+/* ── Loader overlay (M-Pesa STK waiting screen) ── */
+.payment-loader-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.97);
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 32px 24px;
+}
+.loader-visual {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.spinner-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #E2E8F0;
+  border-top-color: var(--pm-gold);
+  animation: pmSpin 1s linear infinite;
+}
+.loader-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.3rem;
+  color: var(--pm-midnight);
+}
+.status-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pm-midnight);
+  margin: 0;
+}
+.instruction-text {
+  font-size: 0.85rem;
+  color: var(--pm-muted);
+  max-width: 260px;
+  line-height: 1.6;
+  margin: 0;
+}
+.loader-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--pm-muted);
+}
+.loader-footer i { color: var(--pm-gold); }
+
+/* ── header helper (page header .container override) ── */
+.container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  height: 100%;
+}
+.logo-img { height: 40px; width: 40px; border-radius: 50%; object-fit: cover; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  .modal { padding: 12px 10px; }
+  .modal-content { border-radius: 16px; max-height: 94vh; }
+  .pm-topbar { padding: 12px 14px 10px; }
+  .booking-summary { padding: 12px 14px 0; }
+  .payment-method-selector { padding: 12px 14px 6px; gap: 6px; }
+  .form-area { padding: 6px 14px 16px; }
+  .pm-action-footer { padding: 12px 14px; }
+  .payment-method-tab { font-size: 0.72rem; padding: 8px 8px; }
+  .total-amount { font-size: 1.3rem; }
+  .form-row { flex-direction: column; gap: 0; }
+}
+
+@media (max-width: 380px) {
+  .payment-method-selector { gap: 4px; }
+  .payment-method-tab { min-width: 60px; font-size: 0.68rem; }
+}

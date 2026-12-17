@@ -1,0 +1,7 @@
+# Core engine and tests use only the Python standard library.
+# API layer (app/api.py) needs:
+fastapi>=0.110
+pydantic>=2.5
+uvicorn>=0.27
+httpx>=0.27
+python-dotenv>=1.0

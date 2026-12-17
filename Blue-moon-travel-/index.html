@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueMoon Travels — Crafted Travel Experiences</title>
+  <meta name="description" content="BlueMoon Travels crafts personalized travel experiences across the world's most breathtaking destinations. Safaris, beaches, cities and beyond.">
+  <meta name="google-site-verification" content="IHbVhX64nBvwzqzZD-E05PyM7y4cwMooFtV75S6rLts">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/images/favicon/site.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GDJV6XQJ4Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GDJV6XQJ4Y');
+</script>
+
+<body>
+
+  <!-- ============================================================
+       PRELOADER
+  ============================================================ -->
+  <div id="bm-preloader" class="preloader" role="status" aria-label="Loading BlueMoon Travels" aria-live="polite">
+    <div class="preloader-inner">
+      <!-- Moon SVG -->
+      <div class="preloader-moon-wrap">
+        <svg class="preloader-moon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Orbital ring -->
+          <ellipse class="orbit-ring" cx="60" cy="60" rx="52" ry="52" fill="none" stroke="rgba(197,208,220,0.18)" stroke-width="1"/>
+          <ellipse class="orbit-ring orbit-ring--2" cx="60" cy="60" rx="44" ry="44" fill="none" stroke="rgba(23,79,131,0.22)" stroke-width="0.8"/>
+          <!-- Moon crescent -->
+          <circle cx="60" cy="60" r="26" fill="#174F83"/>
+          <circle cx="72" cy="52" r="22" fill="#071B33"/>
+          <!-- Star dots -->
+          <circle class="star-dot" cx="20" cy="30" r="1.5" fill="#C9A45C"/>
+          <circle class="star-dot" cx="95" cy="22" r="1" fill="#C5D0DC"/>
+          <circle class="star-dot" cx="105" cy="80" r="1.5" fill="#C9A45C"/>
+          <circle class="star-dot" cx="15" cy="88" r="1" fill="#C5D0DC"/>
+          <circle class="star-dot" cx="50" cy="10" r="1.2" fill="#C5D0DC"/>
+          <circle class="star-dot" cx="88" cy="105" r="1.2" fill="#C9A45C"/>
+        </svg>
+        <!-- Orbital light sweep -->
+        <div class="orbit-sweep" aria-hidden="true"></div>
+      </div>
+
+      <div class="preloader-brand">
+        <span class="preloader-brand-text">BLUE MOON</span>
+        <strong class="preloader-brand-accent">TRAVELS</strong>
+      </div>
+      <p class="preloader-tagline">Preparing your next adventure&hellip;</p>
+
+      <!-- Progress bar -->
+      <div class="preloader-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="preloader-progress-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       HEADER & NAVIGATION
+  ============================================================ -->
+  <header class="site-header" id="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="#home" class="header-logo" aria-label="BlueMoon Travels — go to homepage">
+        <img src="assets/images/favicon/android-chrome-192x192.png" alt="BlueMoon Travels logo" class="logo-image">
+        <span class="logo-wordmark">BlueMoon<strong>Travels</strong></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="navbar" id="navbar" aria-label="Main navigation">
+        <a href="#home"         class="nav-link" data-section="home">Home</a>
+        <a href="#about"        class="nav-link" data-section="about">About</a>
+        <a href="#services"     class="nav-link" data-section="services">Services</a>
+        <a href="#destinations" class="nav-link" data-section="destinations">Destinations</a>
+        <a href="#packages"     class="nav-link" data-section="packages">Packages</a>
+        <a href="#gallery"      class="nav-link" data-section="gallery">Gallery</a>
+        <a href="#contact"      class="nav-link" data-section="contact">Contact</a>
+        <a href="booking.html"  class="nav-link nav-cta" aria-label="Book your journey now">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book Now
+        </a>
+      </nav>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger-menu" id="hamburger-menu"
+              aria-controls="navbar"
+              aria-expanded="false"
+              aria-label="Open navigation menu"
+              type="button">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         HERO — cinematic video background
+    ============================================================ -->
+    <section id="home" class="hero-section" aria-label="Welcome to BlueMoon Travels">
+
+      <video
+        class="hero-video"
+        id="myVideo"
+        autoplay muted loop playsinline
+        poster="assets/images/background.jpg"
+        aria-hidden="true">
+        <source src="introBG.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <span class="hero-eyebrow fade-up" aria-hidden="true">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>&nbsp; Premium International Travel
+        </span>
+        <h1 class="hero-headline fade-up delay-1">
+          Discover the World<br>
+          <span class="headline-accent">Your Way</span>
+        </h1>
+        <p class="hero-subtext fade-up delay-2">
+          Personalized journeys crafted for the discerning traveller. From East African safaris to European landmarks — every trip, flawlessly tailored.
+        </p>
+        <div class="hero-buttons fade-up delay-3">
+          <a href="#destinations" class="btn btn-gold">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Destinations
+          </a>
+          <a href="#packages" class="btn btn-outline">
+            <i class="fa-solid fa-suitcase" aria-hidden="true"></i> Discover Packages
+          </a>
+        </div>
+      </div>
+
+      <a href="#about" class="hero-scroll-indicator" aria-label="Scroll down">
+        <span class="scroll-label">Discover</span>
+        <span class="scroll-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+      </a>
+
+    </section>
+
+
+    <!-- ============================================================
+         STATS BAR
+    ============================================================ -->
+    <div class="stats-bar" aria-label="Company highlights">
+      <div class="stats-inner">
+        <div class="stat-item fade-up">
+          <span class="stat-number">500<span class="stat-plus">+</span></span>
+          <span class="stat-label">Journeys Crafted</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item fade-up delay-1">
+          <span class="stat-number">40<span class="stat-plus">+</span></span>
+          <span class="stat-label">Destinations</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item fade-up delay-2">
+          <span class="stat-number">98<span class="stat-plus">%</span></span>
+          <span class="stat-label">Client Satisfaction</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item fade-up delay-3">
+          <span class="stat-number">3<span class="stat-plus">+</span></span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         ABOUT
+    ============================================================ -->
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="section-inner about-inner">
+
+        <div class="about-image-col fade-up">
+          <div class="about-image-stack">
+            <img src="assets/images/Kenya+Safari+Intl.jpg"
+                 alt="Travellers on a Kenya safari game drive at sunset"
+                 class="about-img-main" loading="lazy">
+            <img src="assets/images/Family.jpg"
+                 alt="Happy family enjoying a BlueMoon Travels tour"
+                 class="about-img-accent" loading="lazy">
+            <div class="about-badge fade-up delay-2">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+              <span>Trusted Since 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text-col">
+          <span class="section-eyebrow fade-up">Who We Are</span>
+          <h2 id="about-heading" class="section-title fade-up delay-1">
+            Travel Designed<br>Around You
+          </h2>
+          <p class="about-lead fade-up delay-2">
+            At BlueMoon Travels, we believe every trip should be as unique as the person taking it.
+          </p>
+          <p class="fade-up delay-3">
+            Our team of experienced travel specialists crafts personalized adventures that connect you with the world's most breathtaking landscapes and richest cultures. From the first enquiry to the moment you return home, we handle every detail — so you can focus entirely on the experience.
+          </p>
+          <div class="about-highlights fade-up delay-3">
+            <div class="highlight-item">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Fully licensed &amp; insured</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+              <span>24/7 on-trip support</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+              <span>Responsible tourism</span>
+            </div>
+          </div>
+          <a href="booking.html" class="btn btn-primary fade-up delay-3">
+            Start Planning <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SERVICES
+    ============================================================ -->
+    <section id="services" class="section services-section" aria-labelledby="services-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-eyebrow fade-up">What We Offer</span>
+          <h2 id="services-heading" class="section-title centered fade-up delay-1">Our Travel Services</h2>
+          <p class="section-subtitle fade-up delay-2">From adventure to luxury, every service is built around your vision of the perfect journey.</p>
+        </div>
+
+        <ul class="services-grid" role="list">
+          <li class="service-card fade-up" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+            <h3 class="service-title">Custom Travel Planning</h3>
+            <p class="service-desc">Your itinerary, built from scratch. We listen, then design a journey that fits your style, timeline, and budget.</p>
+          </li>
+          <li class="service-card fade-up delay-1" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
+            <h3 class="service-title">Group Tours &amp; Expeditions</h3>
+            <p class="service-desc">Travel with like-minded explorers. Expert local knowledge combined with the energy of shared adventure.</p>
+          </li>
+          <li class="service-card fade-up delay-2" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true"><i class="fa-solid fa-person-hiking"></i></div>
+            <h3 class="service-title">Adventure &amp; Wilderness</h3>
+            <p class="service-desc">Summit peaks, traverse savannahs, navigate river valleys. For travellers who want to go further.</p>
+          </li>
+          <li class="service-card fade-up delay-1" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <h3 class="service-title">Luxury &amp; Honeymoon Escapes</h3>
+            <p class="service-desc">Private villas, exclusive lodges, intimate dining — every detail considered for your most special moments.</p>
+          </li>
+          <li class="service-card fade-up delay-2" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
+            <h3 class="service-title">Eco-Friendly &amp; Sustainable Tours</h3>
+            <p class="service-desc">Travel with purpose. We partner with community-based operators and conservation projects.</p>
+          </li>
+          <li class="service-card fade-up delay-3" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true"><i class="fa-solid fa-children"></i></div>
+            <h3 class="service-title">Family Travel</h3>
+            <p class="service-desc">Age-appropriate activities, comfortable pacing, and spaces that keep everyone engaged and delighted.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         FEATURED DESTINATIONS
+    ============================================================ -->
+    <section id="destinations" class="section destinations-section" aria-labelledby="destinations-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-eyebrow fade-up">Where to Go</span>
+          <h2 id="destinations-heading" class="section-title centered fade-up delay-1">Featured Destinations</h2>
+          <p class="section-subtitle fade-up delay-2">A curated selection from our portfolio. Every destination comes with expert guidance and a fully personalised itinerary.</p>
+        </div>
+
+        <div class="destination-grid">
+
+          <article class="destination-card fade-up" aria-label="Destination: Maasai Mara Safari">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Maasai+Mara.jpg"
+                   alt="Wildebeest migration crossing a river in the Maasai Mara, Kenya"
+                   loading="lazy">
+              <span class="dest-badge dest-badge--signature">Signature</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kenya, East Africa</div>
+              <h3 class="dest-title">Maasai Mara Safari</h3>
+              <div class="dest-stars" aria-label="4.9 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.9</span><span class="dest-reviews">(312)</span>
+              </div>
+              <p class="dest-desc">Witness the Great Migration, track the Big Five at dawn, and sleep beneath a sky full of stars.</p>
+              <a href="booking.html?dest=maasai-mara" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up delay-1" aria-label="Destination: Diani Beach">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Diani+Beach.jpg"
+                   alt="Pristine white-sand beach at Diani, Kenya"
+                   loading="lazy">
+              <span class="dest-badge dest-badge--popular">Popular</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Mombasa, Kenya</div>
+              <h3 class="dest-title">Diani Beach</h3>
+              <div class="dest-stars" aria-label="4.7 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.7</span><span class="dest-reviews">(198)</span>
+              </div>
+              <p class="dest-desc">Golden sands, crystal-clear waters, and the sound of gentle waves. A perfect coastal escape.</p>
+              <a href="booking.html?dest=diani-beach" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up delay-2" aria-label="Destination: Mount Kenya">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Mt+Kenya.jpg"
+                   alt="Snow-capped peak of Mount Kenya with alpine landscape"
+                   loading="lazy">
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Central Kenya</div>
+              <h3 class="dest-title">Mount Kenya Trek</h3>
+              <div class="dest-stars" aria-label="4.8 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.8</span><span class="dest-reviews">(143)</span>
+              </div>
+              <p class="dest-desc">Summit Africa's second highest peak through dramatic moorlands, glaciers and rare wildlife.</p>
+              <a href="booking.html?dest=mount-kenya" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up" aria-label="Destination: Amboseli">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Amboseli.jpg"
+                   alt="Elephants at Amboseli National Park with Kilimanjaro backdrop"
+                   loading="lazy">
+              <span class="dest-badge dest-badge--new">New</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Amboseli, Kenya</div>
+              <h3 class="dest-title">Amboseli National Park</h3>
+              <div class="dest-stars" aria-label="4.6 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.6</span><span class="dest-reviews">(87)</span>
+              </div>
+              <p class="dest-desc">Iconic elephant herds framed by the majestic silhouette of Kilimanjaro at dawn.</p>
+              <a href="booking.html?dest=amboseli" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up delay-1" aria-label="Destination: Paris Trip">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Paris+Trip.jpg"
+                   alt="Eiffel Tower at sunset in Paris, France"
+                   loading="lazy">
+              <span class="dest-badge dest-badge--intl">International</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Paris, France</div>
+              <h3 class="dest-title">Paris Escape</h3>
+              <div class="dest-stars" aria-label="4.9 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.9</span><span class="dest-reviews">(238)</span>
+              </div>
+              <p class="dest-desc">Art, architecture, cuisine, and romance. Paris is a city that gives more with every visit.</p>
+              <a href="booking.html?dest=paris" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up delay-2" aria-label="Destination: Historical Rome">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Historical+Rome.jpg"
+                   alt="Ancient Roman Colosseum at golden hour"
+                   loading="lazy">
+              <span class="dest-badge dest-badge--intl">International</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Rome, Italy</div>
+              <h3 class="dest-title">Historical Rome</h3>
+              <div class="dest-stars" aria-label="4.8 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.8</span><span class="dest-reviews">(176)</span>
+              </div>
+              <p class="dest-desc">Walk through millennia of history — the Colosseum, Vatican, and cobblestone streets await.</p>
+              <a href="booking.html?dest=rome" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up delay-1" aria-label="Destination: Luxury Cruise">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Luxury+Cruise.jpg"
+                   alt="Luxury cruise ship on calm Mediterranean waters"
+                   loading="lazy">
+              <span class="dest-badge dest-badge--signature">Luxury</span>
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Mediterranean</div>
+              <h3 class="dest-title">Mediterranean Cruise</h3>
+              <div class="dest-stars" aria-label="4.7 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.7</span><span class="dest-reviews">(201)</span>
+              </div>
+              <p class="dest-desc">Ten days of island-hopping, fine dining, and oceanfront luxury aboard a premier cruise liner.</p>
+              <a href="booking.html?dest=mediterranean-cruise" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="destination-card fade-up delay-2" aria-label="Destination: Nairobi City">
+            <div class="dest-image-wrap">
+              <img src="assets/images/Nairobi+City.jpg"
+                   alt="Nairobi city skyline at dusk with modern skyscrapers"
+                   loading="lazy">
+            </div>
+            <div class="dest-body">
+              <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Nairobi, Kenya</div>
+              <h3 class="dest-title">Nairobi City Experience</h3>
+              <div class="dest-stars" aria-label="4.5 out of 5 stars">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                <span>4.5</span><span class="dest-reviews">(94)</span>
+              </div>
+              <p class="dest-desc">From Nairobi National Park to Carnivore dining — Africa's most cosmopolitan capital surprises every visitor.</p>
+              <a href="booking.html?dest=nairobi" class="btn btn-dest">
+                Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TRAVEL PACKAGES
+    ============================================================ -->
+    <section id="packages" class="section packages-section" aria-labelledby="packages-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-eyebrow fade-up">Ready-Made Adventures</span>
+          <h2 id="packages-heading" class="section-title centered fade-up delay-1">Popular Travel Packages</h2>
+          <p class="section-subtitle fade-up delay-2">Handcrafted packages that balance cost, comfort and extraordinary experiences.</p>
+        </div>
+
+        <div class="packages-grid">
+
+          <article class="package-card package-card--featured fade-up" aria-label="Package: Maasai Mara Safari — 3 Days">
+            <div class="package-image-wrap">
+              <img src="assets/images/Maasai+Mara.jpg" alt="Maasai Mara game drive at sunrise" loading="lazy">
+              <span class="package-featured-label">Most Popular</span>
+            </div>
+            <div class="package-body">
+              <div class="package-meta">
+                <span class="package-duration"><i class="fa-solid fa-clock" aria-hidden="true"></i> 3 Days</span>
+                <span class="package-category"><i class="fa-solid fa-paw" aria-hidden="true"></i> Wildlife</span>
+              </div>
+              <h3 class="package-title">Maasai Mara Safari</h3>
+              <p class="package-desc">Three thrilling days in the world's greatest wildlife reserve with morning and evening game drives.</p>
+              <ul class="package-includes" aria-label="Package includes">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Three guided game drives</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Luxury tented camp accommodation</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Maasai village cultural tour</li>
+              </ul>
+              <div class="package-footer">
+                <div class="package-price">
+                  <span class="price-from">From</span>
+                  <span class="price-value">KES 75,000</span>
+                  <span class="price-per">/ person</span>
+                </div>
+                <a href="booking.html?dest=maasai-mara" class="btn btn-primary package-btn">
+                  Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="package-card fade-up delay-1" aria-label="Package: Diani Beach Retreat — 4 Days">
+            <div class="package-image-wrap">
+              <img src="assets/images/Beach+Relaxation.jpg" alt="Beach relaxation at Diani" loading="lazy">
+            </div>
+            <div class="package-body">
+              <div class="package-meta">
+                <span class="package-duration"><i class="fa-solid fa-clock" aria-hidden="true"></i> 4 Days</span>
+                <span class="package-category"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i> Beach</span>
+              </div>
+              <h3 class="package-title">Diani Beach Retreat</h3>
+              <p class="package-desc">Pristine shores, snorkelling adventures and sunset beach dinners on Kenya's finest coast.</p>
+              <ul class="package-includes" aria-label="Package includes">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Oceanfront resort stay</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Snorkelling excursion</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Sunset beach dinner</li>
+              </ul>
+              <div class="package-footer">
+                <div class="package-price">
+                  <span class="price-from">From</span>
+                  <span class="price-value">KES 54,000</span>
+                  <span class="price-per">/ person</span>
+                </div>
+                <a href="booking.html?dest=diani-beach" class="btn btn-primary package-btn">
+                  Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="package-card fade-up delay-2" aria-label="Package: Mount Kenya Trek — 5 Days">
+            <div class="package-image-wrap">
+              <img src="assets/images/Mountain+Trek.jpg" alt="Mountain trekking with stunning views" loading="lazy">
+            </div>
+            <div class="package-body">
+              <div class="package-meta">
+                <span class="package-duration"><i class="fa-solid fa-clock" aria-hidden="true"></i> 5 Days</span>
+                <span class="package-category"><i class="fa-solid fa-mountain" aria-hidden="true"></i> Adventure</span>
+              </div>
+              <h3 class="package-title">Mount Kenya Trek</h3>
+              <p class="package-desc">A five-day guided high-altitude trek through dramatic moorlands, glacial valleys and alpine peaks.</p>
+              <ul class="package-includes" aria-label="Package includes">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Certified mountain guides</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> All camping equipment</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Wildlife spotting opportunities</li>
+              </ul>
+              <div class="package-footer">
+                <div class="package-price">
+                  <span class="price-from">From</span>
+                  <span class="price-value">KES 68,000</span>
+                  <span class="price-per">/ person</span>
+                </div>
+                <a href="booking.html?dest=mount-kenya" class="btn btn-primary package-btn">
+                  Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="package-card fade-up delay-1" aria-label="Package: Paris Escape — 5 Days">
+            <div class="package-image-wrap">
+              <img src="assets/images/Paris+Trip.jpg" alt="Paris Eiffel Tower at sunset" loading="lazy">
+              <span class="package-featured-label package-featured-label--intl">International</span>
+            </div>
+            <div class="package-body">
+              <div class="package-meta">
+                <span class="package-duration"><i class="fa-solid fa-clock" aria-hidden="true"></i> 5 Days</span>
+                <span class="package-category"><i class="fa-solid fa-city" aria-hidden="true"></i> City</span>
+              </div>
+              <h3 class="package-title">Paris Escape</h3>
+              <p class="package-desc">Five nights in the city of light — Eiffel Tower, Seine cruise, art museums and world-class cuisine.</p>
+              <ul class="package-includes" aria-label="Package includes">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Boutique hotel accommodation</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Seine river cruise</li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> Culinary walking tour</li>
+              </ul>
+              <div class="package-footer">
+                <div class="package-price">
+                  <span class="price-from">From</span>
+                  <span class="price-value">USD 2,299</span>
+                  <span class="price-per">/ person</span>
+                </div>
+                <a href="booking.html?dest=paris" class="btn btn-primary package-btn">
+                  Book Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="packages-cta fade-up">
+          <p>Looking for something specific? Our specialists will design a package just for you.</p>
+          <a href="booking.html" class="btn btn-outline-navy">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Build a Custom Package
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         WHY CHOOSE US
+    ============================================================ -->
+    <section id="why-us" class="section why-section" aria-labelledby="why-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-eyebrow fade-up">Why BlueMoon Travels</span>
+          <h2 id="why-heading" class="section-title centered fade-up delay-1">Travel With Confidence</h2>
+          <p class="section-subtitle fade-up delay-2">We've built our reputation on three things: deep expertise, genuine care, and flawless execution.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card fade-up">
+            <div class="why-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3>Local Expertise</h3>
+            <p>Our guides and partners are locals who live and breathe their destinations. You get insight no guidebook can offer.</p>
+          </div>
+          <div class="why-card fade-up delay-1">
+            <div class="why-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></div>
+            <h3>Truly Personalised</h3>
+            <p>No two itineraries are alike. Every journey is built around your interests, pace, and travel style from the ground up.</p>
+          </div>
+          <div class="why-card fade-up delay-2">
+            <div class="why-icon" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></div>
+            <h3>24/7 Support</h3>
+            <p>A real person is reachable around the clock. Whether it's a flight change or a lost item — we handle it, fast.</p>
+          </div>
+          <div class="why-card fade-up delay-3">
+            <div class="why-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></div>
+            <h3>Secure Payments</h3>
+            <p>Book with peace of mind. We support M-Pesa, card payments, and bank transfers — all processed securely.</p>
+          </div>
+          <div class="why-card fade-up delay-1">
+            <div class="why-icon" aria-hidden="true"><i class="fa-solid fa-earth-africa"></i></div>
+            <h3>Responsible Travel</h3>
+            <p>We prioritise operators who protect wildlife, support local communities, and reduce environmental impact.</p>
+          </div>
+          <div class="why-card fade-up delay-2">
+            <div class="why-icon" aria-hidden="true"><i class="fa-solid fa-medal"></i></div>
+            <h3>Proven Track Record</h3>
+            <p>Over 500 journeys delivered, with a 98% satisfaction rate across clients from Kenya, the UK, UAE, and beyond.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CINEMATIC GALLERY
+    ============================================================ -->
+    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-inner">
+
+        <div class="section-header">
+          <span class="section-eyebrow fade-up">From Our Journeys</span>
+          <h2 id="gallery-heading" class="section-title centered fade-up delay-1">Travel Gallery</h2>
+          <p class="section-subtitle fade-up delay-2">Hover over any image to discover the destination. Tap on mobile. Click to view full-screen.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="gallery-filters fade-up" role="group" aria-label="Filter gallery by category">
+          <button class="gallery-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button class="gallery-filter-btn" data-filter="beaches" aria-pressed="false">Beaches</button>
+          <button class="gallery-filter-btn" data-filter="wildlife" aria-pressed="false">Wildlife</button>
+          <button class="gallery-filter-btn" data-filter="adventure" aria-pressed="false">Adventure</button>
+          <button class="gallery-filter-btn" data-filter="culture" aria-pressed="false">Culture</button>
+          <button class="gallery-filter-btn" data-filter="international" aria-pressed="false">International</button>
+        </div>
+
+        <!-- Masonry Gallery Grid -->
+        <div class="gallery-masonry" id="gallery-grid" role="list" aria-label="Travel photography gallery">
+
+          <!-- Item 1 — wildlife, tall -->
+          <div class="gallery-item gallery-item--tall fade-up"
+               data-category="wildlife"
+               data-title="Maasai Mara"
+               data-location="Kenya, East Africa"
+               data-category-label="Wildlife Safari"
+               data-desc="Witness the greatest wildlife spectacle on Earth. Vast plains, the Big Five and a sky that ignites at sunrise."
+               data-dest="maasai-mara"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Maasai Mara, Kenya — click to view fullscreen">
+            <img src="assets/images/image1.jpg"
+                 alt="Safari camp at sunset with acacia trees silhouetted against an orange sky"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Wildlife Safari</span>
+                <h3 class="gallery-reveal-title">Maasai Mara</h3>
+                <p class="gallery-reveal-desc">Witness the greatest wildlife spectacle on Earth. Vast plains, the Big Five and a sky that ignites at sunrise.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Kenya, East Africa</span>
+                </div>
+                <a href="booking.html?dest=maasai-mara" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Maasai Mara fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 2 — beaches -->
+          <div class="gallery-item fade-up delay-1"
+               data-category="beaches"
+               data-title="Diani Beach"
+               data-location="Mombasa, Kenya"
+               data-category-label="Beach Escape"
+               data-desc="Powder-white sands, turquoise Indian Ocean waters and swaying palms. Pure coastal paradise."
+               data-dest="diani-beach"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Diani Beach, Kenya">
+            <img src="assets/images/Diani+Beach.jpg"
+                 alt="Pristine white-sand beach at Diani with crystal-clear turquoise water"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Beach Escape</span>
+                <h3 class="gallery-reveal-title">Diani Beach</h3>
+                <p class="gallery-reveal-desc">Powder-white sands, turquoise Indian Ocean waters and swaying palms. Pure coastal paradise.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Mombasa, Kenya</span>
+                </div>
+                <a href="booking.html?dest=diani-beach" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Diani Beach fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 3 — adventure -->
+          <div class="gallery-item fade-up delay-2"
+               data-category="adventure"
+               data-title="Mountain Trek"
+               data-location="Central Kenya"
+               data-category-label="Adventure"
+               data-desc="High-altitude trails through dramatic moorlands. Challenge yourself and earn breathtaking views."
+               data-dest="mount-kenya"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Mountain Trek, Kenya">
+            <img src="assets/images/image 3.jpg"
+                 alt="Mountain hiking trail winding through pine forest at altitude"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Adventure</span>
+                <h3 class="gallery-reveal-title">Mountain Trek</h3>
+                <p class="gallery-reveal-desc">High-altitude trails through dramatic moorlands. Challenge yourself and earn breathtaking views.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Central Kenya</span>
+                </div>
+                <a href="booking.html?dest=mount-kenya" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Mountain Trek fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 4 — wildlife, wide -->
+          <div class="gallery-item gallery-item--wide fade-up"
+               data-category="wildlife"
+               data-title="Lake Nakuru"
+               data-location="Nakuru, Kenya"
+               data-category-label="Wildlife"
+               data-desc="Flamingo-fringed shores and black and white rhino sightings inside one of Kenya's most scenic parks."
+               data-dest="lake-nakuru"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Lake Nakuru, Kenya">
+            <img src="assets/images/Lake+Nakuru.jpg"
+                 alt="Flamingos on Lake Nakuru with Acacia woodland in the background"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Wildlife</span>
+                <h3 class="gallery-reveal-title">Lake Nakuru</h3>
+                <p class="gallery-reveal-desc">Flamingo-fringed shores and black and white rhino sightings inside one of Kenya's most scenic parks.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Nakuru, Kenya</span>
+                </div>
+                <a href="booking.html?dest=lake-nakuru" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Lake Nakuru fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 5 — culture -->
+          <div class="gallery-item fade-up delay-1"
+               data-category="culture"
+               data-title="Cultural Heritage"
+               data-location="East Africa"
+               data-category-label="Culture"
+               data-desc="Ancient traditions, vibrant ceremonies, and rich local heritage woven through every community we visit."
+               data-dest="cultural-heritage"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Cultural Heritage, East Africa">
+            <img src="assets/images/Cultural Heritage.jpg"
+                 alt="Traditional cultural ceremony with colourful costumes and decorations"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Culture</span>
+                <h3 class="gallery-reveal-title">Cultural Heritage</h3>
+                <p class="gallery-reveal-desc">Ancient traditions, vibrant ceremonies, and rich local heritage woven through every community we visit.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> East Africa</span>
+                </div>
+                <a href="booking.html?dest=cultural-heritage" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Cultural Heritage fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 6 — adventure, tall -->
+          <div class="gallery-item gallery-item--tall fade-up delay-2"
+               data-category="adventure"
+               data-title="Solo Explorer"
+               data-location="East Africa"
+               data-category-label="Adventure"
+               data-desc="Off the beaten path, into the wild. For the bold traveller who finds freedom in the unknown."
+               data-dest="adventure-trails"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Solo Explorer, East Africa">
+            <img src="assets/images/Solo+Explorer.jpg"
+                 alt="Solo traveller on a rugged path with vast wilderness ahead"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Adventure</span>
+                <h3 class="gallery-reveal-title">Solo Explorer</h3>
+                <p class="gallery-reveal-desc">Off the beaten path, into the wild. For the bold traveller who finds freedom in the unknown.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> East Africa</span>
+                </div>
+                <a href="booking.html?dest=adventure-trails" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Solo Explorer fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 7 — international -->
+          <div class="gallery-item fade-up"
+               data-category="international"
+               data-title="Paris Trip"
+               data-location="Paris, France"
+               data-category-label="International"
+               data-desc="The city of light — timeless elegance, world-class art, and unforgettable cuisine."
+               data-dest="paris"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Paris, France">
+            <img src="assets/images/Paris+Trip.jpg"
+                 alt="Eiffel Tower in Paris illuminated at dusk"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">International</span>
+                <h3 class="gallery-reveal-title">Paris, France</h3>
+                <p class="gallery-reveal-desc">The city of light — timeless elegance, world-class art, and unforgettable cuisine.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Paris, France</span>
+                </div>
+                <a href="booking.html?dest=paris" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Paris fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 8 — beaches -->
+          <div class="gallery-item fade-up delay-1"
+               data-category="beaches"
+               data-title="Beach Relaxation"
+               data-location="Kenya Coast"
+               data-category-label="Beach Escape"
+               data-desc="Unhurried afternoons, warm Indian Ocean breezes, and skies painted in deep amber."
+               data-dest="diani-beach"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: Beach Relaxation, Kenya Coast">
+            <img src="assets/images/Beach+Relaxation.jpg"
+                 alt="Person relaxing on a tropical beach with clear blue water"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">Beach Escape</span>
+                <h3 class="gallery-reveal-title">Beach Relaxation</h3>
+                <p class="gallery-reveal-desc">Unhurried afternoons, warm Indian Ocean breezes, and skies painted in deep amber.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Kenya Coast</span>
+                </div>
+                <a href="booking.html?dest=diani-beach" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Beach Relaxation fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <!-- Item 9 — international -->
+          <div class="gallery-item fade-up delay-2"
+               data-category="international"
+               data-title="China's Great Wall"
+               data-location="China"
+               data-category-label="International"
+               data-desc="Walk one of humanity's greatest engineering achievements spanning mountains and dynasties."
+               data-dest="great-wall"
+               role="listitem"
+               tabindex="0"
+               aria-label="Gallery: China's Great Wall">
+            <img src="assets/images/China's Great Wall.jpg"
+                 alt="The Great Wall of China stretching across a mountain ridge at sunrise"
+                 loading="lazy" class="gallery-img">
+            <div class="gallery-reveal" aria-hidden="true">
+              <div class="gallery-reveal-inner">
+                <span class="gallery-category-tag">International</span>
+                <h3 class="gallery-reveal-title">China's Great Wall</h3>
+                <p class="gallery-reveal-desc">Walk one of humanity's greatest engineering achievements spanning mountains and dynasties.</p>
+                <div class="gallery-reveal-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> China</span>
+                </div>
+                <a href="booking.html?dest=great-wall" class="btn-gallery-book" onclick="event.stopPropagation()">
+                  Book Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <button class="gallery-lightbox-trigger" aria-label="View Great Wall fullscreen" tabindex="-1" aria-hidden="true">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+        </div><!-- /.gallery-masonry -->
+
+        <p class="gallery-no-results" id="gallery-no-results" role="status" aria-live="polite" style="display:none;">
+          No images in this category yet.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         LIGHTBOX
+    ============================================================ -->
+    <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+      <div class="lightbox-backdrop"></div>
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <button class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous image">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next image">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <div class="lightbox-content">
+        <div class="lightbox-img-wrap">
+          <img class="lightbox-img" id="lightbox-img" src="" alt="" loading="lazy">
+        </div>
+        <div class="lightbox-caption">
+          <span class="lightbox-caption-category" id="lightbox-cat"></span>
+          <h3 class="lightbox-caption-title" id="lightbox-title"></h3>
+          <p class="lightbox-caption-loc" id="lightbox-loc"></p>
+          <a href="#" class="btn-gallery-book lightbox-book-btn" id="lightbox-book">
+            Book This Trip <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
+    </div>
+
+
+    <!-- ============================================================
+         TESTIMONIALS
+    ============================================================ -->
+    <section id="testimonials" class="section testimonials-section" aria-labelledby="testimonials-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-eyebrow fade-up">Client Stories</span>
+          <h2 id="testimonials-heading" class="section-title centered fade-up delay-1">What Our Travellers Say</h2>
+        </div>
+
+        <div class="testimonials-carousel-container fade-up delay-2" aria-live="polite" aria-atomic="true">
+
+          <div class="testimonial-item active" data-slide="0" role="group" aria-label="Testimonial 1 of 6">
+            <div class="testimonial-quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="testimonial-text">"BlueMoonJourneys made our honeymoon unforgettable. Every detail was perfect and the memories will last a lifetime."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">SJ</div>
+              <div class="author-info"><strong>Sarah &amp; John</strong><span>Kenya</span></div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars" role="img">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+            </footer>
+          </div>
+
+          <div class="testimonial-item" data-slide="1" role="group" aria-label="Testimonial 2 of 6">
+            <div class="testimonial-quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="testimonial-text">"An amazing adventure! The team really knows how to create unique experiences tailored to your wildest dreams."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">ER</div>
+              <div class="author-info"><strong>Emily R.</strong><span>United States</span></div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars" role="img">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+            </footer>
+          </div>
+
+          <div class="testimonial-item" data-slide="2" role="group" aria-label="Testimonial 3 of 6">
+            <div class="testimonial-quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="testimonial-text">"From pristine beaches to bustling cityscapes, BlueMoon Travels handles it all with impeccable service. Highly recommend!"</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">DK</div>
+              <div class="author-info"><strong>David K.</strong><span>United Kingdom</span></div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars" role="img">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+            </footer>
+          </div>
+
+          <div class="testimonial-item" data-slide="3" role="group" aria-label="Testimonial 4 of 6">
+            <div class="testimonial-quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="testimonial-text">"Truly a once-in-a-blue-moon experience! Their attention to detail and local insights made all the difference."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">AS</div>
+              <div class="author-info"><strong>Aisha S.</strong><span>United Arab Emirates</span></div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars" role="img">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+            </footer>
+          </div>
+
+          <div class="testimonial-item" data-slide="4" role="group" aria-label="Testimonial 5 of 6">
+            <div class="testimonial-quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="testimonial-text">"We had the trip of a lifetime! The guides were knowledgeable and friendly, making every moment special."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">GG</div>
+              <div class="author-info"><strong>Grace G.</strong><span>Kenya</span></div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars" role="img">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+            </footer>
+          </div>
+
+          <div class="testimonial-item" data-slide="5" role="group" aria-label="Testimonial 6 of 6">
+            <div class="testimonial-quote-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+            <blockquote class="testimonial-text">"BlueMoon Travels exceeded our expectations! Their personalised approach made our family vacation absolutely unforgettable."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">WK</div>
+              <div class="author-info"><strong>Wa Kamau</strong><span>Kenya</span></div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars" role="img">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </div>
+            </footer>
+          </div>
+
+        </div>
+
+        <div class="carousel-dots" role="tablist" aria-label="Testimonial navigation">
+          <button class="dot active" data-slide="0" role="tab" aria-selected="true"  aria-label="Testimonial 1"></button>
+          <button class="dot"        data-slide="1" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+          <button class="dot"        data-slide="2" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
+          <button class="dot"        data-slide="3" role="tab" aria-selected="false" aria-label="Testimonial 4"></button>
+          <button class="dot"        data-slide="4" role="tab" aria-selected="false" aria-label="Testimonial 5"></button>
+          <button class="dot"        data-slide="5" role="tab" aria-selected="false" aria-label="Testimonial 6"></button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         NEWSLETTER
+    ============================================================ -->
+    <section id="newsletter" class="section newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="newsletter-inner fade-up">
+        <div class="newsletter-text">
+          <span class="section-eyebrow light">Stay Inspired</span>
+          <h2 id="newsletter-heading" class="newsletter-title">Get Travel Inspiration Delivered</h2>
+          <p class="newsletter-sub">New destinations, exclusive packages and insider travel tips — straight to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Newsletter subscription form">
+          <div class="newsletter-input-wrap">
+            <label for="newsletter-email" class="sr-only">Your email address</label>
+            <input type="email" id="newsletter-email" name="email"
+                   placeholder="Your email address"
+                   autocomplete="email"
+                   required
+                   aria-required="true">
+            <button type="submit" class="btn btn-gold newsletter-submit" aria-label="Subscribe to newsletter">
+              <span class="btn-text">Subscribe</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="newsletter-privacy">We respect your privacy. Unsubscribe at any time.</p>
+          <p class="newsletter-msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CONTACT CTA
+    ============================================================ -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <div class="contact-cta-banner fade-up">
+        <div class="contact-cta-text">
+          <span class="section-eyebrow light">Ready to Travel?</span>
+          <h2 id="contact-heading" class="contact-cta-title">Let's Plan Your Next Adventure</h2>
+          <p class="contact-cta-sub">Reach out and one of our travel specialists will respond within 24 hours.</p>
+          <div class="contact-details">
+            <a href="mailto:info@bluemoonjourneys.com" class="contact-item" aria-label="Email us">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>info@bluemoonjourneys.com</span>
+            </a>
+            <a href="tel:+254703161031" class="contact-item" aria-label="Call us">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <span>+254 (703) 161-031</span>
+            </a>
+            <a href="https://wa.me/254703161031" class="contact-item" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span>WhatsApp Us</span>
+            </a>
+          </div>
+        </div>
+        <div class="contact-cta-actions">
+          <a href="booking.html" class="btn btn-gold btn-lg">
+            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book a Journey
+          </a>
+          <a href="mailto:info@bluemoonjourneys.com" class="btn btn-outline-light btn-lg">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send an Enquiry
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo-link" aria-label="BlueMoon Travels homepage">
+          <img src="assets/images/favicon/android-chrome-192x192.png" alt="BlueMoon Travels logo" class="footer-logo" loading="lazy">
+          <span class="footer-wordmark">BlueMoon<strong>Travels</strong></span>
+        </a>
+        <p class="footer-tagline">Crafting extraordinary journeys for the discerning traveller since 2016.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" class="social-link" aria-label="BlueMoon Travels on Facebook" rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="social-link" aria-label="BlueMoon Travels on Instagram" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="social-link" aria-label="BlueMoon Travels on X" rel="noopener noreferrer">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/254703161031" class="social-link" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-heading">Explore</h3>
+          <ul role="list">
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Travel Packages</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Client Stories</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-heading">Popular Destinations</h3>
+          <ul role="list">
+            <li><a href="booking.html?dest=maasai-mara">Maasai Mara</a></li>
+            <li><a href="booking.html?dest=diani-beach">Diani Beach</a></li>
+            <li><a href="booking.html?dest=mount-kenya">Mount Kenya</a></li>
+            <li><a href="booking.html?dest=paris">Paris</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-heading">Company</h3>
+          <ul role="list">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="booking.html">Book a Trip</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-heading">Get in Touch</h3>
+          <address class="footer-contact-list">
+            <a href="mailto:info@bluemoonjourneys.com">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i> info@bluemoonjourneys.com
+            </a>
+            <a href="tel:+254703161031">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i> +254 (703) 161-031
+            </a>
+            <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Nairobi, Kenya</span>
+          </address>
+        </div>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="footer-year"></span> BlueMoon Travels &mdash; All rights reserved. Built by
+        <a href="https://maxdevwebsite.vercel.app/" rel="noopener noreferrer" target="_blank">Maxdevs</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Scripts — existing integrations preserved -->
+  <script src="scripts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="api.js"></script>
+  <script src="mpesa.js"></script>
+
+</body>
+</html>

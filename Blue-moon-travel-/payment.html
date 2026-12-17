@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Secure Payment — BlueMoon Travels</title>
+  <meta name="description" content="Secure checkout for BlueMoon Travels bookings.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon"   href="assets/images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon"           href="assets/images/favicon/apple-touch-icon.png">
+  <link rel="manifest"                   href="assets/images/favicon/site.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+
+  <!-- Styles — booking.css first (base tokens), then payment.css (overrides) -->
+  <link rel="stylesheet" href="booking.css">
+  <link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+  <!-- ── Page Header ── -->
+  <header class="bk-header" role="banner" style="height:68px;">
+    <div class="bk-header-inner" style="max-width:1360px; margin-inline:auto; padding-inline:32px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+
+      <a href="index.html" class="bk-logo" aria-label="BlueMoon Travels — homepage">
+        <img src="assets/images/favicon/android-chrome-192x192.png" alt="BlueMoon Travels logo"
+             style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,162,75,.35);">
+        <span style="font-family:'Poppins',sans-serif;font-weight:300;color:#C5D0DC;font-size:1.05rem;">
+          BlueMoon<strong style="color:#C9A24B;font-weight:700;">Travels</strong>
+        </span>
+      </a>
+
+      <!-- Full nav — same links as index.html -->
+      <nav id="pm-navbar" aria-label="Site navigation"
+           style="display:flex;align-items:center;gap:2px;">
+        <a href="index.html"              class="nav-link">Home</a>
+        <a href="index.html#about"        class="nav-link">About</a>
+        <a href="index.html#services"     class="nav-link">Services</a>
+        <a href="index.html#destinations" class="nav-link">Destinations</a>
+        <a href="booking.html"            class="nav-link">Packages</a>
+        <a href="index.html#gallery"      class="nav-link">Gallery</a>
+        <a href="index.html#contact"      class="nav-link">Contact</a>
+        <button id="backToBooking" class="nav-link nav-cta" style="border:none;cursor:pointer;">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Booking
+        </button>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button id="pm-hamburger" aria-controls="pm-navbar" aria-expanded="false"
+              aria-label="Open navigation menu" type="button"
+              class="hamburger-menu" style="display:none;">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ── Page body — dark gradient canvas ── -->
+  <main style="min-height:calc(100vh - 60px); background:linear-gradient(165deg,#071B33 0%,#0B2D4D 100%); display:flex; align-items:flex-start; justify-content:center; padding:32px 16px;">
+
+    <!-- Modal card — lives directly in page (not an overlay) -->
+    <div id="paymentModal" class="modal-content" style="position:relative; animation:pmSlideUp 0.35s cubic-bezier(0.16,1,0.3,1);">
+
+      <!-- ── Loader overlay (shown while awaiting STK push) ── -->
+      <div id="mpesaLoaderOverlay" class="payment-loader-overlay">
+        <div class="loader-visual">
+          <div class="spinner-outer"></div>
+          <i class="fa-solid fa-mobile-screen-button loader-icon" aria-hidden="true"></i>
+        </div>
+        <p class="status-text">Awaiting Payment…</p>
+        <p class="instruction-text">
+          Please check your phone for the <strong>M-Pesa PIN prompt</strong> to complete your booking.
+        </p>
+        <div class="loader-footer">
+          <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+          <span id="pollingCountdown">Do not refresh or close this page</span>
+        </div>
+      </div>
+
+      <!-- ── Main payment content ── -->
+      <div id="mpesaMainContent">
+
+        <!-- Sticky top bar: brand + title + close -->
+        <div class="pm-topbar">
+          <div class="pm-topbar-brand">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg"
+                 alt="M-Pesa" class="mpesa-logo"
+                 onerror="this.style.display='none'">
+            <h2 class="pm-topbar-title" id="mpesaModalTitle">Secure Checkout</h2>
+          </div>
+          <button id="closePaymentModal" class="pm-close-btn" aria-label="Close payment modal">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Order summary -->
+        <div class="booking-summary">
+          <div class="summary-card">
+            <div class="summary-grid">
+              <div class="summary-item full">
+                <label>Destination</label>
+                <span id="mpesaSummaryDestination">—</span>
+              </div>
+              <div class="summary-item">
+                <label>Travellers</label>
+                <span id="mpesaSummaryTravelers">—</span>
+              </div>
+              <div class="summary-item">
+                <label>Dates</label>
+                <span id="mpesaSummaryDate">—</span>
+              </div>
+            </div>
+            <div class="total-row">
+              <label>Total Amount</label>
+              <span id="mpesaSummaryAmount" class="total-amount">KES 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment method tabs -->
+        <div class="payment-method-selector" role="tablist" aria-label="Choose payment method">
+          <button type="button" class="payment-method-tab active" data-method="mpesa"  role="tab" aria-selected="true">M-Pesa</button>
+          <button type="button" class="payment-method-tab"        data-method="card"   role="tab" aria-selected="false">Card</button>
+          <button type="button" class="payment-method-tab"        data-method="paypal" role="tab" aria-selected="false">PayPal</button>
+          <button type="button" class="payment-method-tab"        data-method="bank"   role="tab" aria-selected="false">Bank Transfer</button>
+        </div>
+
+        <!-- Payment form -->
+        <form id="mpesaPaymentForm" class="form-area" novalidate>
+
+          <!-- M-Pesa panel -->
+          <div class="payment-method-panel active" id="mpesaPanel" role="tabpanel">
+            <div class="panel-visual">
+              <span class="panel-title">M-Pesa</span>
+              <span class="panel-sub">Safaricom STK Push</span>
+            </div>
+            <div class="form-group">
+              <label for="mpesaPhoneNumber">M-Pesa Phone Number</label>
+              <!-- input-wrapper: icon + properly padded input -->
+              <div class="input-wrapper">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <input type="tel"
+                       id="mpesaPhoneNumber"
+                       name="mpesaPhoneNumber"
+                       placeholder="+254 712 345 678"
+                       pattern="^(\+?254|0)[17]\d{8}$"
+                       autocomplete="tel"
+                       inputmode="tel">
+              </div>
+              <p class="input-hint">Ensure your phone is unlocked to receive the STK push prompt.</p>
+            </div>
+            <div class="security-badge">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Payments are processed securely via the Safaricom M-Pesa API. We never store your PIN.</span>
+            </div>
+          </div>
+
+          <!-- Card panel -->
+          <div class="payment-method-panel" id="cardPanel" role="tabpanel">
+            <div class="panel-visual">
+              <span class="panel-title">Card</span>
+              <span class="panel-sub">Visa, Mastercard — TLS encrypted</span>
+            </div>
+            <div class="card-visual" aria-hidden="true">
+              <span class="card-brand">VISA</span>
+              <span class="card-number">•••• •••• •••• ••••</span>
+            </div>
+            <div class="form-group">
+              <label for="cardholderName">Cardholder Name</label>
+              <input type="text" id="cardholderName" name="cardholderName" placeholder="Name on card" autocomplete="cc-name">
+            </div>
+            <div class="form-group">
+              <label for="cardNumber">Card Number</label>
+              <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" autocomplete="cc-number" maxlength="19" class="card-number-input" inputmode="numeric">
+            </div>
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="cardExpiry">Expiry Date</label>
+                <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM / YY" autocomplete="cc-exp" maxlength="7">
+              </div>
+              <div class="form-group half">
+                <label for="cardCvv">CVV</label>
+                <input type="text" id="cardCvv" name="cardCvv" placeholder="123" autocomplete="cc-csc" maxlength="4" inputmode="numeric">
+              </div>
+            </div>
+            <p class="card-note">Your card details are encrypted and never stored on our servers.</p>
+            <div class="security-badge">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Card payments are processed through a PCI-compliant gateway.</span>
+            </div>
+          </div>
+
+          <!-- PayPal panel -->
+          <div class="payment-method-panel" id="paypalPanel" role="tabpanel">
+            <div class="panel-visual">
+              <span class="panel-title">PayPal</span>
+              <span class="panel-sub">Fast, secure checkout</span>
+            </div>
+            <div class="form-group">
+              <label for="paypalEmail">PayPal Email Address</label>
+              <input type="email" id="paypalEmail" name="paypalEmail" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="security-badge">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>You will be redirected to PayPal to complete your payment securely.</span>
+            </div>
+          </div>
+
+          <!-- Bank Transfer panel -->
+          <div class="payment-method-panel" id="bankPanel" role="tabpanel">
+            <div class="panel-visual">
+              <span class="panel-title">Bank Transfer</span>
+              <span class="panel-sub">Manual transfer instructions</span>
+            </div>
+            <div class="form-group">
+              <label for="bankName">Bank Name</label>
+              <input type="text" id="bankName" name="bankName" placeholder="e.g. Equity Bank">
+            </div>
+            <div class="form-group">
+              <label for="accountName">Account Name</label>
+              <input type="text" id="accountName" name="accountName" placeholder="Account holder name">
+            </div>
+            <div class="form-group">
+              <label for="accountNumber">Account Number</label>
+              <input type="text" id="accountNumber" name="accountNumber" placeholder="0123456789" inputmode="numeric">
+            </div>
+            <div class="security-badge">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Use the reference number sent to your email to confirm your transfer.</span>
+            </div>
+          </div>
+
+        </form><!-- /#mpesaPaymentForm -->
+
+        <!-- Payment status message (shown by mpesa.js) -->
+        <div id="mpesaPaymentStatus" class="payment-status" role="status" aria-live="polite"></div>
+
+      </div><!-- /#mpesaMainContent -->
+
+      <!-- ── Sticky action footer — Pay button always visible ── -->
+      <div class="pm-action-footer">
+        <button type="submit" id="mpesaSubmitButton" class="mpesa-btn" form="mpesaPaymentForm">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <span class="btn-label">Pay <span id="btnAmount">KES 0.00</span></span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+    </div><!-- /.modal-content -->
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="mpesa.js"></script>
+  <script src="payment.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ── Populate summary from localStorage ── */
+      const raw = localStorage.getItem('pendingBookingData');
+      if (raw) {
+        try {
+          const data = JSON.parse(raw);
+
+          const fmtCurr = (amount, currency) => {
+            if (!currency || currency.toUpperCase() === 'KES')
+              return `KES ${Number(amount).toLocaleString()}`;
+            return `$${Number(amount).toLocaleString()}`;
+          };
+
+          const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+          setText('mpesaSummaryDestination', data.destinationName || '—');
+          setText('mpesaSummaryTravelers',   data.numberOfTravelers || 1);
+          setText('mpesaSummaryDate',        [data.startDate, data.endDate].filter(Boolean).join(' – ') || '—');
+
+          const formatted = (typeof formatCurrency === 'function')
+            ? formatCurrency(data.totalPrice, data.currency)
+            : fmtCurr(data.totalPrice, data.currency);
+
+          setText('mpesaSummaryAmount', formatted);
+          setText('btnAmount', formatted);
+
+          if (typeof mpesaPaymentHandler !== 'undefined') {
+            mpesaPaymentHandler.currentBookingData = data;
+          }
+        } catch (e) {
+          console.error('Failed to parse pending booking data', e);
+        }
+      }
+
+      /* ── Wire form submit to mpesaPaymentHandler ── */
+      const form = document.getElementById('mpesaPaymentForm');
+      if (form && typeof mpesaPaymentHandler !== 'undefined') {
+        form.addEventListener('submit', e => mpesaPaymentHandler.handlePaymentSubmit(e));
+      }
+
+      /* ── Payment method tab switching ── */
+      document.querySelectorAll('.payment-method-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const method = tab.dataset.method;
+          document.querySelectorAll('.payment-method-tab')
+            .forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+          document.querySelectorAll('.payment-method-panel')
+            .forEach(p => p.classList.toggle('active', p.id === `${method}Panel`));
+          if (typeof mpesaPaymentHandler !== 'undefined') mpesaPaymentHandler.setPaymentMethod(method);
+        });
+      });
+
+      /* ── Close button ── */
+      const closeBtn = document.getElementById('closePaymentModal');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          if (typeof mpesaPaymentHandler !== 'undefined') mpesaPaymentHandler.closePaymentModal();
+          window.location.href = 'booking.html';
+        });
+      }
+
+      /* ── Back to booking ── */
+      const backBtn = document.getElementById('backToBooking');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          try { localStorage.removeItem('pendingBookingData'); } catch (_) {}
+          window.location.href = 'booking.html';
+        });
+      }
+
+      /* ── On payment success ── */
+      window.onMpesaPaymentSuccess = function () {
+        try { localStorage.removeItem('pendingBookingData'); } catch (_) {}
+        window.location.href = 'booking.html';
+      };
+
+    });
+  </script>
+</body>
+</html>

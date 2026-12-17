@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Trip — BlueMoon Travels</title>
+  <meta name="description" content="Browse 24 curated destinations — Kenya safaris, international adventures and luxury escapes — then book securely with BlueMoon Travels.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/images/favicon/site.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="booking.css">
+
+  <!-- Modal styles (inline, all IDs preserved) -->
+  <style>
+    :root{--bk-midnight:#0F172A;--bk-gold:#C9A24B;--bk-gold-lt:#DDB96E;--bk-silver:#C5D0DC;--bk-panel:#EDF3F9;--bk-border:#DDE6F0;--bk-muted:#6B7F94;--bk-success:#047857;--bk-error:#B91C1C;--bk-shadow:0 20px 48px rgba(7,27,51,.18);}
+    .modal{position:fixed;inset:0;background:rgba(7,27,51,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px;overflow-y:auto;}
+    .modal-content{background:#fff;width:90%;max-width:460px;border-radius:20px;position:relative;box-shadow:var(--bk-shadow);display:flex;flex-direction:column;max-height:92vh;animation:bkUp .35s cubic-bezier(.16,1,.3,1);}
+    @keyframes bkUp{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .close-btn{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bk-border);background:var(--bk-panel);color:var(--bk-muted);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:background .18s,color .18s;}
+    .close-btn:hover{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B;}
+    #mpesaMainContent{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;}
+    .mpesa-header{padding:36px 24px 8px;text-align:center;}
+    .mpesa-logo{height:28px;margin:0 auto 8px;display:block;}
+    .mpesa-header h2{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;color:var(--bk-midnight);margin:0;}
+    .summary-card{background:var(--bk-panel);margin:14px 20px;padding:14px;border-radius:14px;border:1px solid var(--bk-border);}
+    .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .summary-item.full{grid-column:span 2;}
+    .summary-item label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bk-muted);margin-bottom:3px;font-family:'Poppins',sans-serif;}
+    .summary-item span{font-size:13px;font-weight:700;color:var(--bk-midnight);font-family:'Poppins',sans-serif;}
+    .traveler-input{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--bk-border);font-size:15px;font-weight:700;font-family:'Poppins',sans-serif;text-align:center;color:var(--bk-midnight);outline:none;background:#fff;}
+    .traveler-input:focus{border-color:var(--bk-gold);box-shadow:0 0 0 3px rgba(201,162,75,.14);}
+    .total-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--bk-border);}
+    .total-row label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bk-muted);font-family:'Poppins',sans-serif;}
+    .total-amount{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--bk-gold);}
+    .per-person-row{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--bk-muted);font-family:'Poppins',sans-serif;}
+    .per-person-row span:last-child{color:var(--bk-midnight);font-weight:700;}
+    .payment-method-selector{display:flex;gap:7px;flex-wrap:wrap;padding:12px 20px 8px;}
+    .payment-method-tab{flex:1 1 auto;min-width:72px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--bk-border);background:transparent;color:var(--bk-midnight);font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;text-align:center;transition:all .18s ease;}
+    .payment-method-tab:hover{border-color:var(--bk-gold);color:var(--bk-gold);}
+    .payment-method-tab.active{background:var(--bk-midnight);color:#fff;border-color:var(--bk-midnight);}
+    .payment-method-panel{display:none;}.payment-method-panel.active{display:block;}
+    .form-area{padding:0 20px 16px;}
+    .form-group{margin-bottom:12px;}
+    .form-group label{display:block;font-size:11px;font-weight:600;font-family:'Poppins',sans-serif;color:var(--bk-midnight);margin-bottom:5px;}
+    .form-group input{width:100%;box-sizing:border-box;padding:10px 13px;border:1.5px solid var(--bk-border);border-radius:10px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--bk-midnight);outline:none;background:#fff;}
+    .form-group input:focus{border-color:var(--bk-gold);box-shadow:0 0 0 3px rgba(201,162,75,.12);}
+    .form-group input::placeholder{color:#94A3B8;}
+    .input-wrapper{position:relative;}
+    .input-wrapper i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--bk-muted);font-size:.82rem;pointer-events:none;}
+    .input-wrapper input{padding-left:38px;}
+    .input-hint{font-size:10px;color:var(--bk-muted);margin-top:4px;line-height:1.4;}
+    .form-row{display:flex;gap:8px;}.form-group.half{flex:1;}
+    .security-badge{display:flex;align-items:flex-start;gap:7px;padding:9px 11px;margin-top:10px;background:rgba(5,150,105,.05);border:1px solid rgba(5,150,105,.15);border-radius:9px;font-size:11px;color:#374151;line-height:1.5;}
+    .security-badge i{color:#059669;flex-shrink:0;margin-top:1px;}
+    .modal-pay-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--bk-border);padding:14px 20px;}
+    .mpesa-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border-radius:12px;border:none;background:var(--bk-midnight);color:#fff;font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s,box-shadow .2s;min-height:50px;}
+    .mpesa-btn:hover{background:var(--bk-gold);color:var(--bk-midnight);box-shadow:0 6px 20px rgba(201,162,75,.4);}
+    .mpesa-btn:disabled{opacity:.55;cursor:not-allowed;}
+    .modal-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 20px;}
+    .payment-status{font-weight:700;font-size:.85rem;font-family:'Poppins',sans-serif;padding:9px 13px;border-radius:9px;margin:0 20px 10px;}
+    .payment-status.success{color:var(--bk-success);background:rgba(4,120,87,.08);}
+    .payment-status.error{color:var(--bk-error);background:rgba(185,28,28,.08);}
+    .payment-loader-overlay{position:absolute;inset:0;background:rgba(255,255,255,.97);z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px 24px;}
+    .loader-visual{position:relative;width:60px;height:60px;}
+    .spinner-outer{position:absolute;inset:0;border-radius:50%;border:3px solid #E2E8F0;border-top-color:var(--bk-gold);animation:bkSpin 1s linear infinite;}
+    .loader-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.2rem;color:var(--bk-midnight);}
+    @keyframes bkSpin{to{transform:rotate(360deg)}}
+    .status-text{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:var(--bk-midnight);margin:0;}
+    .instruction-text{font-size:.82rem;color:var(--bk-muted);max-width:240px;line-height:1.6;margin:0;}
+    .loader-footer{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--bk-muted);}
+    .loader-footer i{color:var(--bk-gold);}
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="bk-header" role="banner">
+    <div class="bk-header-inner">
+      <a href="index.html" class="bk-logo" aria-label="BlueMoon Travels — homepage">
+        <img src="assets/images/favicon/android-chrome-192x192.png" alt="BlueMoon Travels logo" class="bk-logo-img">
+        <span class="bk-logo-wordmark">BlueMoon<strong>Travels</strong></span>
+      </a>
+      <nav class="bk-nav" id="navbar" aria-label="Site navigation">
+        <a href="index.html"               class="nav-link">Home</a>
+        <a href="index.html#about"         class="nav-link">About</a>
+        <a href="index.html#services"      class="nav-link">Services</a>
+        <a href="index.html#destinations"  class="nav-link">Destinations</a>
+        <a href="#destinations-section"    class="nav-link active">Packages</a>
+        <a href="index.html#gallery"       class="nav-link">Gallery</a>
+        <a href="index.html#contact"       class="nav-link">Contact</a>
+        <a href="booking.html" class="nav-link nav-cta" aria-label="Book your journey now">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book Now
+        </a>
+      </nav>
+      <button class="hamburger-menu" id="hamburger-menu"
+              aria-controls="navbar" aria-expanded="false"
+              aria-label="Open navigation menu" type="button">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="bk-hero" aria-label="Browse all destinations">
+      <div class="bk-hero-overlay" aria-hidden="true"></div>
+      <div class="bk-hero-content">
+        <span class="bk-hero-eyebrow">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i> 24 Curated Destinations
+        </span>
+        <h1>Find Your Next Adventure</h1>
+        <p>Kenya safaris, international escapes and luxury retreats — filter, compare and book securely in minutes.</p>
+        <a href="#destinations-section" class="bk-cta-btn">
+          <i class="fa-solid fa-compass" aria-hidden="true"></i> Browse All Destinations
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== UNIFIED DESTINATIONS SECTION ===== -->
+    <section id="destinations-section"
+             class="bk-destinations"
+             aria-labelledby="destinations-heading"
+             style="scroll-margin-top:84px;">
+      <div class="container">
+
+        <!-- ── Destinations layout: LEFT sidebar + RIGHT grid ── -->
+        <div class="destinations-layout">
+
+          <!-- ════ LEFT SIDEBAR ════ -->
+          <aside class="dest-sidebar" aria-label="Filter and sort destinations">
+
+            <!-- Mobile toggle button -->
+            <button class="filter-drawer-toggle" id="filter-drawer-toggle"
+                    aria-expanded="false" aria-controls="filter-drawer-body"
+                    type="button">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              <span>Filters &amp; Sort</span>
+              <span class="filter-active-badge" id="filter-badge" aria-live="polite"></span>
+              <i class="fa-solid fa-chevron-down filter-chevron" aria-hidden="true"></i>
+            </button>
+
+            <!-- Filter body (always visible on desktop, drawer on mobile) -->
+            <div class="filter-body" id="filter-drawer-body">
+
+              <!-- SCOPE SELECTOR -->
+              <div class="filter-group filter-group--scope">
+                <h4><i class="fa-solid fa-globe" aria-hidden="true"></i> Destination Scope</h4>
+                <div class="scope-tabs" role="group" aria-label="Filter by destination scope">
+                  <input type="radio" id="scope-all"   name="scope" value="all"           class="scope-radio" checked>
+                  <label for="scope-all"   class="scope-tab">All <span class="scope-count">24</span></label>
+                  <input type="radio" id="scope-kenya" name="scope" value="kenya"         class="scope-radio">
+                  <label for="scope-kenya" class="scope-tab">Kenya <span class="scope-count">12</span></label>
+                  <input type="radio" id="scope-intl"  name="scope" value="international" class="scope-radio">
+                  <label for="scope-intl"  class="scope-tab">International <span class="scope-count">12</span></label>
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <!-- SORT BY -->
+              <div class="filter-group">
+                <h4><i class="fa-solid fa-arrow-up-wide-short" aria-hidden="true"></i> Sort By</h4>
+                <div class="select-wrap">
+                  <select id="sort-by" aria-label="Sort destinations">
+                    <option value="popularity">Popularity</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="duration-asc">Duration: Shortest First</option>
+                    <option value="rating-desc">Top Rated</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <!-- TRIP TYPE -->
+              <div class="filter-group">
+                <h4><i class="fa-solid fa-tag" aria-hidden="true"></i> Trip Type</h4>
+                <div class="filter-checks">
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Adventure"><span>Adventure</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Cultural"><span>Cultural</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Relaxation"><span>Relaxation</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Family"><span>Family</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Solo"><span>Solo</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Luxury"><span>Luxury</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Wildlife"><span>Wildlife</span></label>
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <!-- PRICE RANGE -->
+              <div class="filter-group">
+                <h4><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Max Price</h4>
+                <input type="range" id="price-range" min="100" max="6000" value="6000"
+                       aria-label="Maximum price in USD" class="gold-range">
+                <div class="range-labels">
+                  <span>$100</span>
+                  <span id="price-range-value" class="range-display">Up to $6,000 USD</span>
+                </div>
+                <p class="range-hint">KES destinations converted at ~130 KES/USD for comparison</p>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <!-- DURATION -->
+              <div class="filter-group">
+                <h4><i class="fa-regular fa-clock" aria-hidden="true"></i> Duration (Days)</h4>
+                <div class="duration-row">
+                  <input type="number" id="duration-min" placeholder="Min" min="1" max="30" aria-label="Minimum days">
+                  <span class="duration-sep">–</span>
+                  <input type="number" id="duration-max" placeholder="Max" min="1" max="30" aria-label="Maximum days">
+                </div>
+              </div>
+
+              <div class="filter-divider"></div>
+
+              <!-- RESET BUTTON -->
+              <button class="filter-clear-btn" id="clear-all-filters" type="button">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset All Filters
+              </button>
+
+            </div><!-- /#filter-drawer-body -->
+          </aside><!-- /.dest-sidebar -->
+
+
+          <!-- ════ RIGHT MAIN AREA ════ -->
+          <div class="dest-main" role="main">
+
+            <!-- Results header: scope title + count + active chips -->
+            <div class="dest-results-header">
+              <div class="dest-results-left">
+                <h2 id="destinations-heading" class="dest-results-title">
+                  <span id="results-scope">All</span> Destinations
+                </h2>
+                <p class="dest-results-count" id="results-count" aria-live="polite">Loading…</p>
+              </div>
+            </div>
+
+            <!-- Active filter chips -->
+            <div class="active-chips-row" id="active-chips" role="list" aria-label="Active filters"></div>
+
+            <!-- Cards grid -->
+            <div class="trip-grid" id="unified-trip-grid" role="list" aria-label="Destination cards">
+              <!-- Injected by booking.js -->
+            </div>
+
+            <!-- No results -->
+            <div id="no-results-msg" class="no-results-msg" style="display:none;" role="status" aria-live="polite">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <p>No destinations match your filters.</p>
+              <button class="btn btn-outline-action" onclick="document.getElementById('clear-all-filters').click()">
+                Clear Filters
+              </button>
+            </div>
+
+          </div><!-- /.dest-main -->
+
+        </div><!-- /.destinations-layout -->
+      </div>
+    </section>
+
+    <!-- Legacy section IDs — preserved for any external anchors -->
+    <div id="international-destinations" style="height:0;overflow:hidden;" aria-hidden="true">
+      <div id="international-trip-grid"></div>
+      <p id="no-international-results"></p>
+    </div>
+    <div id="local-kenya-travel" style="height:0;overflow:hidden;" aria-hidden="true">
+      <div id="local-trip-grid"></div>
+      <p id="no-local-results"></p>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact-section" class="bk-contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-label">Get in Touch</div>
+        <h2 id="contact-heading">Contact Us</h2>
+        <p class="bk-contact-sub">Have questions or need a custom package? We respond within 24 hours.</p>
+        <div class="bk-contact-grid">
+          <div class="bk-contact-card">
+            <h3><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Our Office</h3>
+            <p><a href="tel:+254703161031">+254 703 161 031</a></p>
+            <p><a href="mailto:info@bluemoonjourneys.com">info@bluemoonjourneys.com</a></p>
+            <p>Nairobi, Kenya</p>
+          </div>
+          <div class="bk-contact-card">
+            <h3><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send a Message</h3>
+            <form class="bk-contact-form" novalidate aria-label="Contact form">
+              <input type="text"  name="contactName"    placeholder="Your Name"    required aria-label="Your name">
+              <input type="email" name="contactEmail"   placeholder="Your Email"   required aria-label="Your email">
+              <textarea name="contactMessage" placeholder="Your Message" rows="4"  required aria-label="Your message"></textarea>
+              <button type="submit" class="bk-cta-btn" style="width:100%;justify-content:center;">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legacy compat -->
+    <section class="booking-prompt" style="display:none;" aria-hidden="true">
+      <div class="container" style="display:none;"><form class="booking-form"></form></div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bk-footer" role="contentinfo">
+    <div class="container">
+      <div class="bk-footer-inner">
+        <a href="index.html" class="bk-footer-logo" aria-label="BlueMoon Travels homepage">
+          <img src="assets/images/favicon/android-chrome-192x192.png" alt="BlueMoon Travels logo" class="bk-footer-logo-img">
+          <span>BlueMoon<strong>Travels</strong></span>
+        </a>
+        <p class="bk-footer-copy">&copy; <span id="bk-footer-year"></span> BlueMoon Travels — All rights reserved.</p>
+        <div class="bk-footer-social" aria-label="Social media">
+          <a href="#" aria-label="Facebook"    rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"   rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X (Twitter)" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollToTopBtn" class="bk-scroll-top" aria-label="Scroll to top" title="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ===== BOOKING CONFIRMATION MODAL ===== -->
+  <div id="bookingConfirmationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" style="display:none;">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeBookingConfirmationModal()" aria-label="Close">&times;</button>
+      <div class="mpesa-header"><h2 id="confirmModalTitle">Confirm Your Booking</h2></div>
+      <div id="confMainContent" style="overflow-y:auto;flex:1;">
+        <div class="summary-card">
+          <div class="summary-grid">
+            <div class="summary-item full"><label>Destination</label><span id="confirmDestination">—</span></div>
+            <div class="summary-item"><label>Travellers</label>
+              <input type="number" id="confirmTravelersInput" min="1" value="1" class="traveler-input" aria-label="Number of travellers"></div>
+            <div class="summary-item"><label>Trip Dates</label><span id="confirmDates">—</span></div>
+          </div>
+          <div class="total-row"><label>Total Amount</label><span id="confirmAmount" class="total-amount">KES 0</span></div>
+          <div class="per-person-row"><span>Per traveller</span><span id="confirmPerPerson">KES 0</span></div>
+        </div>
+      </div>
+      <div class="modal-pay-footer">
+        <button id="confirmBookingButton" class="mpesa-btn">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i> Proceed to Payment
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button style="flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--bk-border);background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:.85rem;color:var(--bk-midnight);cursor:pointer;"
+                onclick="closeBookingConfirmationModal()">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== M-PESA PAYMENT MODAL ===== -->
+  <div id="mpesaPaymentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mpesaModalTitle" style="display:none;">
+    <div class="modal-content">
+      <button class="close-btn" onclick="mpesaPaymentHandler.closePaymentModal()" aria-label="Close payment modal">&times;</button>
+      <div id="mpesaLoaderOverlay" class="payment-loader-overlay">
+        <div class="loader-visual"><div class="spinner-outer"></div><i class="fa-solid fa-mobile-screen-button loader-icon" aria-hidden="true"></i></div>
+        <p class="status-text">Awaiting Payment…</p>
+        <p class="instruction-text">Please check your phone for the <strong>M-Pesa PIN prompt</strong>.</p>
+        <div class="loader-footer"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i><span id="pollingCountdown">Do not refresh or close this page</span></div>
+      </div>
+      <div id="mpesaMainContent">
+        <div class="mpesa-header">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" alt="M-Pesa" class="mpesa-logo">
+          <h2 id="mpesaModalTitle">Secure Checkout</h2>
+        </div>
+        <div class="summary-card">
+          <div class="summary-grid">
+            <div class="summary-item full"><label>Destination</label><span id="mpesaSummaryDestination">—</span></div>
+            <div class="summary-item"><label>Travellers</label><span id="mpesaSummaryTravelers">—</span></div>
+            <div class="summary-item"><label>Dates</label><span id="mpesaSummaryDate">—</span></div>
+          </div>
+          <div class="total-row"><label>Total Amount</label><span id="mpesaSummaryAmount" class="total-amount">KES 0</span></div>
+        </div>
+        <div class="payment-method-selector" role="tablist" aria-label="Payment method">
+          <button type="button" class="payment-method-tab active" data-method="mpesa"  role="tab" aria-selected="true">M-Pesa</button>
+          <button type="button" class="payment-method-tab"        data-method="card"   role="tab" aria-selected="false">Card</button>
+          <button type="button" class="payment-method-tab"        data-method="paypal" role="tab" aria-selected="false">PayPal</button>
+          <button type="button" class="payment-method-tab"        data-method="bank"   role="tab" aria-selected="false">Bank</button>
+        </div>
+        <form id="mpesaPaymentForm" class="form-area" novalidate>
+          <div class="payment-method-panel active" id="mpesaPanel" role="tabpanel">
+            <div class="form-group"><label for="mpesaPhoneNumber">M-Pesa Phone Number</label>
+              <div class="input-wrapper"><i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <input type="tel" id="mpesaPhoneNumber" name="mpesaPhoneNumber" placeholder="+254 712 345 678" pattern="^(\+?254|0)[17]\d{8}$" autocomplete="tel"></div>
+              <p class="input-hint">Ensure your phone is unlocked to receive the STK push prompt.</p></div>
+            <div class="security-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Processed via Safaricom M-Pesa API. We never store your PIN.</span></div>
+          </div>
+          <div class="payment-method-panel" id="cardPanel" role="tabpanel">
+            <div class="form-group"><label for="cardholderName">Cardholder Name</label><input type="text" id="cardholderName" name="cardholderName" placeholder="Name on card" autocomplete="cc-name"></div>
+            <div class="form-group"><label for="cardNumber">Card Number</label><input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+            <div class="form-row">
+              <div class="form-group half"><label for="cardExpiry">Expiry</label><input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY" maxlength="5"></div>
+              <div class="form-group half"><label for="cardCvv">CVV</label><input type="text" id="cardCvv" name="cardCvv" placeholder="123" maxlength="4"></div>
+            </div>
+            <div class="security-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Card details transmitted over TLS. Never stored on our servers.</span></div>
+          </div>
+          <div class="payment-method-panel" id="paypalPanel" role="tabpanel">
+            <div class="form-group"><label for="paypalEmail">PayPal Email</label><input type="email" id="paypalEmail" name="paypalEmail" placeholder="you@example.com"></div>
+            <div class="security-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>You will be redirected to PayPal to complete payment.</span></div>
+          </div>
+          <div class="payment-method-panel" id="bankPanel" role="tabpanel">
+            <div class="form-group"><label for="bankName">Bank Name</label><input type="text" id="bankName" name="bankName" placeholder="Your bank name"></div>
+            <div class="form-group"><label for="accountName">Account Name</label><input type="text" id="accountName" name="accountName" placeholder="Account holder name"></div>
+            <div class="form-group"><label for="accountNumber">Account Number</label><input type="text" id="accountNumber" name="accountNumber" placeholder="0123456789"></div>
+            <div class="security-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Confirm your transfer via email reference code.</span></div>
+          </div>
+        </form>
+        <div id="mpesaPaymentStatus" class="payment-status" role="status" aria-live="polite" style="display:none;"></div>
+      </div>
+      <div class="modal-pay-footer">
+        <button type="submit" id="mpesaSubmitButton" class="mpesa-btn" form="mpesaPaymentForm">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i> Pay <span id="btnAmount">KES 0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RECEIPT MODAL ===== -->
+  <div id="receiptModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" style="display:none;">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeReceiptModal()" aria-label="Close receipt">&times;</button>
+      <div class="mpesa-header">
+        <i class="fa-solid fa-circle-check" style="font-size:2rem;color:var(--bk-gold);display:block;margin-bottom:8px;" aria-hidden="true"></i>
+        <h2 id="receiptModalTitle">Booking Confirmed</h2>
+      </div>
+      <div style="overflow-y:auto;flex:1;">
+        <div class="summary-card">
+          <div class="summary-grid">
+            <div class="summary-item full"><label>Booking Reference</label><span id="receiptBookingId">—</span></div>
+            <div class="summary-item full"><label>Destination</label><span id="receiptDestination">—</span></div>
+            <div class="summary-item"><label>Amount Paid</label><span id="receiptAmount">—</span></div>
+            <div class="summary-item"><label>Travel Dates</label><span id="receiptDates">—</span></div>
+            <div class="summary-item full"><label>Transaction ID</label><span id="receiptTransactionId">—</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" style="padding:14px 20px 20px;">
+        <button class="mpesa-btn" style="flex:1;" onclick="closeReceiptModal()"><i class="fa-solid fa-xmark"></i> Close</button>
+        <button style="flex:1;padding:14px;border-radius:12px;border:1.5px solid var(--bk-border);background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:.85rem;color:var(--bk-midnight);cursor:pointer;"
+                onclick="window.location.href='index.html'">Return Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="api.js"></script>
+  <script src="mpesa.js"></script>
+  <script src="booking.js"></script>
+
+  <!-- Scope selector wired to filter engine -->
+  <script>
+    document.querySelectorAll('.scope-radio').forEach(radio => {
+      radio.addEventListener('change', () => {
+        // Mirror to the hidden select that the filter engine reads
+        const sel = document.getElementById('scope-select');
+        if (sel) { sel.value = radio.value; }
+        if (typeof applyFilters === 'function') applyFilters();
+      });
+    });
+  </script>
+
+  <!-- Hidden scope select consumed by booking.js -->
+  <select id="scope-select" style="display:none;" aria-hidden="true">
+    <option value="all">All</option>
+    <option value="kenya">Kenya</option>
+    <option value="international">International</option>
+  </select>
+
+</body>
+</html>
