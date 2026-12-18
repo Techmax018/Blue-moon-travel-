@@ -1,71 +1,77 @@
-🌙 Bluemoon Travel and Booking
-Bluemoon Travel and Booking is a comprehensive Node.js platform designed to streamline the travel experience. From browsing destinations to secure, instant payments via M-Pesa, this project handles the full lifecycle of a travel reservation.
+# BlueMoon Travels
 
-🚀 Core Functionalities
-Booking Engine: Frontend interface for selecting travel dates, destinations, and packages.
+BlueMoon Travels is a React/Vite travel frontend backed by a FastAPI API and Supabase Postgres. Bookings require a signed-in customer account. Payment processing is intentionally disabled until PayHero is configured and verified.
 
-M-Pesa Checkout: Seamless Lipa Na M-Pesa integration for instant booking confirmation.
+## Local setup
 
-Automated Bot: A notification bot (Telegram/WhatsApp) that alerts the admin of new bookings and sends tickets to customers.
+### 1. Configure Supabase
 
-Secure Backend: Robust Node.js API to manage inventory and transaction logs.
+Create a Supabase project and apply [`supabase/migrations/202612180001_initial_schema.sql`](./supabase/migrations/202612180001_initial_schema.sql) in the Supabase SQL Editor (or with the Supabase CLI). This creates the account, session, booking, and payment tables, enables row-level security, and grants database access only to the backend service role.
 
-🛠️ Tech Stack
-Frontend: HTML5, CSS3, JavaScript (Client-side validation for phone numbers).
+Copy `.env.example` to `.env`, then set:
 
-Backend: Node.js & Express.
+- `SUPABASE_URL` — the project URL from Supabase.
+- `SUPABASE_SERVICE_ROLE_KEY` — the server-only service role/secret key. Never use a service role key in `VITE_*` variables, frontend code, or source control.
+- `JWT_SECRET` — a random secret of at least 32 characters.
 
-Payments: Safaricom Daraja API (STK Push).
+Keep `.env` local; it is ignored by Git.
 
-Tools: dotenv (security), axios (API requests), nodemon (development).
+### 2. Install and start the API
 
-📲 M-Pesa Integration Flow for Bluemoon
-To ensure a "Bluemoon" customer has a smooth experience, the integration follows this workflow:
+Python 3.14 is configured for the backend. From the repository root:
 
-Selection: User selects a travel package (e.g., Mombasa Gateway - Ksh 15,000).
-
-Prompt: User enters their M-Pesa phone number.
-
-STK Push: The server triggers a secure pop-up on the user's phone.
-
-Validation: Once the user enters their PIN, Safaricom sends a ResultCode: 0 to our Callback URL.
-
-Confirmation: The Bluemoon Bot automatically sends a booking confirmation message to the user.
-
-📂 Project Organization
-Plaintext
-
-bluemoon-travel/
-├── public/              # Frontend (Travel landing page, booking forms)
-├── routes/              # API Routes (M-Pesa, Booking, User)
-├── bot/                 # Bot logic for notifications
-├── services/            # M-Pesa logic (Token generation, STK Push)
-├── .env                 # API Keys (Consumer Key, Secret, Shortcode)
-├── server.js            # Main entry point
-└── mpesa_guide.md       # Your step-by-step integration guide
-🚦 Getting Started
-Clone and Install:
-
-Bash
-
+```bash
 npm install
-Configure Environment: Create a .env file and add your Daraja credentials (see mpesa_guide.md for details).
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+npm start
+```
 
-Expose Localhost: Since Safaricom needs to talk to your server, run:
+For development with automatic reload:
 
-Bash
+```bash
+npm run dev
+```
 
-ngrok http 3000
-Launch:
+On Windows, create the environment with `py -3.14 -m venv .venv`; the npm scripts select `.venv\Scripts\python.exe`.
 
-Bash
+The API listens on port `5000` by default. `PORT` can override it.
 
-node server.js
+### 3. Start the frontend
 
-✨ Recent UI and payment improvements
+In another terminal:
 
-- Booking confirmation modal now lets users edit traveler count before payment.
-- Total price recalculates live as traveler count changes.
-- Payment flow now includes a polished standalone payment page with M-Pesa, Card, PayPal, and Bank Transfer methods.
-- Each payment method shows a dedicated confirmation panel and security notice.
-- Modal backdrop blur keeps the dialog sharp while dimming the page behind it.
+```bash
+npm run web:dev
+```
+
+The frontend reads `VITE_API_BASE_URL` (default: `http://localhost:5000`). Build and preview it with `npm run web:build` and `npm run web:preview`.
+
+## API overview
+
+- `GET /api/health` — liveness check; does not require Supabase.
+- `GET /api/ready` — readiness check; requires the Supabase health RPC.
+- `GET /api/docs` — interactive API docs outside production.
+- `GET /api/v1/destinations` — curated catalog and category/scope filters.
+- `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me` — account sessions.
+- `POST /api/v1/bookings`, `GET /api/v1/bookings`, `GET /api/v1/bookings/{id}`, `POST /api/v1/bookings/{id}/cancel` — customer-owned bookings.
+- `POST /api/v1/payments/initialize` and `GET /api/v1/payments/{booking_id}` — payment API placeholders; respond unavailable until a provider is configured.
+
+The API calculates booking amounts from the shared catalog and uses a database uniqueness constraint for idempotent retries. The migration creates new Supabase tables; it does not migrate or import any old MongoDB data.
+
+## Payments and deployment
+
+M-Pesa, card, PayPal, and bank transfer are not active. The checkout must not be presented as paid or successful until a payment provider is integrated and its callbacks are verified. Add future PayHero credentials through local environment variables or the deployment secret manager—never commit or paste secrets into source files or chat.
+
+The backend expects the Vercel environment variable names `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `JWT_SECRET`. Redeploy the backend after setting/changing them. For separate Vercel deployments, set the backend project root to `backend` (FastAPI entrypoint: `app/main.py`) and deploy the Vite frontend from the repository root. Also set `APP_ENV=production`, `COOKIE_SECURE=true`, `CORS_ORIGINS`, and `VITE_API_BASE_URL`. If frontend and API are on different sites, use `COOKIE_SAMESITE=none` with secure cookies and allow only the exact frontend origin. The backend's `backend/vercel.json` configures the API function duration. Verify `/api/ready`, registration, and booking persistence on a preview deployment before enabling production traffic.
+
+## Project layout
+
+- `src/` — React application, API client, account flow, and travel UI.
+- `data/destinations.json` — shared catalog source for frontend and API.
+- `backend/app/` — FastAPI application and API modules.
+- `backend/tests/` — focused API, authentication, and booking tests.
+- `supabase/migrations/` — SQL schema applied to the Supabase project.
+- `backend/` legacy JavaScript files are retained for reference and are not launched by the current npm scripts.
+
+If any credential was previously committed to Git, rotate it even though `.env` is now ignored and removed from the Git index.

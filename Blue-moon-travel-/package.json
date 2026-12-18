@@ -1,11 +1,12 @@
 {
   "name": "bluemoonjourneys-backend",
   "version": "1.0.0",
-  "description": "MERN backend for BlueMoonJourneys travel booking platform",
-  "main": "backend/server.js",
+  "description": "BlueMoon Travels React frontend and FastAPI booking API",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "nodemon backend/server.js",
+    "start": "npm run api:start",
+    "dev": "npm run api:dev",
+    "api:start": "node scripts/start-api.mjs",
+    "api:dev": "node scripts/start-api.mjs --reload",
     "web:dev": "vite --host 0.0.0.0",
     "web:build": "vite build",
     "web:preview": "vite preview --host 0.0.0.0"

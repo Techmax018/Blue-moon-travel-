@@ -54,9 +54,9 @@ app.get('/api/health', (req, res) => {
 });
 
 // Import Routes
-const bookingRoutes = require('./backend/routes/bookingRoutes');
-const destinationRoutes = require('./backend/routes/destinationRoutes');
-const mpesaRoutes = require('./backend/routes/mpesaRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
+const destinationRoutes = require('./routes/destinationRoutes');
+const mpesaRoutes = require('./routes/mpesaRoutes');
 
 // Use Routes
 app.use('/api/bookings', bookingRoutes);

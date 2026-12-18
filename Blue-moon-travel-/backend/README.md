@@ -1,94 +1,38 @@
-# BlueMoon Travel - MERN Backend
+# BlueMoon Travels API
 
-This is the backend API for the BlueMoon Travel booking platform built with Node.js, Express, and MongoDB.
+The active backend is a FastAPI application in `app/main.py`, using the Supabase async client to access Supabase Postgres. The older JavaScript/Express modules in this directory are retained for reference and are not used by the current npm scripts.
 
-## Project Structure
+## Local development
 
-```
-backend/
-├── config/           # Configuration files (database, environment)
-├── models/           # Mongoose models (User, Destination, Booking)
-├── controllers/      # Controller logic for each model
-├── routes/           # Express routes
-├── middleware/       # Custom middleware (authentication, etc.)
-└── server.js         # Main server file
-```
+Apply `../supabase/migrations/202612180001_initial_schema.sql` to the Supabase project. From the repository root:
 
-## Installation
-
-1. Install dependencies:
 ```bash
-npm install
-```
-
-2. Create a `.env` file in the root directory:
-```
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/bluemoon-travel
-JWT_SECRET=your_jwt_secret_key_change_in_production
-NODE_ENV=development
-```
-
-3. Make sure MongoDB is running on your system.
-
-## Available Scripts
-
-### Development Mode
-```bash
-npm run dev
-```
-Starts the server with nodemon (auto-reload on file changes)
-
-### Production Mode
-```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
 npm start
 ```
-Starts the server normally
 
-## API Endpoints
+Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and a `JWT_SECRET` of at least 32 characters in the root `.env`. The service role key is server-only and must never be exposed to the frontend. The API listens on port `5000` unless `PORT` is set. Use `npm run dev` for reload mode.
 
-### Destinations
-- `GET /api/destinations` - Get all destinations
-- `GET /api/destinations/:id` - Get a single destination
-- `POST /api/destinations` - Create a new destination
-- `PUT /api/destinations/:id` - Update a destination
-- `DELETE /api/destinations/:id` - Delete a destination
+## Routes
 
-### Bookings
-- `GET /api/bookings` - Get all bookings
-- `GET /api/bookings/:id` - Get a single booking
-- `GET /api/bookings/user/:userId` - Get bookings for a user
-- `POST /api/bookings` - Create a new booking
-- `PUT /api/bookings/:id` - Update a booking
-- `PUT /api/bookings/:id/cancel` - Cancel a booking
-- `DELETE /api/bookings/:id` - Delete a booking
+- `GET /api/health` and `GET /api/ready`
+- `GET /api/v1/destinations` and `GET /api/v1/destinations/{destination_id}`
+- `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`
+- `POST /api/v1/bookings`, `GET /api/v1/bookings`, `GET /api/v1/bookings/{booking_id}`, `POST /api/v1/bookings/{booking_id}/cancel`
+- `POST /api/v1/payments/initialize` and `GET /api/v1/payments/{booking_id}` are disabled placeholders until a provider is integrated.
 
-### Health Check
-- `GET /api/health` - Check if server is running
+The catalog is read from `../data/destinations.json`. Database endpoints return `503` until the Supabase connection and `api_health_check` RPC are available. The SQL migration creates the schema and constraints; it does not import old MongoDB data.
 
-## Models
+## Vercel
 
-### User
-- name, email, password, phone, address, profileImage, isAdmin, timestamps
+Create a separate Vercel project with this `backend/` directory as its root. Vercel detects the FastAPI application at `app/main.py`; `vercel.json` applies the configured function duration. Configure `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, and the production frontend origin in Vercel's environment settings, then redeploy. Do not expose the service role key as a `VITE_*` variable.
 
-### Destination
-- name, description, country, city, price, duration, image, rating, highlights, activities, bestTimeToVisit, maxGroupSize, isAvailable, timestamps
+## Tests
 
-### Booking
-- userId, destinationId, startDate, endDate, numberOfTravelers, totalPrice, status, specialRequests, paymentStatus, paymentMethod, timestamps
+```bash
+.venv/bin/python -m pip install -r backend/requirements-dev.txt
+PYTHONPATH=backend .venv/bin/python -m pytest backend/tests
+```
 
-## Next Steps
-
-1. Uncomment route imports in `server.js` once you're ready to use them
-2. Implement User authentication routes and controller
-3. Add middleware for protected routes
-4. Implement payment integration
-5. Add input validation for all endpoints
-6. Set up error handling and logging
-
-## Environment Variables
-
-- `PORT` - Server port (default: 5000)
-- `MONGO_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret key for JWT tokens
-- `NODE_ENV` - Environment (development/production)
+Tests use a fake Supabase client and do not require production credentials.
