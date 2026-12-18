@@ -19,11 +19,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     client: AsyncClient | None = None
     app.state.database_ready = False
 
-    if settings.supabase_url and settings.supabase_service_role_key.get_secret_value():
+    if settings.supabase_url and settings.supabase_secret_key.get_secret_value():
         try:
             client = await create_async_client(
                 settings.supabase_url,
-                settings.supabase_service_role_key.get_secret_value(),
+                settings.supabase_secret_key.get_secret_value(),
             )
             response = await client.rpc("api_health_check").execute()
             app.state.database_ready = response.data is True

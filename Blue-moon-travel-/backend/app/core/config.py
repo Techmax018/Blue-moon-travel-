@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr, model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,7 +12,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 class Settings(BaseSettings):
     app_env: Literal["development", "test", "staging", "production"] = "development"
     supabase_url: str = ""
-    supabase_service_role_key: SecretStr = SecretStr("")
+    supabase_secret_key: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices(
+            "SUPABASE_SECRET_KEY",
+            "SUPABASE_SERVICE_ROLE_KEY",
+        ),
+    )
     jwt_secret: SecretStr = SecretStr("")
     jwt_issuer: str = "bluemoon-travel-api"
     access_token_minutes: int = 15

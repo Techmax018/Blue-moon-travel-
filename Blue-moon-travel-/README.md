@@ -11,7 +11,7 @@ Create a Supabase project and apply [`supabase/migrations/202612180001_initial_s
 Copy `.env.example` to `.env`, then set:
 
 - `SUPABASE_URL` — the project URL from Supabase.
-- `SUPABASE_SERVICE_ROLE_KEY` — the server-only service role/secret key. Never use a service role key in `VITE_*` variables, frontend code, or source control.
+- `SUPABASE_SECRET_KEY` — the server-only Supabase secret key. Never use this key in `VITE_*` variables, frontend code, or source control. The backend also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` variable name.
 - `JWT_SECRET` — a random secret of at least 32 characters.
 
 Keep `.env` local; it is ignored by Git.
@@ -63,7 +63,7 @@ The API calculates booking amounts from the shared catalog and uses a database u
 
 M-Pesa, card, PayPal, and bank transfer are not active. The checkout must not be presented as paid or successful until a payment provider is integrated and its callbacks are verified. Add future PayHero credentials through local environment variables or the deployment secret manager—never commit or paste secrets into source files or chat.
 
-The backend expects the Vercel environment variable names `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `JWT_SECRET`. Redeploy the backend after setting/changing them. For separate Vercel deployments, set the backend project root to `backend` (FastAPI entrypoint: `app/main.py`) and deploy the Vite frontend from the repository root. Also set `APP_ENV=production`, `COOKIE_SECURE=true`, `CORS_ORIGINS`, and `VITE_API_BASE_URL`. If frontend and API are on different sites, use `COOKIE_SAMESITE=none` with secure cookies and allow only the exact frontend origin. The backend's `backend/vercel.json` configures the API function duration. Verify `/api/ready`, registration, and booking persistence on a preview deployment before enabling production traffic.
+The backend expects the Vercel environment variable names `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (or the legacy `SUPABASE_SERVICE_ROLE_KEY`), and `JWT_SECRET`. Redeploy the backend after setting/changing them. For the frontend deployment, use the repository root as the Vercel Root Directory; the root `vercel.json` overrides an incorrect preset, builds Vite into `dist`, and falls back to `index.html` for React Router routes. Configure its API URL using `VITE_API_BASE_URL`. Deploy the API as a separate Vercel project with the project root set to `backend` (FastAPI entrypoint: `app/main.py`); also set `APP_ENV=production`, `COOKIE_SECURE=true`, `CORS_ORIGINS`, and `COOKIE_SAMESITE=none` when frontend and API are on different sites. The backend's `backend/vercel.json` configures the API function duration. Verify `/api/ready`, registration, and booking persistence on a preview deployment before enabling production traffic.
 
 ## Project layout
 

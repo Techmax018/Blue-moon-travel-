@@ -7,6 +7,7 @@
     "dev": "npm run api:dev",
     "api:start": "node scripts/start-api.mjs",
     "api:dev": "node scripts/start-api.mjs --reload",
+    "build": "npm run web:build",
     "web:dev": "vite --host 0.0.0.0",
     "web:build": "vite build",
     "web:preview": "vite preview --host 0.0.0.0"

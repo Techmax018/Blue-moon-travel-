@@ -3,3 +3,5 @@
 !.env.example
 node_modules/
 /dist/
+__pycache__/
+*.py[cod]
