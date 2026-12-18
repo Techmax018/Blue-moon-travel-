@@ -39,8 +39,7 @@
       </a>
 
       <!-- Full nav — same links as index.html -->
-      <nav id="pm-navbar" aria-label="Site navigation"
-           style="display:flex;align-items:center;gap:2px;">
+      <nav id="pm-navbar" class="bk-nav" aria-label="Site navigation">
         <a href="index.html"              class="nav-link">Home</a>
         <a href="index.html#about"        class="nav-link">About</a>
         <a href="index.html#services"     class="nav-link">Services</a>
@@ -48,15 +47,15 @@
         <a href="booking.html"            class="nav-link">Packages</a>
         <a href="index.html#gallery"      class="nav-link">Gallery</a>
         <a href="index.html#contact"      class="nav-link">Contact</a>
-        <button id="backToBooking" class="nav-link nav-cta" style="border:none;cursor:pointer;">
+        <a href="booking.html" class="nav-link nav-cta">
           <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Booking
-        </button>
+        </a>
       </nav>
 
       <!-- Mobile hamburger -->
       <button id="pm-hamburger" aria-controls="pm-navbar" aria-expanded="false"
               aria-label="Open navigation menu" type="button"
-              class="hamburger-menu" style="display:none;">
+              class="hamburger-menu">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
       </button>
 
@@ -323,12 +322,32 @@
         });
       }
 
-      /* ── Back to booking ── */
-      const backBtn = document.getElementById('backToBooking');
+      /* ── Back to booking (now an <a>, wire backToBooking id for mpesa.js compat) ── */
+      const backBtn = document.querySelector('a[href="booking.html"].nav-cta');
       if (backBtn) {
-        backBtn.addEventListener('click', () => {
+        backBtn.id = 'backToBooking';
+        backBtn.addEventListener('click', (e) => {
+          e.preventDefault();
           try { localStorage.removeItem('pendingBookingData'); } catch (_) {}
           window.location.href = 'booking.html';
+        });
+      }
+
+      /* ── Mobile hamburger ── */
+      const pmHamburger = document.getElementById('pm-hamburger');
+      const pmNavbar    = document.getElementById('pm-navbar');
+      if (pmHamburger && pmNavbar) {
+        pmHamburger.addEventListener('click', () => {
+          const open = pmNavbar.classList.toggle('active');
+          pmHamburger.classList.toggle('active', open);
+          pmHamburger.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && pmNavbar.classList.contains('active')) {
+            pmNavbar.classList.remove('active');
+            pmHamburger.classList.remove('active');
+            pmHamburger.setAttribute('aria-expanded', 'false');
+          }
         });
       }
 

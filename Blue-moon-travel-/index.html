@@ -88,13 +88,23 @@
         <img src="assets/images/favicon/android-chrome-192x192.png" alt="BlueMoon Travels logo" class="logo-image">
         <span class="logo-wordmark">BlueMoon<strong>Travels</strong></span>
       </a>
+      <div class="mobile-header-actions">
+        <button class="mobile-header-icon" id="mobile-search-toggle" type="button"
+                aria-label="Search destinations" aria-expanded="false" aria-controls="mobile-home-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+        <a class="mobile-header-icon" href="#contact" aria-label="Profile and support">
+          <i class="fa-regular fa-user" aria-hidden="true"></i>
+        </a>
+      </div>
 
       <!-- Desktop Nav -->
       <nav class="navbar" id="navbar" aria-label="Main navigation">
         <a href="#home"         class="nav-link" data-section="home">Home</a>
         <a href="#about"        class="nav-link" data-section="about">About</a>
         <a href="#services"     class="nav-link" data-section="services">Services</a>
-        <a href="#destinations" class="nav-link" data-section="destinations">Destinations</a>
+        <a href="#destinations" class="nav-link" data-section="destinations"
+           data-mobile-href="#mobile-destinations">Destinations</a>
         <a href="#packages"     class="nav-link" data-section="packages">Packages</a>
         <a href="#gallery"      class="nav-link" data-section="gallery">Gallery</a>
         <a href="#contact"      class="nav-link" data-section="contact">Contact</a>
@@ -115,6 +125,11 @@
       </button>
 
     </div>
+    <form class="mobile-home-search" id="mobile-home-search" role="search" hidden>
+      <label class="sr-only" for="mobile-destination-search">Search destinations</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="mobile-destination-search" type="search" placeholder="Search a destination or escape">
+    </form>
   </header>
 
   <main id="main-content">
@@ -147,7 +162,7 @@
           Personalized journeys crafted for the discerning traveller. From East African safaris to European landmarks — every trip, flawlessly tailored.
         </p>
         <div class="hero-buttons fade-up delay-3">
-          <a href="#destinations" class="btn btn-gold">
+          <a href="#destinations" data-mobile-href="#mobile-destinations" class="btn btn-gold">
             <i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Destinations
           </a>
           <a href="#packages" class="btn btn-outline">
@@ -161,6 +176,50 @@
         <span class="scroll-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
       </a>
 
+    </section>
+
+    <section class="mobile-discovery" id="mobile-destinations" aria-label="Explore featured and popular destinations">
+      <div class="mobile-discovery-inner">
+        <div class="mobile-category-row">
+          <p class="mobile-discovery-eyebrow">Curated journeys</p>
+          <nav class="mobile-category-filters" id="mobile-category-filters" aria-label="Filter destinations">
+            <button type="button" class="mobile-category-pill is-active" data-filter="all" aria-pressed="true">All Destinations</button>
+            <button type="button" class="mobile-category-pill" data-filter="kenya" aria-pressed="false">Kenya</button>
+            <button type="button" class="mobile-category-pill" data-filter="international" aria-pressed="false">International</button>
+            <button type="button" class="mobile-category-pill" data-filter="adventure" aria-pressed="false">Adventure</button>
+            <button type="button" class="mobile-category-pill" data-filter="luxury" aria-pressed="false">Luxury</button>
+            <button type="button" class="mobile-category-pill" data-filter="beaches" aria-pressed="false">Beaches</button>
+            <button type="button" class="mobile-category-pill" data-filter="wildlife" aria-pressed="false">Wildlife</button>
+          </nav>
+        </div>
+
+        <div class="mobile-featured-heading">
+          <div>
+            <span class="mobile-section-kicker">BlueMoon selects</span>
+            <h2>Featured Destinations</h2>
+          </div>
+          <a href="booking.html" class="mobile-text-link">Explore all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="featured-carousel" id="featured-destination-carousel"
+             role="region" aria-label="Featured destination carousel"
+             aria-roledescription="carousel" tabindex="0">
+          <div class="featured-carousel-track" id="featured-destination-track"></div>
+        </div>
+        <div class="featured-carousel-dots" id="featured-destination-dots"
+             role="group" aria-label="Choose featured destination"></div>
+        <p class="sr-only" id="featured-destination-status" aria-live="polite"></p>
+
+        <div class="mobile-popular-heading">
+          <div>
+            <span class="mobile-section-kicker">Made for your next story</span>
+            <h2>Popular Destinations</h2>
+          </div>
+          <a href="booking.html" class="mobile-text-link">View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="mobile-popular-grid" id="mobile-popular-grid" aria-live="polite"></div>
+        <p class="mobile-destination-empty" id="mobile-destination-empty" hidden>No destinations match. Try another search or category.</p>
+      </div>
     </section>
 
 
@@ -202,10 +261,12 @@
           <div class="about-image-stack">
             <img src="assets/images/Kenya+Safari+Intl.jpg"
                  alt="Travellers on a Kenya safari game drive at sunset"
-                 class="about-img-main" loading="lazy">
+                 class="about-img-main" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=900&q=80'">
             <img src="assets/images/Family.jpg"
                  alt="Happy family enjoying a BlueMoon Travels tour"
-                 class="about-img-accent" loading="lazy">
+                 class="about-img-accent" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1476357471311-43c0db9fb2b4?auto=format&fit=crop&w=400&q=80'">
             <div class="about-badge fade-up delay-2">
               <i class="fa-solid fa-award" aria-hidden="true"></i>
               <span>Trusted Since 2024</span>
@@ -301,17 +362,18 @@
       <div class="section-inner">
         <div class="section-header">
           <span class="section-eyebrow fade-up">Where to Go</span>
-          <h2 id="destinations-heading" class="section-title centered fade-up delay-1">Featured Destinations</h2>
+          <h2 id="destinations-heading" class="section-title centered fade-up delay-1">Popular Destinations</h2>
           <p class="section-subtitle fade-up delay-2">A curated selection from our portfolio. Every destination comes with expert guidance and a fully personalised itinerary.</p>
         </div>
 
         <div class="destination-grid">
 
-          <article class="destination-card fade-up" aria-label="Destination: Maasai Mara Safari">
+          <article class="destination-card fade-up" aria-label="Destination: Maasai Mara Safari" data-destination-id="maasai-mara" data-scope="kenya" data-categories="kenya,wildlife,luxury,adventure">
             <div class="dest-image-wrap">
               <img src="assets/images/Maasai+Mara.jpg"
                    alt="Wildebeest migration crossing a river in the Maasai Mara, Kenya"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'">
               <span class="dest-badge dest-badge--signature">Signature</span>
             </div>
             <div class="dest-body">
@@ -328,11 +390,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up delay-1" aria-label="Destination: Diani Beach">
+          <article class="destination-card fade-up delay-1" aria-label="Destination: Diani Beach" data-destination-id="diani-beach" data-scope="kenya" data-categories="kenya,beaches,luxury">
             <div class="dest-image-wrap">
               <img src="assets/images/Diani+Beach.jpg"
                    alt="Pristine white-sand beach at Diani, Kenya"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'">
               <span class="dest-badge dest-badge--popular">Popular</span>
             </div>
             <div class="dest-body">
@@ -349,11 +412,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up delay-2" aria-label="Destination: Mount Kenya">
+          <article class="destination-card fade-up delay-2" aria-label="Destination: Mount Kenya" data-destination-id="mount-kenya" data-scope="kenya" data-categories="kenya,adventure">
             <div class="dest-image-wrap">
               <img src="assets/images/Mt+Kenya.jpg"
                    alt="Snow-capped peak of Mount Kenya with alpine landscape"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80'">
             </div>
             <div class="dest-body">
               <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Central Kenya</div>
@@ -369,11 +433,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up" aria-label="Destination: Amboseli">
+          <article class="destination-card fade-up" aria-label="Destination: Amboseli" data-destination-id="amboseli" data-scope="kenya" data-categories="kenya,wildlife,adventure">
             <div class="dest-image-wrap">
               <img src="assets/images/Amboseli.jpg"
                    alt="Elephants at Amboseli National Park with Kilimanjaro backdrop"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=80'">
               <span class="dest-badge dest-badge--new">New</span>
             </div>
             <div class="dest-body">
@@ -390,11 +455,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up delay-1" aria-label="Destination: Paris Trip">
+          <article class="destination-card fade-up delay-1" aria-label="Destination: Paris Trip" data-destination-id="paris" data-scope="international" data-categories="international,luxury">
             <div class="dest-image-wrap">
               <img src="assets/images/Paris+Trip.jpg"
                    alt="Eiffel Tower at sunset in Paris, France"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80'">
               <span class="dest-badge dest-badge--intl">International</span>
             </div>
             <div class="dest-body">
@@ -411,11 +477,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up delay-2" aria-label="Destination: Historical Rome">
+          <article class="destination-card fade-up delay-2" aria-label="Destination: Historical Rome" data-destination-id="rome" data-scope="international" data-categories="international">
             <div class="dest-image-wrap">
               <img src="assets/images/Historical+Rome.jpg"
                    alt="Ancient Roman Colosseum at golden hour"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80'">
               <span class="dest-badge dest-badge--intl">International</span>
             </div>
             <div class="dest-body">
@@ -432,11 +499,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up delay-1" aria-label="Destination: Luxury Cruise">
+          <article class="destination-card fade-up delay-1" aria-label="Destination: Luxury Cruise" data-destination-id="mediterranean-cruise" data-scope="international" data-categories="international,luxury,beaches">
             <div class="dest-image-wrap">
               <img src="assets/images/Luxury+Cruise.jpg"
                    alt="Luxury cruise ship on calm Mediterranean waters"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=900&q=80'">
               <span class="dest-badge dest-badge--signature">Luxury</span>
             </div>
             <div class="dest-body">
@@ -453,11 +521,12 @@
             </div>
           </article>
 
-          <article class="destination-card fade-up delay-2" aria-label="Destination: Nairobi City">
+          <article class="destination-card fade-up delay-2" aria-label="Destination: Nairobi City" data-destination-id="nairobi" data-scope="kenya" data-categories="kenya">
             <div class="dest-image-wrap">
               <img src="assets/images/Nairobi+City.jpg"
                    alt="Nairobi city skyline at dusk with modern skyscrapers"
-                   loading="lazy">
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611348524140-53c9a25263d6?auto=format&fit=crop&w=900&q=80'">
             </div>
             <div class="dest-body">
               <div class="dest-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Nairobi, Kenya</div>
@@ -493,7 +562,10 @@
 
           <article class="package-card package-card--featured fade-up" aria-label="Package: Maasai Mara Safari — 3 Days">
             <div class="package-image-wrap">
-              <img src="assets/images/Maasai+Mara.jpg" alt="Maasai Mara game drive at sunrise" loading="lazy">
+              <img src="assets/images/Maasai+Mara.jpg"
+                   alt="Maasai Mara game drive at sunrise with wildebeest"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'">
               <span class="package-featured-label">Most Popular</span>
             </div>
             <div class="package-body">
@@ -523,7 +595,10 @@
 
           <article class="package-card fade-up delay-1" aria-label="Package: Diani Beach Retreat — 4 Days">
             <div class="package-image-wrap">
-              <img src="assets/images/Beach+Relaxation.jpg" alt="Beach relaxation at Diani" loading="lazy">
+              <img src="assets/images/Diani+Beach.jpg"
+                   alt="Diani Beach pristine white sand coastline with turquoise water"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'">
             </div>
             <div class="package-body">
               <div class="package-meta">
@@ -552,7 +627,10 @@
 
           <article class="package-card fade-up delay-2" aria-label="Package: Mount Kenya Trek — 5 Days">
             <div class="package-image-wrap">
-              <img src="assets/images/Mountain+Trek.jpg" alt="Mountain trekking with stunning views" loading="lazy">
+              <img src="assets/images/Mt+Kenya.jpg"
+                   alt="Mount Kenya snow-capped summit and alpine moorland"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80'">
             </div>
             <div class="package-body">
               <div class="package-meta">
@@ -581,7 +659,10 @@
 
           <article class="package-card fade-up delay-1" aria-label="Package: Paris Escape — 5 Days">
             <div class="package-image-wrap">
-              <img src="assets/images/Paris+Trip.jpg" alt="Paris Eiffel Tower at sunset" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
+                   alt="Eiffel Tower illuminated at night above Paris rooftops"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='assets/images/Paris+Trip.jpg'">
               <span class="package-featured-label package-featured-label--intl">International</span>
             </div>
             <div class="package-body">
@@ -682,11 +763,12 @@
         <!-- Category Filters -->
         <div class="gallery-filters fade-up" role="group" aria-label="Filter gallery by category">
           <button class="gallery-filter-btn active" data-filter="all" aria-pressed="true">All</button>
-          <button class="gallery-filter-btn" data-filter="beaches" aria-pressed="false">Beaches</button>
-          <button class="gallery-filter-btn" data-filter="wildlife" aria-pressed="false">Wildlife</button>
-          <button class="gallery-filter-btn" data-filter="adventure" aria-pressed="false">Adventure</button>
-          <button class="gallery-filter-btn" data-filter="culture" aria-pressed="false">Culture</button>
-          <button class="gallery-filter-btn" data-filter="international" aria-pressed="false">International</button>
+          <button class="gallery-filter-btn" data-filter="staycation" aria-pressed="false">Staycation</button>
+          <button class="gallery-filter-btn" data-filter="vacation" aria-pressed="false">Vacation</button>
+          <button class="gallery-filter-btn" data-filter="baycation" aria-pressed="false">Baycation</button>
+          <button class="gallery-filter-btn" data-filter="safaris" aria-pressed="false">Safaris</button>
+          <button class="gallery-filter-btn" data-filter="marine" aria-pressed="false">Marine</button>
+          <button class="gallery-filter-btn" data-filter="city-tours" aria-pressed="false">City Tours</button>
         </div>
 
         <!-- Masonry Gallery Grid -->
@@ -694,7 +776,7 @@
 
           <!-- Item 1 — wildlife, tall -->
           <div class="gallery-item gallery-item--tall fade-up"
-               data-category="wildlife"
+               data-category="safaris"
                data-title="Maasai Mara"
                data-location="Kenya, East Africa"
                data-category-label="Wildlife Safari"
@@ -705,7 +787,8 @@
                aria-label="Gallery: Maasai Mara, Kenya — click to view fullscreen">
             <img src="assets/images/image1.jpg"
                  alt="Safari camp at sunset with acacia trees silhouetted against an orange sky"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Wildlife Safari</span>
@@ -726,7 +809,7 @@
 
           <!-- Item 2 — beaches -->
           <div class="gallery-item fade-up delay-1"
-               data-category="beaches"
+               data-category="baycation"
                data-title="Diani Beach"
                data-location="Mombasa, Kenya"
                data-category-label="Beach Escape"
@@ -737,7 +820,8 @@
                aria-label="Gallery: Diani Beach, Kenya">
             <img src="assets/images/Diani+Beach.jpg"
                  alt="Pristine white-sand beach at Diani with crystal-clear turquoise water"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Beach Escape</span>
@@ -758,7 +842,7 @@
 
           <!-- Item 3 — adventure -->
           <div class="gallery-item fade-up delay-2"
-               data-category="adventure"
+               data-category="staycation"
                data-title="Mountain Trek"
                data-location="Central Kenya"
                data-category-label="Adventure"
@@ -769,7 +853,8 @@
                aria-label="Gallery: Mountain Trek, Kenya">
             <img src="assets/images/image 3.jpg"
                  alt="Mountain hiking trail winding through pine forest at altitude"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Adventure</span>
@@ -790,7 +875,7 @@
 
           <!-- Item 4 — wildlife, wide -->
           <div class="gallery-item gallery-item--wide fade-up"
-               data-category="wildlife"
+               data-category="safaris"
                data-title="Lake Nakuru"
                data-location="Nakuru, Kenya"
                data-category-label="Wildlife"
@@ -801,7 +886,8 @@
                aria-label="Gallery: Lake Nakuru, Kenya">
             <img src="assets/images/Lake+Nakuru.jpg"
                  alt="Flamingos on Lake Nakuru with Acacia woodland in the background"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Wildlife</span>
@@ -822,7 +908,7 @@
 
           <!-- Item 5 — culture -->
           <div class="gallery-item fade-up delay-1"
-               data-category="culture"
+               data-category="city-tours"
                data-title="Cultural Heritage"
                data-location="East Africa"
                data-category-label="Culture"
@@ -833,7 +919,8 @@
                aria-label="Gallery: Cultural Heritage, East Africa">
             <img src="assets/images/Cultural Heritage.jpg"
                  alt="Traditional cultural ceremony with colourful costumes and decorations"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Culture</span>
@@ -854,7 +941,7 @@
 
           <!-- Item 6 — adventure, tall -->
           <div class="gallery-item gallery-item--tall fade-up delay-2"
-               data-category="adventure"
+               data-category="vacation"
                data-title="Solo Explorer"
                data-location="East Africa"
                data-category-label="Adventure"
@@ -865,7 +952,8 @@
                aria-label="Gallery: Solo Explorer, East Africa">
             <img src="assets/images/Solo+Explorer.jpg"
                  alt="Solo traveller on a rugged path with vast wilderness ahead"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531761535209-83e24c0d41db?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Adventure</span>
@@ -886,7 +974,7 @@
 
           <!-- Item 7 — international -->
           <div class="gallery-item fade-up"
-               data-category="international"
+               data-category="city-tours"
                data-title="Paris Trip"
                data-location="Paris, France"
                data-category-label="International"
@@ -897,7 +985,8 @@
                aria-label="Gallery: Paris, France">
             <img src="assets/images/Paris+Trip.jpg"
                  alt="Eiffel Tower in Paris illuminated at dusk"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">International</span>
@@ -918,7 +1007,7 @@
 
           <!-- Item 8 — beaches -->
           <div class="gallery-item fade-up delay-1"
-               data-category="beaches"
+               data-category="marine"
                data-title="Beach Relaxation"
                data-location="Kenya Coast"
                data-category-label="Beach Escape"
@@ -929,7 +1018,8 @@
                aria-label="Gallery: Beach Relaxation, Kenya Coast">
             <img src="assets/images/Beach+Relaxation.jpg"
                  alt="Person relaxing on a tropical beach with clear blue water"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">Beach Escape</span>
@@ -950,7 +1040,7 @@
 
           <!-- Item 9 — international -->
           <div class="gallery-item fade-up delay-2"
-               data-category="international"
+               data-category="vacation"
                data-title="China's Great Wall"
                data-location="China"
                data-category-label="International"
@@ -961,7 +1051,8 @@
                aria-label="Gallery: China's Great Wall">
             <img src="assets/images/China's Great Wall.jpg"
                  alt="The Great Wall of China stretching across a mountain ridge at sunrise"
-                 loading="lazy" class="gallery-img">
+                 loading="lazy" class="gallery-img"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=900&q=80'">
             <div class="gallery-reveal" aria-hidden="true">
               <div class="gallery-reveal-inner">
                 <span class="gallery-category-tag">International</span>
@@ -980,6 +1071,8 @@
             </button>
           </div>
 
+          <div class="gallery-deck-progress" id="gallery-deck-progress" aria-label="Photo position"></div>
+          <div class="gallery-deck-hint" id="gallery-deck-hint">↑ Next Photo <span>•</span> ←→ Category</div>
         </div><!-- /.gallery-masonry -->
 
         <p class="gallery-no-results" id="gallery-no-results" role="status" aria-live="polite" style="display:none;">
@@ -1270,6 +1363,24 @@
   <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">
     <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
   </button>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a class="mobile-bottom-link is-active" href="#home" data-mobile-nav="home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span>
+    </a>
+    <a class="mobile-bottom-link" href="#mobile-destinations" data-mobile-nav="destinations">
+      <i class="fa-solid fa-compass" aria-hidden="true"></i><span>Destinations</span>
+    </a>
+    <a class="mobile-bottom-link" href="#packages" data-mobile-nav="packages">
+      <i class="fa-solid fa-suitcase" aria-hidden="true"></i><span>Packages</span>
+    </a>
+    <a class="mobile-bottom-link" href="booking.html" data-mobile-nav="bookings">
+      <i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Bookings</span>
+    </a>
+    <a class="mobile-bottom-link" href="#contact" data-mobile-nav="profile" aria-label="Profile and contact support">
+      <i class="fa-regular fa-user" aria-hidden="true"></i><span>Profile</span>
+    </a>
+  </nav>
 
   <!-- Scripts — existing integrations preserved -->
   <script src="scripts.js"></script>

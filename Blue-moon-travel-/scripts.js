@@ -312,9 +312,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterBtns  = $$('.gallery-filter-btn');
   const galleryGrid = $('#gallery-grid');
   const noResults   = $('#gallery-no-results');
+  const galleryDeckProgress = $('#gallery-deck-progress');
+  const galleryDeckHint = $('#gallery-deck-hint');
+  const galleryPositions = Object.create(null);
+  const galleryCategories = ['all', 'staycation', 'vacation', 'baycation', 'safaris', 'marine', 'city-tours'];
+  let activeGalleryCategory = 'all';
+  let galleryTouchStart = null;
+  let suppressGalleryClick = false;
+
+  function renderGalleryDeck(filter) {
+    if (!galleryGrid) return;
+    const items = $$('.gallery-item', galleryGrid);
+    const visibleItems = items.filter(item => !item.classList.contains('is-hidden'));
+    items.forEach(item => item.classList.remove('deck-active'));
+    if (!visibleItems.length) {
+      if (galleryDeckProgress) galleryDeckProgress.textContent = '0 / 0';
+      return;
+    }
+
+    const position = Math.min(galleryPositions[filter] || 0, visibleItems.length - 1);
+    galleryPositions[filter] = position;
+    visibleItems[position].classList.add('deck-active');
+    if (galleryDeckProgress) {
+      galleryDeckProgress.textContent = `${position + 1} / ${visibleItems.length}`;
+      galleryDeckProgress.setAttribute('aria-label', `Photo ${position + 1} of ${visibleItems.length}`);
+    }
+  }
 
   function applyFilter(filter) {
     if (!galleryGrid) return;
+    activeGalleryCategory = filter;
 
     const items = $$('.gallery-item', galleryGrid);
     let visibleCount = 0;
@@ -340,6 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (noResults) {
       noResults.style.display = visibleCount === 0 ? 'block' : 'none';
     }
+    renderGalleryDeck(filter);
   }
 
   filterBtns.forEach(btn => {
@@ -350,6 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.setAttribute('aria-pressed', String(b === btn));
       });
       applyFilter(filter);
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     });
 
     // Keyboard activation
@@ -359,9 +388,43 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Initialise — all items visible
+  if (galleryGrid) applyFilter('all');
+
   if (galleryGrid) {
-    $$('.gallery-item', galleryGrid).forEach(item => item.classList.add('is-visible-filter'));
+    galleryGrid.addEventListener('touchstart', event => {
+      if (!window.matchMedia('(max-width: 767px)').matches || event.target.closest('button, a')) return;
+      const touch = event.changedTouches[0];
+      galleryTouchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+    galleryGrid.addEventListener('touchend', event => {
+      if (!galleryTouchStart) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - galleryTouchStart.x;
+      const dy = touch.clientY - galleryTouchStart.y;
+      galleryTouchStart = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 42) return;
+      suppressGalleryClick = true;
+
+      if (Math.abs(dx) > Math.abs(dy)) {
+        const categoryIndex = galleryCategories.indexOf(activeGalleryCategory);
+        const nextIndex = Math.max(0, Math.min(galleryCategories.length - 1, categoryIndex + (dx < 0 ? 1 : -1)));
+        const nextFilter = galleryCategories[nextIndex];
+        filterBtns.find(button => button.dataset.filter === nextFilter)?.click();
+      } else {
+        const visibleItems = $$('.gallery-item:not(.is-hidden)', galleryGrid);
+        if (visibleItems.length > 1) {
+          const currentPosition = galleryPositions[activeGalleryCategory] || 0;
+          galleryPositions[activeGalleryCategory] = (currentPosition + (dy < 0 ? 1 : -1) + visibleItems.length) % visibleItems.length;
+          renderGalleryDeck(activeGalleryCategory);
+        }
+      }
+
+      galleryDeckHint?.classList.add('is-dismissed');
+      window.setTimeout(() => { suppressGalleryClick = false; }, 500);
+    }, { passive: true });
+    galleryGrid.addEventListener('touchcancel', () => { galleryTouchStart = null; }, { passive: true });
   }
+  window.setTimeout(() => galleryDeckHint?.classList.add('is-dismissed'), 6500);
 
 
   /* ============================================================
@@ -397,6 +460,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Mobile / touch: first tap → show info, second tap → lightbox
       item.addEventListener('click', e => {
+        if (suppressGalleryClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressGalleryClick = false;
+          return;
+        }
         if (!isTouchDevice()) {
           // On non-touch, clicking the card body opens lightbox
           // (Book Now button has its own href, stopPropagation above)

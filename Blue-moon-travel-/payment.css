@@ -539,6 +539,31 @@ html, body {
 }
 
 /* ── Responsive ── */
+/* Mobile nav on payment page (inherits bk-nav rules from booking.css,
+   but payment.css loads after so we ensure the hamburger shows) */
+@media (max-width: 1024px) {
+  .bk-header .hamburger-menu { display: flex; }
+  .bk-nav:not(.active) { display: none; }
+  .bk-nav.active {
+    position: absolute;
+    top: 68px; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(7,27,51,0.98);
+    border-top: 1px solid rgba(201,162,75,0.15);
+    padding: 12px 0 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    z-index: 999;
+    display: flex;
+  }
+  .bk-nav.active .nav-link {
+    padding: 12px 28px;
+    border-radius: 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+}
+
 @media (max-width: 540px) {
   .modal { padding: 12px 10px; }
   .modal-content { border-radius: 16px; max-height: 94vh; }

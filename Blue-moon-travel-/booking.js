@@ -16,7 +16,7 @@ const localTrips = [
     location: 'Central Kenya',
     desc:     'Summit Africa\'s second-highest peak across dramatic moorlands, glacial valleys and rare alpine wildlife.',
     price:    68000, currency: 'KES',
-    image:    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80',
+    image:    'assets/images/Mt+Kenya.jpg',
     duration: '4 Days / 3 Nights', durationDays: 4,
     rating: 4.8, reviews: 143,
     badge: null, types: ['Adventure','Solo'], scope: 'kenya',
@@ -26,7 +26,7 @@ const localTrips = [
     location: 'Maasai Mara, Kenya',
     desc:     'Witness a million wildebeest thunder across the Mara River. Morning balloon safaris, Big Five tracking and luxury tented camps.',
     price:    95000, currency: 'KES',
-    image:    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+    image:    'assets/images/Maasai+Mara.jpg',
     duration: '4 Days / 3 Nights', durationDays: 4,
     rating: 4.9, reviews: 412,
     badge: 'Signature', types: ['Wildlife','Luxury','Family'], scope: 'kenya',
@@ -36,7 +36,7 @@ const localTrips = [
     location: 'Diani, Kenya',
     desc:     'Pristine white sands, coral reefs, water sports, and candlelit beach dinners on Kenya\'s most beautiful coast.',
     price:    64000, currency: 'KES',
-    image:    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+    image:    'assets/images/Diani+Beach.jpg',
     duration: '5 Days / 4 Nights', durationDays: 5,
     rating: 4.7, reviews: 227,
     badge: 'Popular', types: ['Relaxation','Luxury','Family'], scope: 'kenya',
@@ -46,7 +46,7 @@ const localTrips = [
     location: 'Amboseli, Kenya',
     desc:     'Iconic elephant herds silhouetted against Kilimanjaro at dawn, Maasai cultural visits, and open savannah game drives.',
     price:    58000, currency: 'KES',
-    image:    'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=80',
+    image:    'assets/images/Amboseli.jpg',
     duration: '3 Days / 2 Nights', durationDays: 3,
     rating: 4.6, reviews: 189,
     badge: null, types: ['Wildlife','Cultural'], scope: 'kenya',
@@ -262,6 +262,51 @@ const internationalTrips = [
 /* Combined catalog — used by unified filter */
 const allDestinations = [...localTrips, ...internationalTrips];
 
+const travelCategories = [
+  { id: 'all', label: 'All' },
+  { id: 'staycation', label: 'Staycation' },
+  { id: 'vacation', label: 'Vacation' },
+  { id: 'baycation', label: 'Baycation' },
+  { id: 'safaris', label: 'Safaris' },
+  { id: 'marine', label: 'Marine' },
+  { id: 'city-tours', label: 'City Tours' },
+];
+
+const destinationCategories = {
+  'Mount Kenya Trek': ['staycation'],
+  'Maasai Mara Great Migration Safari': ['safaris'],
+  'Diani Beach Escape': ['baycation'],
+  'Amboseli Elephant Safari': ['safaris'],
+  "Lake Naivasha & Hell's Gate Cycling Tour": ['staycation'],
+  'Lamu Island Cultural Retreat': ['baycation', 'vacation'],
+  'Samburu National Reserve Expedition': ['safaris'],
+  'Watamu Marine Park & Reef Dive': ['baycation', 'marine'],
+  'Tsavo East & West Wilderness Safari': ['safaris'],
+  'Lake Nakuru Flamingo & Rhino Tour': ['safaris', 'staycation'],
+  'Kisumu & Lake Victoria Getaway': ['staycation'],
+  'Nanyuki & Ol Pejeta Conservancy': ['staycation', 'safaris'],
+  'Paris Escape': ['vacation', 'city-tours'],
+  'Santorini Sunset Retreat': ['vacation', 'baycation'],
+  'Dubai Luxury & Desert Safari': ['vacation', 'city-tours', 'safaris'],
+  'Bali Tropical Sanctuary': ['vacation', 'baycation'],
+  'Maldives Overwater Villas': ['baycation', 'marine', 'vacation'],
+  'Swiss Alps Scenic Express': ['vacation'],
+  'Kyoto Cultural Discovery': ['vacation', 'city-tours'],
+  'Cape Town Coastal Explorer': ['vacation', 'city-tours'],
+  'Zanzibar Spice & Beach Getaway': ['baycation', 'marine', 'vacation'],
+  'Victoria Falls & Chobe Safari': ['safaris', 'vacation'],
+  'Istanbul & Cappadocia Hot Air Balloons': ['vacation', 'city-tours'],
+  'Cairo Pyramids & Nile Cruise': ['vacation', 'city-tours', 'marine'],
+};
+
+function getDestinationCategories(trip) {
+  return destinationCategories[trip.title] || [];
+}
+
+function getCategoryLabel(categoryId) {
+  return travelCategories.find(category => category.id === categoryId)?.label || categoryId;
+}
+
 
 /* ============================================================
    RENDER — builds unified modern card HTML
@@ -291,7 +336,7 @@ function renderTrips(trips, gridEl, noResultsEl) {
     card.className = 'trip-card';
     card.setAttribute('role', 'listitem');
     card.setAttribute('data-scope', trip.scope);
-    card.setAttribute('data-types', (trip.types || []).join(',').toLowerCase());
+    card.setAttribute('data-types', getDestinationCategories(trip).join(','));
 
     card.innerHTML = `
       <div class="trip-card-img-wrap">
@@ -388,7 +433,7 @@ function applyFilters() {
   /* Filter */
   let result = pool.filter(t => {
     if (types.length) {
-      const tripTypes = (t.types || []).map(x => x.toLowerCase());
+      const tripTypes = getDestinationCategories(t);
       if (!types.some(ft => tripTypes.includes(ft))) return false;
     }
     if (normalisePrice(t) > maxPrice) return false;
@@ -406,7 +451,9 @@ function applyFilters() {
   /* Render */
   const grid     = document.getElementById('unified-trip-grid');
   const noResult = document.getElementById('no-results-msg');
+  currentFilteredTrips = result;
   renderTrips(result, grid, noResult);
+  renderMobileDeck(result);
 
   /* Count label */
   const scopeLabel = scope === 'kenya' ? 'Kenya' : scope === 'international' ? 'International' : 'All';
@@ -449,9 +496,19 @@ function renderFilterChips({ types, sortBy, maxPrice, minDays, maxDays }) {
   };
 
   types.forEach(t => {
-    addChip(t, () => {
+    addChip(getCategoryLabel(t), () => {
       const cb = [...document.querySelectorAll('.filter-type')].find(c => c.value.toLowerCase() === t);
-      if (cb) { cb.checked = false; applyFilters(); }
+      if (cb) {
+        cb.checked = false;
+        const selected = [...document.querySelectorAll('.filter-type:checked')];
+        activeDeckCategory = selected.length === 1 ? selected[0].value : 'all';
+        document.querySelectorAll('.deck-category-pill').forEach(pill => {
+          const active = selected.length ? selected.length === 1 && selected[0].value === pill.dataset.category : pill.dataset.category === 'all';
+          pill.classList.toggle('is-active', active);
+          pill.setAttribute('aria-pressed', String(active));
+        });
+        applyFilters();
+      }
     });
   });
 
@@ -478,6 +535,77 @@ function updatePriceDisplay() {
   const el  = document.getElementById('price-range');
   const val = document.getElementById('price-range-value');
   if (el && val) val.textContent = `Up to $${Number(el.value).toLocaleString()} USD`;
+}
+
+/* ============================================================
+   MOBILE DESTINATION DECK
+   ============================================================ */
+let activeDeckCategory = 'all';
+const deckPositions = Object.create(null);
+let initialDeckTrip = null;
+let currentFilteredTrips = [];
+
+function renderMobileDeck(trips) {
+  const card = document.getElementById('mobile-trip-card');
+  const progress = document.getElementById('booking-deck-progress');
+  if (!card || !progress) return;
+
+  const categoryKey = activeDeckCategory;
+  if (initialDeckTrip && trips.includes(initialDeckTrip)) {
+    deckPositions[categoryKey] = trips.indexOf(initialDeckTrip);
+    initialDeckTrip = null;
+  }
+  const position = Math.min(deckPositions[categoryKey] || 0, Math.max(0, trips.length - 1));
+  deckPositions[categoryKey] = position;
+
+  if (!trips.length) {
+    card.style.backgroundImage = 'linear-gradient(145deg,#071B33,#174F83)';
+    card.innerHTML = '<div class="deck-card-copy"><h3>No trips found</h3><span class="deck-card-location">Adjust your filters to explore more destinations.</span></div>';
+    progress.textContent = '0 / 0';
+    return;
+  }
+
+  const trip = trips[position];
+  const category = getDestinationCategories(trip)[0] || categoryKey;
+  const categoryText = categoryKey === 'all' ? getCategoryLabel(category) : getCategoryLabel(categoryKey);
+  const scopeText = trip.scope === 'kenya' ? 'Kenya' : 'International';
+  const priceKes = trip.currency === 'KES' ? trip.price : Math.round(trip.price * 130);
+  const duration = `${trip.durationDays} ${trip.durationDays === 1 ? 'Day' : 'Days'}`;
+  const tripIndex = allDestinations.indexOf(trip);
+
+  card.style.backgroundImage = `url("${trip.image}")`;
+  card.innerHTML = `
+    <div class="deck-card-top">
+      <span class="deck-category-badge">${escHtml(categoryText)} • ${scopeText}</span>
+    </div>
+    <button class="deck-save-button" type="button" aria-label="Save ${escHtml(trip.title)}" aria-pressed="false">
+      <i class="fa-regular fa-heart" aria-hidden="true"></i>
+    </button>
+    <div class="deck-card-copy">
+      <span class="deck-card-scope">${escHtml(trip.location)}</span>
+      <h3>${escHtml(trip.title)}</h3>
+      <div class="deck-card-bottom">
+        <div>
+          <span class="deck-card-duration">${duration}</span>
+          <span class="deck-card-price">Ksh ${priceKes.toLocaleString()}</span>
+        </div>
+        <button class="deck-book-button" type="button">Book Now <span aria-hidden="true">→</span></button>
+      </div>
+    </div>`;
+
+  card.querySelector('.deck-save-button').addEventListener('click', event => {
+    const button = event.currentTarget;
+    const saved = button.classList.toggle('is-saved');
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', `${saved ? 'Remove' : 'Save'} ${trip.title}`);
+    button.querySelector('i').className = saved ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+  });
+  card.querySelector('.deck-book-button').addEventListener('click', () => {
+    openBookingConfirmationModal(createBookingDataFromTrip(trip));
+  });
+  card.dataset.tripIndex = String(tripIndex);
+  progress.textContent = `${position + 1} / ${trips.length}`;
+  progress.setAttribute('aria-label', `Destination ${position + 1} of ${trips.length}`);
 }
 
 
@@ -529,7 +657,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Unified filter listeners ── */
   document.getElementById('scope-select')?.addEventListener('change', applyFilters);
   document.getElementById('sort-by')?.addEventListener('change', applyFilters);
-  document.querySelectorAll('.filter-type').forEach(el => el.addEventListener('change', applyFilters));
+  document.querySelectorAll('.filter-type').forEach(el => el.addEventListener('change', () => {
+    const selected = [...document.querySelectorAll('.filter-type:checked')];
+    activeDeckCategory = selected.length === 1 ? selected[0].value : 'all';
+    updateBookingCategoryPills();
+    applyFilters();
+  }));
   document.getElementById('price-range')?.addEventListener('input', () => { updatePriceDisplay(); applyFilters(); });
   document.getElementById('duration-min')?.addEventListener('input', applyFilters);
   document.getElementById('duration-max')?.addEventListener('input', applyFilters);
@@ -537,6 +670,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Clear all filters ── */
   document.getElementById('clear-all-filters')?.addEventListener('click', () => {
     document.querySelectorAll('.filter-type').forEach(c => c.checked = false);
+    activeDeckCategory = 'all';
+    updateBookingCategoryPills();
+    const scopeAll = document.getElementById('scope-all');
+    const scopeSelect = document.getElementById('scope-select');
+    if (scopeAll) scopeAll.checked = true;
+    if (scopeSelect) scopeSelect.value = 'all';
     const pr = document.getElementById('price-range');
     if (pr) { pr.value = pr.max; updatePriceDisplay(); }
     const dm  = document.getElementById('duration-min');  if (dm)  dm.value  = '';
@@ -547,13 +686,120 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Mobile filter drawer ── */
   const drawerToggle = document.getElementById('filter-drawer-toggle');
   const drawerBody   = document.getElementById('filter-drawer-body');
+  const mobileFilterTrigger = document.getElementById('mobile-filter-trigger');
+  const closeFilterSheet = document.getElementById('close-filter-sheet');
+  const setFilterSheetOpen = open => {
+    if (!drawerBody) return;
+    drawerBody.classList.toggle('is-open', open);
+    document.body.classList.toggle('filter-sheet-open', open);
+    [drawerToggle, mobileFilterTrigger].filter(Boolean).forEach(button => {
+      button.setAttribute('aria-expanded', String(open));
+      button.classList.toggle('is-open', open);
+    });
+  };
   if (drawerToggle && drawerBody) {
     drawerToggle.addEventListener('click', () => {
-      const open = drawerBody.classList.toggle('is-open');
-      drawerToggle.classList.toggle('is-open', open);
-      drawerToggle.setAttribute('aria-expanded', String(open));
+      setFilterSheetOpen(!drawerBody.classList.contains('is-open'));
     });
   }
+  mobileFilterTrigger?.addEventListener('click', () => setFilterSheetOpen(true));
+  closeFilterSheet?.addEventListener('click', () => setFilterSheetOpen(false));
+  document.addEventListener('click', event => {
+    if (document.body.classList.contains('filter-sheet-open')
+      && !drawerBody?.contains(event.target)
+      && !mobileFilterTrigger?.contains(event.target)
+      && !drawerToggle?.contains(event.target)) setFilterSheetOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('filter-sheet-open')) setFilterSheetOpen(false);
+  });
+
+  /* ── Category pills and two-axis deck gestures ── */
+  const bookingPills = [...document.querySelectorAll('.deck-category-pill')];
+  const categoryChecks = [...document.querySelectorAll('.filter-type')];
+  const deckCard = document.getElementById('mobile-trip-card');
+  const gestureHint = document.getElementById('booking-gesture-hint');
+  let pointerStart = null;
+
+  function updateBookingCategoryPills() {
+    const checked = [...document.querySelectorAll('.filter-type:checked')].map(input => input.value);
+    bookingPills.forEach(pill => {
+      const active = checked.length ? checked.length === 1 && checked[0] === pill.dataset.category : pill.dataset.category === 'all';
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function chooseBookingCategory(categoryId) {
+    activeDeckCategory = categoryId;
+    categoryChecks.forEach(input => { input.checked = input.value === categoryId; });
+    if (categoryId === 'all') categoryChecks.forEach(input => { input.checked = false; });
+    updateBookingCategoryPills();
+    const pill = bookingPills.find(button => button.dataset.category === categoryId);
+    pill?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    applyFilters();
+  }
+
+  bookingPills.forEach(pill => pill.addEventListener('click', () => chooseBookingCategory(pill.dataset.category)));
+
+  function moveBookingDeck(axis, direction) {
+    const deck = document.getElementById('mobile-trip-card');
+    if (!deck) return;
+    deck.classList.add('is-transitioning');
+    if (axis === 'vertical') {
+      const trips = currentFilteredTrips;
+      if (trips.length > 1) {
+        const current = deckPositions[activeDeckCategory] || 0;
+        deckPositions[activeDeckCategory] = (current + direction + trips.length) % trips.length;
+      }
+      renderMobileDeck(currentFilteredTrips);
+    } else {
+      const currentIndex = travelCategories.findIndex(category => category.id === activeDeckCategory);
+      const nextIndex = Math.max(0, Math.min(travelCategories.length - 1, currentIndex + direction));
+      if (nextIndex !== currentIndex) chooseBookingCategory(travelCategories[nextIndex].id);
+    }
+    window.setTimeout(() => deck.classList.remove('is-transitioning'), 180);
+    gestureHint?.classList.add('is-dismissed');
+  }
+
+  if (deckCard) {
+    deckCard.addEventListener('pointerdown', event => {
+      if (event.target.closest('button, a')) return;
+      pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+      deckCard.setPointerCapture(event.pointerId);
+    });
+    deckCard.addEventListener('pointerup', event => {
+      if (!pointerStart || pointerStart.id !== event.pointerId) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      pointerStart = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 42) return;
+      if (Math.abs(dx) > Math.abs(dy)) moveBookingDeck('horizontal', dx < 0 ? 1 : -1);
+      else moveBookingDeck('vertical', dy < 0 ? 1 : -1);
+    });
+    deckCard.addEventListener('pointercancel', () => { pointerStart = null; });
+  }
+
+  const requestedCategory = new URLSearchParams(window.location.search).get('category')?.toLowerCase().replace(/\s+/g, '-');
+  const requestedDestination = new URLSearchParams(window.location.search).get('dest')?.toLowerCase();
+  if (requestedCategory && travelCategories.some(category => category.id === requestedCategory)) {
+    activeDeckCategory = requestedCategory;
+    const categoryInput = categoryChecks.find(input => input.value === requestedCategory);
+    if (categoryInput) categoryInput.checked = true;
+  }
+  if (requestedDestination) {
+    initialDeckTrip = allDestinations.find(trip => {
+      const slug = trip.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return slug.startsWith(requestedDestination);
+    }) || null;
+    if (initialDeckTrip && !requestedCategory) {
+      activeDeckCategory = getDestinationCategories(initialDeckTrip)[0] || 'all';
+      const categoryInput = categoryChecks.find(input => input.value === activeDeckCategory);
+      if (categoryInput) categoryInput.checked = true;
+    }
+  }
+  updateBookingCategoryPills();
+  window.setTimeout(() => gestureHint?.classList.add('is-dismissed'), 6500);
 
   /* ── Payment method tabs ── */
   const paymentTabs   = document.querySelectorAll('.payment-method-tab');

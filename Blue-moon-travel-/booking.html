@@ -112,6 +112,21 @@
         <div class="bar"></div><div class="bar"></div><div class="bar"></div>
       </button>
     </div>
+    <div class="mobile-deck-bar">
+      <nav class="deck-category-pills" id="booking-category-pills" aria-label="Browse travel categories">
+        <button type="button" class="deck-category-pill is-active" data-category="all" aria-pressed="true">All</button>
+        <button type="button" class="deck-category-pill" data-category="staycation" aria-pressed="false">Staycation</button>
+        <button type="button" class="deck-category-pill" data-category="vacation" aria-pressed="false">Vacation</button>
+        <button type="button" class="deck-category-pill" data-category="baycation" aria-pressed="false">Baycation</button>
+        <button type="button" class="deck-category-pill" data-category="safaris" aria-pressed="false">Safaris</button>
+        <button type="button" class="deck-category-pill" data-category="marine" aria-pressed="false">Marine</button>
+        <button type="button" class="deck-category-pill" data-category="city-tours" aria-pressed="false">City Tours</button>
+      </nav>
+      <button class="mobile-filter-trigger" id="mobile-filter-trigger" type="button"
+              aria-expanded="false" aria-controls="filter-drawer-body" aria-label="Filter and sort destinations">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filter &amp; Sort</span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -149,13 +164,16 @@
                     aria-expanded="false" aria-controls="filter-drawer-body"
                     type="button">
               <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-              <span>Filters &amp; Sort</span>
+              <span>Filter &amp; Sort</span>
               <span class="filter-active-badge" id="filter-badge" aria-live="polite"></span>
               <i class="fa-solid fa-chevron-down filter-chevron" aria-hidden="true"></i>
             </button>
 
             <!-- Filter body (always visible on desktop, drawer on mobile) -->
             <div class="filter-body" id="filter-drawer-body">
+              <button class="filter-sheet-close" id="close-filter-sheet" type="button" aria-label="Close filters">
+                <span>Filter &amp; Sort</span><i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
 
               <!-- SCOPE SELECTOR -->
               <div class="filter-group filter-group--scope">
@@ -164,7 +182,7 @@
                   <input type="radio" id="scope-all"   name="scope" value="all"           class="scope-radio" checked>
                   <label for="scope-all"   class="scope-tab">All <span class="scope-count">24</span></label>
                   <input type="radio" id="scope-kenya" name="scope" value="kenya"         class="scope-radio">
-                  <label for="scope-kenya" class="scope-tab">Kenya <span class="scope-count">12</span></label>
+                  <label for="scope-kenya" class="scope-tab">Local (Kenya) <span class="scope-count">12</span></label>
                   <input type="radio" id="scope-intl"  name="scope" value="international" class="scope-radio">
                   <label for="scope-intl"  class="scope-tab">International <span class="scope-count">12</span></label>
                 </div>
@@ -189,17 +207,16 @@
 
               <div class="filter-divider"></div>
 
-              <!-- TRIP TYPE -->
+              <!-- TRAVEL CATEGORY -->
               <div class="filter-group">
-                <h4><i class="fa-solid fa-tag" aria-hidden="true"></i> Trip Type</h4>
+                <h4><i class="fa-solid fa-tag" aria-hidden="true"></i> Travel Categories</h4>
                 <div class="filter-checks">
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Adventure"><span>Adventure</span></label>
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Cultural"><span>Cultural</span></label>
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Relaxation"><span>Relaxation</span></label>
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Family"><span>Family</span></label>
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Solo"><span>Solo</span></label>
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Luxury"><span>Luxury</span></label>
-                  <label class="filter-check"><input type="checkbox" class="filter-type" value="Wildlife"><span>Wildlife</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="staycation"><span>Staycation</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="vacation"><span>Vacation</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="baycation"><span>Baycation</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="safaris"><span>Safaris</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="marine"><span>Marine</span></label>
+                  <label class="filter-check"><input type="checkbox" class="filter-type" value="city-tours"><span>City Tours</span></label>
                 </div>
               </div>
 
@@ -255,6 +272,12 @@
 
             <!-- Active filter chips -->
             <div class="active-chips-row" id="active-chips" role="list" aria-label="Active filters"></div>
+
+            <div class="mobile-trip-deck" id="mobile-trip-deck" aria-live="polite">
+              <div class="mobile-trip-card" id="mobile-trip-card"></div>
+              <div class="deck-progress" id="booking-deck-progress" aria-label="Destination position"></div>
+              <div class="deck-gesture-hint" id="booking-gesture-hint">↑ Next Trip <span>•</span> ←→ Category</div>
+            </div>
 
             <!-- Cards grid -->
             <div class="trip-grid" id="unified-trip-grid" role="list" aria-label="Destination cards">

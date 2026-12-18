@@ -245,7 +245,8 @@ footer{background:var(--navy);color:var(--text-light);text-align:center;padding:
    ============================================================ */
 .booking-prompt{display:none;}
 .hero-search-section,.hero-overlay,.cta-newsletter{display:none;}
-.modal-content{max-height:92vh;overflow:hidden;display:flex;flex-direction:column;}
+/* modal-content: flex column, max height, NOT overflow:hidden so sticky footer works */
+.modal-content { max-height: 92vh; overflow: visible; display: flex; flex-direction: column; }
 
 
 /* ============================================================
@@ -336,6 +337,7 @@ footer{background:var(--navy);color:var(--text-light);text-align:center;padding:
   box-shadow: var(--shadow-sm);
   padding: 20px;
 }
+.filter-sheet-close { display: none; }
 
 .filter-group { margin-bottom: 18px; }
 .filter-group:last-child { margin-bottom: 0; }
@@ -638,7 +640,7 @@ footer{background:var(--navy);color:var(--text-light);text-align:center;padding:
    ============================================================ */
 
 /* Tablet: stack sidebar above grid */
-@media (max-width: 1024px) {
+@media (max-width: 767px) {
   .destinations-layout {
     grid-template-columns: 1fr;
   }
@@ -670,7 +672,7 @@ footer{background:var(--navy);color:var(--text-light);text-align:center;padding:
 }
 
 /* Mobile */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .bk-destinations { padding: 48px 0 64px; }
   .dest-main .trip-grid { grid-template-columns: 1fr; }
   .trip-card-footer { flex-direction: column; align-items: flex-start; }
@@ -682,4 +684,253 @@ footer{background:var(--navy);color:var(--text-light);text-align:center;padding:
   .scope-tabs { flex-direction: row; gap: 6px; }
   .scope-tab { font-size: .72rem; padding: 7px 9px; }
   .trip-card-top-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* Mobile editorial two-axis deck */
+.mobile-deck-bar,
+.mobile-trip-deck { display: none; }
+
+@media (max-width: 767px) {
+  .bk-header { height: auto; }
+  .bk-header-inner { height: 60px; padding-inline: 16px; }
+  .bk-logo-img { width: 34px; height: 34px; }
+  .bk-logo-wordmark { font-size: .95rem; }
+  .bk-hero,
+  .dest-results-header { display: none; }
+  .mobile-deck-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px 10px;
+    min-width: 0;
+  }
+  .deck-category-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+    padding: 2px 1px 5px;
+    overscroll-behavior-x: contain;
+  }
+  .deck-category-pills::-webkit-scrollbar { display: none; }
+  .deck-category-pill {
+    flex: 0 0 auto;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: rgba(255,255,255,.04);
+    color: rgba(255,255,255,.76);
+    font: 600 .68rem var(--font-heading);
+    white-space: nowrap;
+    transition: color .2s, border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .deck-category-pill.is-active {
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 14px rgba(201,162,75,.22);
+    transform: scale(1.03);
+  }
+  .mobile-filter-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    border: 1px solid rgba(201,162,75,.6);
+    border-radius: 999px;
+    padding: 8px 10px;
+    color: var(--gold);
+    background: rgba(201,162,75,.08);
+    font: 600 .65rem var(--font-heading);
+    white-space: nowrap;
+  }
+  .bk-destinations { padding: 18px 0 48px; }
+  .dest-main .trip-grid { display: none; }
+  .mobile-trip-deck {
+    display: block;
+    position: relative;
+    padding: 0 0 28px;
+  }
+  .mobile-trip-card {
+    position: relative;
+    display: flex;
+    min-height: min(66svh, 620px);
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--navy) center / cover no-repeat;
+    box-shadow: 0 18px 48px rgba(7,27,51,.24);
+    color: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform .36s cubic-bezier(.22,.8,.25,1), opacity .3s ease;
+  }
+  .mobile-trip-card.is-transitioning { transform: translateY(-18px) scale(.97); opacity: .65; }
+  .mobile-trip-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,rgba(7,27,51,.12) 20%,rgba(7,27,51,.2) 42%,rgba(7,27,51,.94) 100%);
+  }
+  .deck-card-top {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    left: 16px;
+    right: 58px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .deck-category-badge {
+    padding: 6px 10px;
+    border: 1px solid rgba(201,162,75,.62);
+    border-radius: 999px;
+    background: rgba(7,27,51,.55);
+    color: #f0d99f;
+    font: 700 .62rem var(--font-heading);
+    letter-spacing: .04em;
+    backdrop-filter: blur(8px);
+  }
+  .deck-save-button {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.38);
+    border-radius: 50%;
+    background: rgba(7,27,51,.4);
+    color: #fff;
+    font-size: 1rem;
+    backdrop-filter: blur(8px);
+  }
+  .deck-save-button.is-saved { color: #f1c1c6; border-color: #f1c1c6; }
+  .deck-card-copy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 24px 24px 26px;
+  }
+  .deck-card-scope {
+    color: rgba(255,255,255,.76);
+    font: 600 .68rem var(--font-heading);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .deck-card-copy h3 {
+    margin: 8px 0 3px;
+    color: #fff;
+    font: 700 clamp(1.8rem,8vw,2.5rem)/1.03 var(--font-display);
+  }
+  .deck-card-location { color: rgba(255,255,255,.72); font-size: .82rem; }
+  .deck-card-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .deck-card-duration { color: rgba(255,255,255,.76); font-size: .72rem; }
+  .deck-card-price { display: block; color: var(--gold); font: 700 1.16rem var(--font-display); }
+  .deck-book-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 11px 15px;
+    background: var(--gold);
+    color: var(--midnight);
+    box-shadow: 0 0 22px rgba(201,162,75,.28);
+    font: 700 .72rem var(--font-heading);
+    white-space: nowrap;
+  }
+  .deck-progress {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    padding: 8px 6px;
+    border: 1px solid rgba(255,255,255,.26);
+    border-radius: 999px;
+    background: rgba(7,27,51,.58);
+    color: #fff;
+    font: 700 .66rem var(--font-heading);
+    writing-mode: vertical-rl;
+    backdrop-filter: blur(8px);
+  }
+  .deck-gesture-hint {
+    position: absolute;
+    z-index: 4;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    background: rgba(7,27,51,.62);
+    color: rgba(255,255,255,.84);
+    font: 500 .65rem var(--font-heading);
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    transition: opacity .35s ease;
+  }
+  .deck-gesture-hint span { color: var(--gold); padding-inline: 3px; }
+  .deck-gesture-hint.is-dismissed { opacity: 0; pointer-events: none; }
+  .mobile-filter-trigger { cursor: pointer; }
+  .filter-drawer-toggle { display: none; }
+  .filter-body { display: none; }
+  .filter-body.is-open {
+    position: fixed;
+    z-index: 1202;
+    inset: auto 0 0;
+    display: block;
+    max-height: 82dvh;
+    overflow-y: auto;
+    padding: 22px 22px calc(22px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: #fff;
+    box-shadow: 0 -18px 60px rgba(7,27,51,.28);
+    animation: filterSheetUp .24s ease-out;
+  }
+  .filter-sheet-close {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: -2px 0 18px;
+    padding: 0 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--midnight);
+    font: 700 .95rem var(--font-heading);
+    cursor: pointer;
+  }
+  .filter-sheet-close i { color: var(--text-muted); font-size: 1.15rem; }
+  body.filter-sheet-open { overflow: hidden; }
+  body.filter-sheet-open::before {
+    content: "";
+    position: fixed;
+    z-index: 1201;
+    inset: 0;
+    background: rgba(7,27,51,.55);
+  }
+  @keyframes filterSheetUp { from { transform: translateY(28px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-category-pill,
+  .mobile-trip-card,
+  .deck-gesture-hint { transition-duration: .01ms; }
 }
