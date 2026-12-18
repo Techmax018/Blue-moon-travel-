@@ -1,0 +1,534 @@
+[
+  {
+    "id": "mount-kenya-lodges",
+    "title": "Mount Kenya Trek",
+    "location": "Nanyuki, Kenya",
+    "description": "Summit Africa’s second-highest peak across dramatic moorlands, glacial valleys and rare alpine wildlife.",
+    "price": 68000,
+    "currency": "KES",
+    "duration": "4 Days / 3 Nights",
+    "durationDays": 4,
+    "image": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 124,
+    "scope": "Kenya",
+    "categories": [
+      "staycation"
+    ],
+    "tags": [
+      "adventure",
+      "solo"
+    ]
+  },
+  {
+    "id": "maasai-mara",
+    "title": "Maasai Mara Great Migration Safari",
+    "location": "Narok County, Kenya",
+    "description": "Witness the migration, track the Big Five and unwind at a luxury tented camp on the savannah.",
+    "price": 95000,
+    "currency": "KES",
+    "duration": "4 Days / 3 Nights",
+    "durationDays": 4,
+    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 216,
+    "scope": "Kenya",
+    "categories": [
+      "safaris"
+    ],
+    "tags": [
+      "wildlife",
+      "luxury",
+      "family"
+    ]
+  },
+  {
+    "id": "diani-beach",
+    "title": "Diani Beach Escape",
+    "location": "Kwale County, Kenya",
+    "description": "Pristine white sands, coral reefs, water sports and candlelit beach dinners on Kenya’s beautiful coast.",
+    "price": 64000,
+    "currency": "KES",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 189,
+    "scope": "Kenya",
+    "categories": [
+      "baycation"
+    ],
+    "tags": [
+      "relaxation",
+      "luxury",
+      "family"
+    ]
+  },
+  {
+    "id": "amboseli",
+    "title": "Amboseli Elephant Safari",
+    "location": "Kajiado County, Kenya",
+    "description": "Iconic elephant herds beneath Kilimanjaro at dawn, Maasai cultural visits and open savannah game drives.",
+    "price": 58000,
+    "currency": "KES",
+    "duration": "3 Days / 2 Nights",
+    "durationDays": 3,
+    "image": "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 152,
+    "scope": "Kenya",
+    "categories": [
+      "safaris"
+    ],
+    "tags": [
+      "wildlife",
+      "cultural"
+    ]
+  },
+  {
+    "id": "lake-naivasha",
+    "title": "Lake Naivasha & Hell’s Gate Cycling Tour",
+    "location": "Nakuru County, Kenya",
+    "description": "Cycle through Hell’s Gate, boat across flamingo-dotted Lake Naivasha and spot hippos at sunset.",
+    "price": 28000,
+    "currency": "KES",
+    "duration": "2 Days / 1 Night",
+    "durationDays": 2,
+    "image": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.7,
+    "reviews": 98,
+    "scope": "Kenya",
+    "categories": [
+      "staycation"
+    ],
+    "tags": [
+      "adventure",
+      "family",
+      "solo"
+    ]
+  },
+  {
+    "id": "lamu-island",
+    "title": "Lamu Island Cultural Retreat",
+    "location": "Lamu County, Kenya",
+    "description": "UNESCO World Heritage old town, dhow sailing, Swahili cuisine and car-free island tranquillity.",
+    "price": 82000,
+    "currency": "KES",
+    "duration": "4 Days / 3 Nights",
+    "durationDays": 4,
+    "image": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 117,
+    "scope": "Kenya",
+    "categories": [
+      "baycation",
+      "vacation"
+    ],
+    "tags": [
+      "cultural",
+      "relaxation",
+      "luxury"
+    ]
+  },
+  {
+    "id": "samburu",
+    "title": "Samburu National Reserve Expedition",
+    "location": "Samburu County, Kenya",
+    "description": "Track rare northern species in Kenya’s remote wilderness.",
+    "price": 76000,
+    "currency": "KES",
+    "duration": "3 Days / 2 Nights",
+    "durationDays": 3,
+    "image": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 87,
+    "scope": "Kenya",
+    "categories": [
+      "safaris"
+    ],
+    "tags": [
+      "wildlife",
+      "cultural"
+    ]
+  },
+  {
+    "id": "watamu-marine-park",
+    "title": "Watamu Marine Park & Reef Dive",
+    "location": "Kilifi County, Kenya",
+    "description": "Snorkel vibrant coral reefs, kayak through mangroves and explore a protected marine biosphere.",
+    "price": 52000,
+    "currency": "KES",
+    "duration": "4 Days / 3 Nights",
+    "durationDays": 4,
+    "image": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 143,
+    "scope": "Kenya",
+    "categories": [
+      "baycation",
+      "marine"
+    ],
+    "tags": [
+      "relaxation",
+      "adventure",
+      "family"
+    ]
+  },
+  {
+    "id": "tsavo-east-west",
+    "title": "Tsavo East & West Wilderness Safari",
+    "location": "Coast Province, Kenya",
+    "description": "Red elephants, lava flows, Lugard Falls and vast untamed bush in Kenya’s largest national park.",
+    "price": 71000,
+    "currency": "KES",
+    "duration": "4 Days / 3 Nights",
+    "durationDays": 4,
+    "image": "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 104,
+    "scope": "Kenya",
+    "categories": [
+      "safaris"
+    ],
+    "tags": [
+      "wildlife",
+      "adventure"
+    ]
+  },
+  {
+    "id": "lake-nakuru",
+    "title": "Lake Nakuru Flamingo & Rhino Tour",
+    "location": "Nakuru County, Kenya",
+    "description": "See rhinos roam freely and explore the Rift Valley’s remarkable lakeside wildlife.",
+    "price": 32000,
+    "currency": "KES",
+    "duration": "2 Days / 1 Night",
+    "durationDays": 2,
+    "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.7,
+    "reviews": 96,
+    "scope": "Kenya",
+    "categories": [
+      "safaris",
+      "staycation"
+    ],
+    "tags": [
+      "wildlife",
+      "family"
+    ]
+  },
+  {
+    "id": "kisumu-getaway",
+    "title": "Kisumu & Lake Victoria Getaway",
+    "location": "Kisumu County, Kenya",
+    "description": "Explore Lake Victoria, enjoy fresh lakefront flavours and discover Kisumu’s local culture.",
+    "price": 24000,
+    "currency": "KES",
+    "duration": "3 Days / 2 Nights",
+    "durationDays": 3,
+    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.6,
+    "reviews": 73,
+    "scope": "Kenya",
+    "categories": [
+      "staycation"
+    ],
+    "tags": [
+      "cultural",
+      "relaxation"
+    ]
+  },
+  {
+    "id": "nanyuki-ol-pejeta",
+    "title": "Nanyuki & Ol Pejeta Conservancy",
+    "location": "Laikipia County, Kenya",
+    "description": "Meet the last northern white rhinos, track chimpanzees and stay in a conservancy lodge.",
+    "price": 88000,
+    "currency": "KES",
+    "duration": "3 Days / 2 Nights",
+    "durationDays": 3,
+    "image": "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 112,
+    "scope": "Kenya",
+    "categories": [
+      "staycation",
+      "safaris"
+    ],
+    "tags": [
+      "wildlife",
+      "luxury"
+    ]
+  },
+  {
+    "id": "paris-escape",
+    "title": "Paris Escape",
+    "location": "Paris, France",
+    "description": "Art, grand boulevards and intimate evenings in the City of Light.",
+    "price": 2299,
+    "currency": "USD",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 205,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "city-tours"
+    ],
+    "tags": [
+      "cultural",
+      "luxury",
+      "solo"
+    ]
+  },
+  {
+    "id": "santorini",
+    "title": "Santorini Sunset Retreat",
+    "location": "Cyclades, Greece",
+    "description": "Cliffside suites, Aegean-blue horizons and a legendary island sunset.",
+    "price": 2799,
+    "currency": "USD",
+    "duration": "6 Days / 5 Nights",
+    "durationDays": 6,
+    "image": "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 171,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "baycation"
+    ],
+    "tags": [
+      "relaxation",
+      "luxury"
+    ]
+  },
+  {
+    "id": "dubai-luxury",
+    "title": "Dubai Luxury & Desert Safari",
+    "location": "Dubai, UAE",
+    "description": "Skyline stays, desert glamour and extraordinary dining in the Emirates.",
+    "price": 3199,
+    "currency": "USD",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 164,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "city-tours"
+    ],
+    "tags": [
+      "luxury",
+      "adventure",
+      "family"
+    ]
+  },
+  {
+    "id": "bali-retreat",
+    "title": "Bali Tropical Sanctuary",
+    "location": "Bali, Indonesia",
+    "description": "A lush island hideaway of private pools, rice terraces and wellness.",
+    "price": 1899,
+    "currency": "USD",
+    "duration": "7 Days / 6 Nights",
+    "durationDays": 7,
+    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 192,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "baycation"
+    ],
+    "tags": [
+      "relaxation",
+      "cultural",
+      "solo"
+    ]
+  },
+  {
+    "id": "maldives-villas",
+    "title": "Maldives Overwater Villas",
+    "location": "Maldives",
+    "description": "Overwater living, luminous lagoons and barefoot island luxury.",
+    "price": 4499,
+    "currency": "USD",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=85",
+    "rating": 5,
+    "reviews": 148,
+    "scope": "International",
+    "categories": [
+      "baycation",
+      "marine",
+      "vacation"
+    ],
+    "tags": [
+      "luxury",
+      "relaxation"
+    ]
+  },
+  {
+    "id": "swiss-alps",
+    "title": "Swiss Alps Scenic Express",
+    "location": "Zermatt, Switzerland",
+    "description": "Alpine air, mountain railways and timeless chalet hospitality.",
+    "price": 3599,
+    "currency": "USD",
+    "duration": "6 Days / 5 Nights",
+    "durationDays": 6,
+    "image": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 137,
+    "scope": "International",
+    "categories": [
+      "vacation"
+    ],
+    "tags": [
+      "adventure",
+      "luxury",
+      "cultural"
+    ]
+  },
+  {
+    "id": "kyoto-cultural-discovery",
+    "title": "Kyoto Cultural Discovery",
+    "location": "Kyoto, Japan",
+    "description": "Temple gardens, traditional streets and considered seasonal cuisine.",
+    "price": 2599,
+    "currency": "USD",
+    "duration": "7 Days / 6 Nights",
+    "durationDays": 7,
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 126,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "city-tours"
+    ],
+    "tags": [
+      "cultural",
+      "solo"
+    ]
+  },
+  {
+    "id": "cape-town-coastal-explorer",
+    "title": "Cape Town Coastal Explorer",
+    "location": "Cape Town, South Africa",
+    "description": "Ocean drives, mountain trails and a vibrant culinary scene.",
+    "price": 2199,
+    "currency": "USD",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 153,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "city-tours"
+    ],
+    "tags": [
+      "adventure",
+      "cultural",
+      "family"
+    ]
+  },
+  {
+    "id": "zanzibar-dhow-reef",
+    "title": "Zanzibar Spice & Beach Getaway",
+    "location": "Zanzibar, Tanzania",
+    "description": "Sail by traditional dhow to clear-water reefs and spice-scented shores.",
+    "price": 1699,
+    "currency": "USD",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 141,
+    "scope": "International",
+    "categories": [
+      "baycation",
+      "marine",
+      "vacation"
+    ],
+    "tags": [
+      "relaxation",
+      "cultural"
+    ]
+  },
+  {
+    "id": "victoria-falls-chobe",
+    "title": "Victoria Falls & Chobe Safari",
+    "location": "Zimbabwe & Botswana",
+    "description": "Pair the thunder of the falls with a river safari among elephants.",
+    "price": 3299,
+    "currency": "USD",
+    "duration": "4 Days / 3 Nights",
+    "durationDays": 4,
+    "image": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.9,
+    "reviews": 109,
+    "scope": "International",
+    "categories": [
+      "safaris",
+      "vacation"
+    ],
+    "tags": [
+      "wildlife",
+      "adventure"
+    ]
+  },
+  {
+    "id": "istanbul-cappadocia",
+    "title": "Istanbul & Cappadocia Hot Air Balloons",
+    "location": "Türkiye",
+    "description": "A journey from the Bosphorus to Cappadocia’s extraordinary valleys.",
+    "price": 2399,
+    "currency": "USD",
+    "duration": "6 Days / 5 Nights",
+    "durationDays": 6,
+    "image": "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 132,
+    "scope": "International",
+    "categories": [
+      "vacation",
+      "city-tours"
+    ],
+    "tags": [
+      "cultural",
+      "adventure"
+    ]
+  },
+  {
+    "id": "cairo-nile-cruise",
+    "title": "Cairo Pyramids & Nile Cruise",
+    "location": "Cairo & Luxor, Egypt",
+    "description": "Ancient wonders, an elegant Nile voyage and the energy of Cairo.",
+    "price": 1999,
+    "currency": "USD",
+    "duration": "5 Days / 4 Nights",
+    "durationDays": 5,
+    "image": "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=85",
+    "rating": 4.8,
+    "reviews": 118,
+    "scope": "International",
+    "categories": [
+      "city-tours",
+      "marine",
+      "vacation"
+    ],
+    "tags": [
+      "cultural",
+      "family"
+    ]
+  }
+]

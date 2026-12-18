@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+pydantic-settings>=2.7,<3
+supabase>=2.15,<3
+pwdlib[argon2]>=0.2,<1
+PyJWT[crypto]>=2.10,<3
+email-validator>=2.2,<3
+uvicorn[standard]>=0.34,<1
