@@ -1,1 +1,1 @@
-"""Trading Alchemy Engine backend package."""
+"""BlueMoon Travels API package."""

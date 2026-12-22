@@ -1,94 +1,71 @@
-# BlueMoon Travel - MERN Backend
+# BlueMoon Travels API
 
-This is the backend API for the BlueMoon Travel booking platform built with Node.js, Express, and MongoDB.
+FastAPI service for the BlueMoon Travels frontend. Supabase credentials stay on
+the server; the browser only calls this API.
 
-## Project Structure
+## Local development
 
+1. Create a Supabase project and apply `supabase/migrations/0001_bluemoon.sql`.
+2. Copy `.env.example` to `.env` and set the project URL, publishable key, and
+   server-only secret key.
+3. Install and start the API:
+
+   ```sh
+   python -m venv .venv
+   . .venv/bin/activate
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8008
+   ```
+
+4. Set `VITE_API_URL=http://127.0.0.1:8008` in the frontend's local
+   `.env.development.local` and run `npm run dev -- --port 5173` from
+   `frontend/`.
+
+The API health endpoint is `/api/health`; interactive API documentation is
+available at `/docs`.
+
+## Public API
+
+- `GET /api/v1/destinations`
+- `GET /api/v1/destinations/{id-or-slug}`
+- `GET /api/v1/packages`
+- `GET /api/v1/packages/{id-or-slug}`
+- `GET /api/v1/gallery`
+- `GET /api/v1/testimonials`
+- `POST /api/v1/contact`
+
+Authenticated endpoints use Supabase Auth bearer tokens. Booking creation
+calculates the price from the published package in the database; it never
+accepts a frontend-supplied total.
+
+The first administrator must be promoted manually after registering in Supabase
+Auth, for example:
+
+```sql
+update public.profiles
+set role = 'super_admin'
+where email = 'your-admin-email@example.com';
 ```
-backend/
-├── config/           # Configuration files (database, environment)
-├── models/           # Mongoose models (User, Destination, Booking)
-├── controllers/      # Controller logic for each model
-├── routes/           # Express routes
-├── middleware/       # Custom middleware (authentication, etc.)
-└── server.js         # Main server file
-```
 
-## Installation
+The migration creates public image buckets. Until a protected media-upload API
+is added, upload catalogue images through the Supabase dashboard and save their
+public URLs in the corresponding records.
 
-1. Install dependencies:
-```bash
-npm install
-```
+## Render and Vercel
 
-2. Create a `.env` file in the root directory:
-```
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/bluemoon-travel
-JWT_SECRET=your_jwt_secret_key_change_in_production
-NODE_ENV=development
-```
+The Render blueprint in the repository deploys `backend/` as a Python service.
+Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and
+`ALLOWED_ORIGINS` in Render's environment settings. Add the exact production
+Vercel origin to `ALLOWED_ORIGINS`. Never put `SUPABASE_SECRET_KEY` or PayHero
+credentials in Vercel/frontend variables.
 
-3. Make sure MongoDB is running on your system.
+In Vercel, set the public build variable `VITE_API_URL` to the Render API
+origin, for example `https://blue-moon-travel-1.onrender.com`.
 
-## Available Scripts
+## Incomplete external configuration
 
-### Development Mode
-```bash
-npm run dev
-```
-Starts the server with nodemon (auto-reload on file changes)
-
-### Production Mode
-```bash
-npm start
-```
-Starts the server normally
-
-## API Endpoints
-
-### Destinations
-- `GET /api/destinations` - Get all destinations
-- `GET /api/destinations/:id` - Get a single destination
-- `POST /api/destinations` - Create a new destination
-- `PUT /api/destinations/:id` - Update a destination
-- `DELETE /api/destinations/:id` - Delete a destination
-
-### Bookings
-- `GET /api/bookings` - Get all bookings
-- `GET /api/bookings/:id` - Get a single booking
-- `GET /api/bookings/user/:userId` - Get bookings for a user
-- `POST /api/bookings` - Create a new booking
-- `PUT /api/bookings/:id` - Update a booking
-- `PUT /api/bookings/:id/cancel` - Cancel a booking
-- `DELETE /api/bookings/:id` - Delete a booking
-
-### Health Check
-- `GET /api/health` - Check if server is running
-
-## Models
-
-### User
-- name, email, password, phone, address, profileImage, isAdmin, timestamps
-
-### Destination
-- name, description, country, city, price, duration, image, rating, highlights, activities, bestTimeToVisit, maxGroupSize, isAvailable, timestamps
-
-### Booking
-- userId, destinationId, startDate, endDate, numberOfTravelers, totalPrice, status, specialRequests, paymentStatus, paymentMethod, timestamps
-
-## Next Steps
-
-1. Uncomment route imports in `server.js` once you're ready to use them
-2. Implement User authentication routes and controller
-3. Add middleware for protected routes
-4. Implement payment integration
-5. Add input validation for all endpoints
-6. Set up error handling and logging
-
-## Environment Variables
-
-- `PORT` - Server port (default: 5000)
-- `MONGO_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret key for JWT tokens
-- `NODE_ENV` - Environment (development/production)
+Booking and catalogue APIs are implemented. PayHero STK Push and webhook
+processing remain disabled until the merchant account, provider API contract,
+and callback-verification details are configured and verified. Card and bank
+payments are not simulated. Supabase migrations must be applied to the intended
+project before the service can report database readiness.

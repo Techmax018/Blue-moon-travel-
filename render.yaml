@@ -2,22 +2,16 @@ services:
   - type: web
     name: bluemoon-travels-api
     runtime: python
-    rootDir: Blue-moon-travel-/backend
+    rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
+    healthCheckPath: /api/health
     envVars:
-      - key: APP_ENV
-        value: production
-      - key: COOKIE_SECURE
-        value: "true"
-      - key: COOKIE_SAMESITE
-        value: none
       - key: ALLOWED_ORIGINS
-        value: https://blue-moon-travel.vercel.app,http://localhost:5173,http://127.0.0.1:4173
+        value: https://blue-moon-travel.vercel.app
       - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false
-      - key: JWT_SECRET
-        generateValue: true
