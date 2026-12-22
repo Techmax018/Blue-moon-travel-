@@ -5,7 +5,10 @@ the server; the browser only calls this API.
 
 ## Local development
 
-1. Create a Supabase project and apply `supabase/migrations/0001_bluemoon.sql`.
+1. Apply `supabase/migrations/0001_bluemoon.sql` in the Supabase SQL Editor.
+   The migration preserves legacy booking/payment rows and adds the columns
+   needed by this API. Existing bookings are not automatically assigned a
+   package; their new `package_id` remains null until you map them.
 2. Copy `.env.example` to `.env` and set the project URL, publishable key, and
    server-only secret key.
 3. Install and start the API:

@@ -119,3 +119,16 @@ def test_booking_amount_cannot_be_supplied_by_the_client():
 def test_booking_and_admin_data_require_authentication():
     assert client.get("/api/v1/bookings/me").status_code == 401
     assert client.get("/api/v1/admin/overview").status_code == 401
+
+
+def test_production_vercel_origin_passes_cors_preflight():
+    response = client.options(
+        "/api/v1/packages",
+        headers={
+            "Origin": "https://blue-moon-travel.vercel.app",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://blue-moon-travel.vercel.app"

@@ -74,7 +74,8 @@ create table if not exists public.package_images (
 
 create table if not exists public.bookings (
   id uuid primary key default gen_random_uuid(),
-  booking_reference text not null unique default ('BM-' || upper(encode(gen_random_bytes(5), 'hex'))),
+  booking_reference text not null unique default ('BM-' || upper(replace(gen_random_uuid()::text, '-', ''))),
+  reference text unique,
   user_id uuid not null references public.profiles(id),
   package_id uuid not null references public.packages(id),
   start_date date not null,
@@ -93,6 +94,67 @@ create table if not exists public.bookings (
   check (end_date >= start_date),
   unique (user_id, idempotency_key)
 );
+
+alter table public.bookings add column if not exists booking_reference text;
+alter table public.bookings add column if not exists reference text;
+alter table public.bookings add column if not exists package_id uuid;
+alter table public.bookings add column if not exists idempotency_key text;
+alter table public.bookings alter column booking_reference
+  set default ('BM-' || upper(replace(gen_random_uuid()::text, '-', '')));
+alter table public.bookings alter column reference
+  set default ('BM-' || upper(replace(gen_random_uuid()::text, '-', '')));
+
+with reference_counts as (
+  select id, reference, count(*) over (partition by reference) as reference_count
+  from public.bookings
+)
+update public.bookings as booking
+set booking_reference = case
+  when reference_counts.reference is not null and reference_counts.reference_count = 1
+    then reference_counts.reference
+  else 'BM-' || upper(replace(gen_random_uuid()::text, '-', ''))
+end
+from reference_counts
+where booking.id = reference_counts.id
+  and (booking.booking_reference is null or btrim(booking.booking_reference) = '');
+
+with ranked_keys as (
+  select
+    id,
+    row_number() over (partition by user_id, idempotency_key order by created_at, id) as duplicate_number
+  from public.bookings
+)
+update public.bookings as booking
+set idempotency_key = 'legacy-' || booking.id::text
+from ranked_keys
+where booking.id = ranked_keys.id
+  and (
+    booking.idempotency_key is null
+    or btrim(booking.idempotency_key) = ''
+    or ranked_keys.duplicate_number > 1
+  );
+
+alter table public.bookings alter column booking_reference set not null;
+alter table public.bookings alter column idempotency_key set not null;
+create unique index if not exists bookings_booking_reference_uidx
+  on public.bookings (booking_reference);
+create unique index if not exists bookings_user_idempotency_key_uidx
+  on public.bookings (user_id, idempotency_key);
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conrelid = 'public.bookings'::regclass
+      and conname = 'bookings_package_id_fkey'
+  ) then
+    alter table public.bookings
+      add constraint bookings_package_id_fkey
+      foreign key (package_id) references public.packages(id);
+  end if;
+end;
+$$;
 
 create table if not exists public.booking_travelers (
   id uuid primary key default gen_random_uuid(),
@@ -116,6 +178,20 @@ create table if not exists public.payments (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.payments add column if not exists user_id uuid;
+alter table public.payments add column if not exists amount numeric(12, 2);
+alter table public.payments add column if not exists amount_minor bigint;
+
+update public.payments as payment
+set user_id = booking.user_id
+from public.bookings as booking
+where payment.booking_id = booking.id
+  and payment.user_id is null;
+
+update public.payments
+set amount = amount_minor::numeric / 100
+where amount is null and amount_minor is not null;
 
 create table if not exists public.payment_transactions (
   id uuid primary key default gen_random_uuid(),
@@ -223,6 +299,15 @@ create trigger on_auth_user_created
 after insert or update of email on auth.users
 for each row execute procedure public.handle_new_auth_user();
 
+insert into public.profiles (id, email, full_name)
+select
+  id,
+  coalesce(email, ''),
+  coalesce(raw_user_meta_data ->> 'full_name', '')
+from auth.users
+on conflict (id) do update
+set email = excluded.email, updated_at = now();
+
 create or replace function public.has_staff_role()
 returns boolean
 language sql
@@ -267,6 +352,7 @@ declare
   selected_package public.packages%rowtype;
   created_booking public.bookings%rowtype;
   traveler_count integer;
+  booking_reference_value text := 'BM-' || upper(replace(gen_random_uuid()::text, '-', ''));
 begin
   if p_user_id is null or jsonb_typeof(p_travelers) <> 'array' then
     raise exception 'Invalid booking details';
@@ -288,13 +374,13 @@ begin
   end if;
 
   insert into public.bookings (
-    user_id, package_id, start_date, end_date, number_of_travelers,
+    booking_reference, reference, user_id, package_id, start_date, end_date, number_of_travelers,
     total_price, currency, special_requests, idempotency_key, status
   )
   values (
-    p_user_id, p_package_id, p_start_date, p_end_date, traveler_count,
+    booking_reference_value, booking_reference_value, p_user_id, p_package_id, p_start_date, p_end_date, traveler_count,
     selected_package.price * traveler_count, selected_package.currency,
-    p_special_requests, p_idempotency_key, 'awaiting_payment'
+    p_special_requests, p_idempotency_key, 'pending'
   )
   on conflict (user_id, idempotency_key) do update
     set idempotency_key = excluded.idempotency_key
