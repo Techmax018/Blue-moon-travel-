@@ -22,6 +22,7 @@ def get_supabase() -> Client:
 
 
 def get_auth_client() -> Client:
-    if not settings.supabase_url or not settings.supabase_anon_key:
+    api_key = settings.supabase_secret_key or settings.supabase_anon_key
+    if not settings.supabase_url or not api_key:
         raise HTTPException(status_code=503, detail="Supabase Auth is not configured on the backend.")
-    return create_client(settings.supabase_url, settings.supabase_anon_key)
+    return create_client(settings.supabase_url, api_key)

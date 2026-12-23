@@ -5,13 +5,21 @@ the server; the browser only calls this API.
 
 ## Local development
 
-1. Apply `supabase/migrations/0001_bluemoon.sql` in the Supabase SQL Editor.
+1. Copy `.env.example` to `.env` and set the project URL and server-only secret
+   key. The publishable key is optional for this server-side API.
+2. In Supabase **Project Settings → Database → Connection string**, copy the
+   URI for the `postgres` database role and put it in `SUPABASE_DB_URL` in
+   `backend/.env`. This is the database password, not the Supabase API secret.
+3. Apply and verify the schema from `backend/`:
+
+   ```sh
+   python scripts/apply_migration.py
+   ```
+
    The migration preserves legacy booking/payment rows and adds the columns
    needed by this API. Existing bookings are not automatically assigned a
    package; their new `package_id` remains null until you map them.
-2. Copy `.env.example` to `.env` and set the project URL, publishable key, and
-   server-only secret key.
-3. Install and start the API:
+4. Install and start the API:
 
    ```sh
    python -m venv .venv
@@ -20,7 +28,7 @@ the server; the browser only calls this API.
    uvicorn app.main:app --reload --host 127.0.0.1 --port 8008
    ```
 
-4. Set `VITE_API_URL=http://127.0.0.1:8008` in the frontend's local
+5. Set `VITE_API_URL=http://127.0.0.1:8008` in the frontend's local
    `.env.development.local` and run `npm run dev -- --port 5173` from
    `frontend/`.
 
@@ -61,6 +69,9 @@ Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and
 `ALLOWED_ORIGINS` in Render's environment settings. Add the exact production
 Vercel origin to `ALLOWED_ORIGINS`. Never put `SUPABASE_SECRET_KEY` or PayHero
 credentials in Vercel/frontend variables.
+
+`SUPABASE_DB_URL` is needed only by the one-time local migration script. Do not
+add it to Render or Vercel.
 
 In Vercel, set the public build variable `VITE_API_URL` to the Render API
 origin, for example `https://blue-moon-travel-1.onrender.com`.

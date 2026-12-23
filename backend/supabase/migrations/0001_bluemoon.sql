@@ -522,3 +522,5 @@ drop policy if exists "staff_manage_travel_images" on storage.objects;
 create policy "staff_manage_travel_images" on storage.objects for all to authenticated
 using (bucket_id in ('destinations', 'packages', 'gallery', 'testimonials') and public.has_staff_role())
 with check (bucket_id in ('destinations', 'packages', 'gallery', 'testimonials') and public.has_staff_role());
+
+notify pgrst, 'reload schema';

@@ -3,6 +3,7 @@ from types import SimpleNamespace
 from fastapi.testclient import TestClient
 
 from app.api.v1 import catalog, contact
+from app.core import database
 from app.core.security import get_current_user
 from app.main import app
 
@@ -132,3 +133,28 @@ def test_production_vercel_origin_passes_cors_preflight():
 
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == "https://blue-moon-travel.vercel.app"
+
+
+def test_auth_client_prefers_server_key_when_publishable_key_is_invalid(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(
+        database,
+        "settings",
+        SimpleNamespace(
+            supabase_url="https://example.supabase.co",
+            supabase_secret_key="server-only-key",
+            supabase_anon_key="invalid-publishable-key",
+        ),
+    )
+    monkeypatch.setattr(
+        database,
+        "create_client",
+        lambda url, key: captured.update(url=url, key=key) or object(),
+    )
+
+    database.get_auth_client()
+
+    assert captured == {
+        "url": "https://example.supabase.co",
+        "key": "server-only-key",
+    }
