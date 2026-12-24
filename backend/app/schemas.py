@@ -49,6 +49,30 @@ class BookingRequest(BaseModel):
         return self
 
 
+class PaymentInitiateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    booking_id: UUID
+    phone_number: str = Field(min_length=9, max_length=20, pattern=r"^[+0-9 ()-]+$")
+
+
+class PayHeroCallbackDetails(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    User_Reference: str = Field(min_length=1, max_length=100)
+    Transaction_Reference: str | None = Field(default=None, max_length=160)
+    MPESA_Reference: str | None = Field(default=None, max_length=80)
+    Amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+
+
+class PayHeroCallbackRequest(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    status: bool | str
+    response: PayHeroCallbackDetails
+    sent_at: str | None = Field(default=None, max_length=100)
+
+
 class DestinationInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

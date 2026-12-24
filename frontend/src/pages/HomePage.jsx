@@ -115,6 +115,18 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+            {featured.length === 3 && (
+              <div className="featured-standard">
+                <span className="featured-standard-divider" />
+                <span className="featured-standard-label">THE BLUEMOON STANDARD</span>
+                <p className="featured-standard-quote">
+                  “The finest journeys aren't rushed through checklists. They are shaped around quiet mornings, unhurried coastlines, and the stories you carry home.”
+                </p>
+                <p className="featured-standard-detail">
+                  Every itinerary is curated with hand-picked stays, seamless transfers, and transparent pricing across 25 Kenyan and 25 international destinations.
+                </p>
+              </div>
+            )}
           </div>
           </>
         )}

@@ -24,6 +24,13 @@ class Settings:
         os.getenv("SUPABASE_SECRET_KEY")
         or os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
     )
+    payhero_basic_auth_token: str = os.getenv("PAYHERO_BASIC_AUTH_TOKEN", "").strip()
+    payhero_channel_id: str = os.getenv("PAYHERO_CHANNEL_ID", "").strip()
+    payhero_callback_url: str = os.getenv("PAYHERO_CALLBACK_URL", "").strip()
+    payhero_return_url: str = os.getenv(
+        "PAYHERO_RETURN_URL",
+        "https://blue-moon-travel.vercel.app/payment",
+    ).strip()
     allowed_origins: list[str] = field(init=False)
 
     def __post_init__(self):

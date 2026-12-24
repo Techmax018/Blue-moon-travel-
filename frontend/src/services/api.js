@@ -88,10 +88,11 @@ export const api = {
     const result = await request('/v1/auth/me')
     return result?.data
   },
-  createBooking: async (details) => {
+  createBooking: async (details, idempotencyKey) => {
     const result = await request('/v1/bookings', {
       method: 'POST',
       body: JSON.stringify(details),
+      headers: { 'Idempotency-Key': idempotencyKey },
     })
     return result?.data
   },
@@ -100,11 +101,17 @@ export const api = {
     return result?.data
   },
   initiatePayment: async (details) => {
+    const { idempotencyKey, ...payload } = details
     const result = await request('/v1/payments/initiate', {
       method: 'POST',
-      body: JSON.stringify(details),
+      body: JSON.stringify(payload),
+      headers: { 'Idempotency-Key': idempotencyKey },
     })
-    return result
+    return result?.data
+  },
+  paymentForBooking: async (bookingId) => {
+    const result = await request(`/v1/payments/booking/${encodeURIComponent(bookingId)}`)
+    return result?.data
   },
 }
 

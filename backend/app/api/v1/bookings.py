@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from httpx import HTTPError
 from postgrest.exceptions import APIError
@@ -79,11 +81,19 @@ def list_my_bookings(user=Depends(get_current_user)):
 @router.get("/{reference}")
 def get_booking(reference: str, user=Depends(get_current_user)):
     try:
-        result = (
+        query = (
             get_supabase()
             .table("bookings")
             .select("*, package:packages(name, slug, featured_image_url), travelers:booking_travelers(*)")
-            .eq("booking_reference", reference)
+        )
+        try:
+            booking_id = str(UUID(reference))
+        except ValueError:
+            query = query.eq("booking_reference", reference)
+        else:
+            query = query.eq("id", booking_id)
+        result = (
+            query
             .eq("user_id", user["id"])
             .maybe_single()
             .execute()

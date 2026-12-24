@@ -169,6 +169,49 @@ def test_sample_packages_cannot_be_booked(monkeypatch):
     assert not fake.booking_rpc_called
 
 
+def test_booking_detail_accepts_the_booking_uuid_used_by_checkout(monkeypatch):
+    class BookingLookup:
+        def __init__(self):
+            self.filters = []
+
+        def select(self, fields):
+            return self
+
+        def eq(self, field, value):
+            self.filters.append((field, value))
+            return self
+
+        def maybe_single(self):
+            return self
+
+        def execute(self):
+            return SimpleNamespace(data={"id": booking_id, "booking_reference": "BM-TEST"})
+
+    class BookingLookupSupabase:
+        def __init__(self):
+            self.query = BookingLookup()
+
+        def table(self, table_name):
+            assert table_name == "bookings"
+            return self.query
+
+    booking_id = "c0a80101-0000-4000-8000-000000000001"
+    fake = BookingLookupSupabase()
+    monkeypatch.setattr(bookings, "get_supabase", lambda: fake)
+    app.dependency_overrides[get_current_user] = lambda: {
+        "id": "c0a80101-0000-4000-8000-000000000002",
+        "email": "traveller@example.com",
+        "role": "customer",
+    }
+    try:
+        response = client.get(f"/api/v1/bookings/{booking_id}")
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    assert ("id", booking_id) in fake.query.filters
+
+
 def test_booking_and_admin_data_require_authentication():
     assert client.get("/api/v1/bookings/me").status_code == 401
     assert client.get("/api/v1/admin/overview").status_code == 401

@@ -2,6 +2,7 @@ services:
   - type: web
     name: bluemoon-travels-api
     runtime: python
+    plan: 0.5c-512mb
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -13,3 +14,11 @@ services:
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false
+      - key: PAYHERO_BASIC_AUTH_TOKEN
+        sync: false
+      - key: PAYHERO_CHANNEL_ID
+        sync: false
+      - key: PAYHERO_CALLBACK_URL
+        value: https://blue-moon-travel-1.onrender.com/api/v1/payments/callback
+      - key: PAYHERO_RETURN_URL
+        value: https://blue-moon-travel.vercel.app/payment

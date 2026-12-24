@@ -28,6 +28,10 @@ the server; the browser only calls this API.
    obsolete sample listings and publishes the supplied package rates.
    Enquiries still require availability and final arrangements to be confirmed
    by BlueMoon.
+   After the catalog migration, apply
+   `supabase/migrations/0004_payhero_mpesa.sql` to add PayHero payment
+   idempotency and verified-settlement functions. The local migration script
+   applies only `0001_bluemoon.sql`.
 4. Install and start the API:
 
    ```sh
@@ -78,6 +82,10 @@ and license.
 ## Render and Vercel
 
 The Render blueprint in the repository deploys `backend/` as a Python service.
+It assigns the API to Render's paid `0.5c-512mb` plan so it stays running.
+Render Free web services spin down after 15 minutes without traffic and can
+take about a minute to wake; syncing this plan change may increase your Render
+bill.
 Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and
 `ALLOWED_ORIGINS` in Render's environment settings. Add the exact production
 Vercel origin to `ALLOWED_ORIGINS`. Never put `SUPABASE_SECRET_KEY` or PayHero
@@ -89,10 +97,29 @@ add it to Render or Vercel.
 In Vercel, set the public build variable `VITE_API_URL` to the Render API
 origin, for example `https://blue-moon-travel-1.onrender.com`.
 
-## Incomplete external configuration
+## PayHero M-Pesa checkout
 
-Booking and catalogue APIs are implemented. PayHero STK Push and webhook
-processing remain disabled until the merchant account, provider API contract,
-and callback-verification details are configured and verified. Card and bank
-payments are not simulated. Supabase migrations must be applied to the intended
-project before the service can report database readiness.
+Apply migration `0004_payhero_mpesa.sql` after the travel catalog migration.
+Configure these variables in Render's backend service environment:
+
+- `PAYHERO_BASIC_AUTH_TOKEN`: the newly rotated PayHero Basic Auth token. Do not
+  reuse a token exposed in a screenshot or send credentials through chat.
+- `PAYHERO_CHANNEL_ID`: the M-Pesa channel ID from PayHero's Payment Channels
+  page; this is not the account ID.
+- `PAYHERO_CALLBACK_URL`:
+  `https://blue-moon-travel-1.onrender.com/api/v1/payments/callback`
+- `PAYHERO_RETURN_URL`: `https://blue-moon-travel.vercel.app/payment`
+
+The return URL is the customer-facing payment/status page; STK Push does not
+redirect the browser. The booking page navigates there with the authenticated
+booking ID. PayHero's callback is only a reconciliation signal: the API checks
+the transaction status with PayHero and compares its transaction reference,
+external booking reference, provider, amount, and KES currency before settling
+the booking. A callback or browser message alone never marks a booking paid.
+Never place PayHero credentials in Vercel or frontend environment variables.
+Card and bank payments are not enabled.
+
+Registration may require email verification, depending on Supabase Auth
+settings. The traveler must verify the account and sign in before creating a
+booking. Only published, non-sample package records from the live database are
+eligible for checkout; built-in catalogue fallback entries remain browse-only.
