@@ -19,6 +19,10 @@ the server; the browser only calls this API.
    The migration preserves legacy booking/payment rows and adds the columns
    needed by this API. Existing bookings are not automatically assigned a
    package; their new `package_id` remains null until you map them.
+   To add the 25 Kenya and 25 international sample journeys, apply
+   `supabase/migrations/0002_sample_catalog.sql` after the base migration in
+   the Supabase SQL Editor. The sample listings are enquiry-only, and the
+   booking API rejects them until real offers replace the examples.
 4. Install and start the API:
 
    ```sh
@@ -61,6 +65,10 @@ where email = 'your-admin-email@example.com';
 The migration creates public image buckets. Until a protected media-upload API
 is added, upload catalogue images through the Supabase dashboard and save their
 public URLs in the corresponding records.
+
+The sample catalog's optimized CC0 images are served from the frontend at
+`/assets/images/catalog/`; `photo-sources.json` records each source, caption,
+and license.
 
 ## Render and Vercel
 

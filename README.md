@@ -17,6 +17,14 @@ The API is not ready to serve live data until Supabase credentials are set and
 checkout is disabled until the merchant API and signed callback flow are
 implemented and verified.
 
+To publish the 25 Kenya and 25 international sample journeys, apply
+`backend/supabase/migrations/0002_sample_catalog.sql` after `0001_bluemoon.sql`
+in the intended Supabase project. The migration adds clearly marked,
+enquiry-only sample listings and gallery records; all 50 optimized photos and
+their CC0 source records are in
+`frontend/public/assets/images/catalog/`. Sample prices are indicative, and the
+booking API rejects sample packages.
+
 ## Deployments
 
 - Vercel: the root `vercel.json` builds `frontend/`; set `VITE_API_URL` to the

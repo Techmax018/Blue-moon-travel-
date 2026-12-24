@@ -62,6 +62,7 @@ class DestinationInput(BaseModel):
     hero_image_url: str | None = Field(default=None, max_length=2048)
     gallery_images: list[str] = Field(default_factory=list, max_length=30)
     is_published: bool = False
+    is_sample: bool = False
 
 
 class DestinationPatch(BaseModel):
@@ -77,6 +78,7 @@ class DestinationPatch(BaseModel):
     hero_image_url: str | None = Field(default=None, max_length=2048)
     gallery_images: list[str] | None = Field(default=None, max_length=30)
     is_published: bool | None = None
+    is_sample: bool | None = None
 
 
 class PackageInput(BaseModel):
@@ -99,6 +101,7 @@ class PackageInput(BaseModel):
     is_available: bool = True
     is_featured: bool = False
     is_published: bool = False
+    is_sample: bool = False
 
 
 class PackagePatch(BaseModel):
@@ -121,6 +124,7 @@ class PackagePatch(BaseModel):
     is_available: bool | None = None
     is_featured: bool | None = None
     is_published: bool | None = None
+    is_sample: bool | None = None
 
 
 class ContactStatusUpdate(BaseModel):

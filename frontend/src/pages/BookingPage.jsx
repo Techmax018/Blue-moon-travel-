@@ -91,6 +91,11 @@ export default function BookingPage() {
         Tell us what you have in mind. We’ll show what we can confirm and make any missing booking requirements clear.
       </PageIntro>
       {error && <Notice tone="error" onRetry={reload}>{error}</Notice>}
+      {destination?.isSample && (
+        <p className="sample-notice" role="note">
+          This is an illustrative sample journey with an indicative price. This form sends an enquiry only; the package cannot be booked until BlueMoon confirms the details.
+        </p>
+      )}
       <div className="booking-layout">
         <section className="booking-form-panel">
           {!loading && !error && packages.length === 0 && (
@@ -118,7 +123,9 @@ export default function BookingPage() {
                 <select id="destination" value={destination?.id || ''} onChange={(event) => { selectDestination(event.target.value); setValidation('') }} required>
                   <option value="">Choose a published package</option>
                   {packages.map((item) => (
-                    <option value={item.id} key={item.id}>{item.name}{item.region ? ` · ${item.region}` : ''}</option>
+                    <option value={item.id} key={item.id}>
+                      {item.name}{item.region ? ` · ${item.region}` : ''}{item.isSample ? ' · SAMPLE' : ''}
+                    </option>
                   ))}
                 </select>
               </Field>
@@ -161,7 +168,11 @@ export default function BookingPage() {
               <div className="review-row"><span>Lead traveller</span><strong>{form.name}</strong></div>
               <div className="review-row"><span>Contact</span><strong>{form.email} · {form.phone}</strong></div>
               {form.requests && <div className="review-row"><span>Special requests</span><strong>{form.requests}</strong></div>}
-              <div className="price-disclaimer"><CircleHelp size={17} /><span>Final package price and currency are not available until confirmed by the travel catalogue. No price has been estimated here.</span></div>
+              <div className="price-disclaimer"><CircleHelp size={17} /><span>
+                {destination?.isSample
+                  ? 'This sample package and its indicative price are not a confirmed offer. Sending this enquiry does not create a booking or payment; our team must confirm the itinerary, availability, and final price.'
+                  : 'Final package price and currency are not available until confirmed by the travel catalogue. No price has been estimated here.'}
+              </span></div>
               <Notice tone="info">
                 {submitted
                   ? 'Your enquiry has been received. This is not a confirmed booking; our team will contact you about availability and final pricing.'
@@ -182,7 +193,7 @@ export default function BookingPage() {
         <aside className="booking-aside">
           <span className="eyebrow">A LITTLE CLARITY</span>
           <h2>Good plans start with good information.</h2>
-          <p>We’ll only show catalogue details returned by the travel service. Prices, package availability, and payment currency need to be confirmed before a booking can be placed.</p>
+          <p>We’ll only show catalogue details returned by the travel service. Sample packages are enquiry-only; itinerary, availability, final price, and payment currency must be confirmed before booking.</p>
           {destination && <div className="booking-preview">
             <img src={destination.image} alt="" />
             <div><span className="eyebrow">YOUR SELECTION</span><strong>{destination.name}</strong><span>{destination.region || destination.category}</span></div>

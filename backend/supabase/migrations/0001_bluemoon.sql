@@ -99,6 +99,10 @@ alter table public.bookings add column if not exists booking_reference text;
 alter table public.bookings add column if not exists reference text;
 alter table public.bookings add column if not exists package_id uuid;
 alter table public.bookings add column if not exists idempotency_key text;
+alter table public.bookings add column if not exists destination_id text;
+alter table public.bookings add column if not exists destination_name text;
+alter table public.bookings add column if not exists destination_location text;
+alter table public.bookings add column if not exists total_amount_minor bigint;
 alter table public.bookings alter column booking_reference
   set default ('BM-' || upper(replace(gen_random_uuid()::text, '-', '')));
 alter table public.bookings alter column reference
@@ -350,6 +354,7 @@ set search_path = public, pg_temp
 as $$
 declare
   selected_package public.packages%rowtype;
+  selected_destination public.destinations%rowtype;
   created_booking public.bookings%rowtype;
   traveler_count integer;
   booking_reference_value text := 'BM-' || upper(replace(gen_random_uuid()::text, '-', ''));
@@ -373,14 +378,25 @@ begin
     raise exception 'Traveler count exceeds package limit';
   end if;
 
+  select * into selected_destination
+  from public.destinations
+  where id = selected_package.destination_id;
+  if not found then
+    raise exception 'Package destination is missing';
+  end if;
+
   insert into public.bookings (
-    booking_reference, reference, user_id, package_id, start_date, end_date, number_of_travelers,
-    total_price, currency, special_requests, idempotency_key, status
+    booking_reference, reference, user_id, package_id, destination_id, destination_name,
+    destination_location, start_date, end_date, number_of_travelers, total_price,
+    total_amount_minor, currency, special_requests, idempotency_key, status, payment_status
   )
   values (
-    booking_reference_value, booking_reference_value, p_user_id, p_package_id, p_start_date, p_end_date, traveler_count,
-    selected_package.price * traveler_count, selected_package.currency,
-    p_special_requests, p_idempotency_key, 'pending'
+    booking_reference_value, booking_reference_value, p_user_id, p_package_id,
+    selected_package.destination_id::text, selected_destination.name,
+    coalesce(selected_destination.location, selected_destination.city, selected_destination.country),
+    p_start_date, p_end_date, traveler_count, selected_package.price * traveler_count,
+    round(selected_package.price * traveler_count * 100)::bigint, selected_package.currency,
+    p_special_requests, p_idempotency_key, 'pending', 'pending'
   )
   on conflict (user_id, idempotency_key) do update
     set idempotency_key = excluded.idempotency_key

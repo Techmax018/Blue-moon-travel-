@@ -18,7 +18,26 @@ def create_booking(
     if not idempotency_key or len(idempotency_key) > 100:
         raise HTTPException(status_code=400, detail="A valid Idempotency-Key header is required.")
     try:
-        result = get_supabase().rpc(
+        supabase = get_supabase()
+        package_result = (
+            supabase
+            .table("packages")
+            .select("is_sample")
+            .eq("id", str(payload.package_id))
+            .maybe_single()
+            .execute()
+        )
+    except (APIError, HTTPError) as error:
+        raise HTTPException(status_code=503, detail="Unable to verify the selected package.") from error
+    if not package_result.data:
+        raise HTTPException(status_code=404, detail="Package not found.")
+    if package_result.data.get("is_sample"):
+        raise HTTPException(
+            status_code=409,
+            detail="Sample packages cannot be booked. Contact the travel team for a current quote.",
+        )
+    try:
+        result = supabase.rpc(
             "create_travel_booking",
             {
                 "p_user_id": user["id"],

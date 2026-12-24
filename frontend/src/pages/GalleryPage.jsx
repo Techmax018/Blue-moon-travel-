@@ -82,7 +82,7 @@ export default function GalleryPage() {
   return (
     <div className="page-wrap gallery-page">
       <PageIntro eyebrow="THE DESTINATION EDIT" title={<>Find your <em>somewhere.</em></>}>
-        Browse destinations currently published in the live catalogue. Package details and pricing appear only when supplied by the travel service.
+        Browse destinations currently published in the catalogue. Sample listings and illustrative photographs are marked; confirm travel details and availability with BlueMoon.
       </PageIntro>
       {error && <Notice tone="error" onRetry={reload}>{error}</Notice>}
 
@@ -145,8 +145,12 @@ export default function GalleryPage() {
                     if (info.offset.x > 65) chooseDestination(Math.max(activeIndex - 1, 0))
                   }}
                 >
-                  <img src={active.image} alt={active.name} />
+                  <img
+                    src={active.image}
+                    alt={active.isSample ? `Illustrative travel photo for ${active.name}` : active.name}
+                  />
                   <div className="stage-shade" />
+                  {active.isSample && <span className="sample-badge">SAMPLE</span>}
                   <span className="stage-count">{String(activeIndex + 1).padStart(2, '0')} <i /> {String(visible.length).padStart(2, '0')}</span>
                   <div className="stage-copy">
                     <span className="eyebrow">{active.category} {active.region ? `· ${active.region}` : ''}</span>
@@ -188,7 +192,9 @@ export default function GalleryPage() {
                 {!Number.isFinite(active.price) && <div><span>Availability</span><strong>Ask us to plan</strong></div>}
               </div>
               <p className="availability-note">
-                {active.price === null || !active.duration
+                {active.isSample
+                  ? 'Sample destination and illustrative photo only. Confirm current itinerary, availability, and price with the travel team.'
+                  : active.price === null || !active.duration
                   ? 'A priced package has not been published for this destination. Contact us for current options.'
                   : active.currency
                     ? 'Package details and final pricing are confirmed by the travel team.'
@@ -228,7 +234,7 @@ export default function GalleryPage() {
       )}
       <div className="catalog-footnote">
         <span className="eyebrow">A NOTE ON AVAILABILITY</span>
-        <p>Only destinations returned by the live catalogue are shown as available. Package pricing and availability must be confirmed before booking.</p>
+        <p>Only destinations returned by the catalogue are shown. Sample listings and their photos are illustrative; package pricing and availability must be confirmed before booking.</p>
       </div>
     </div>
   )

@@ -59,7 +59,7 @@ export default function HomePage() {
       <section className="section-block featured-section" id="discover">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">LIVE TRAVEL PACKAGES</span>
+            <span className="eyebrow">FEATURED TRAVEL IDEAS</span>
             <h2>Journeys that stay<br /><em>with you.</em></h2>
           </div>
           <Link className="text-link" to="/packages">See all journeys <ArrowRight size={16} /></Link>
@@ -83,6 +83,12 @@ export default function HomePage() {
           </div>
         )}
         {!loading && featured.length > 0 && (
+          <>
+          {featured.some((item) => item.isSample) && (
+            <p className="sample-notice" role="note">
+              These are sample journeys with indicative prices and illustrative photos. Confirm details and availability with BlueMoon; sample listings cannot be booked online.
+            </p>
+          )}
           <div className={`featured-grid featured-grid-count-${featured.length}`}>
             {featured.map((destination, index) => (
               <Link
@@ -90,7 +96,12 @@ export default function HomePage() {
                 to={`/booking?destination=${encodeURIComponent(destination.id)}`}
                 key={destination.id}
               >
-                <img src={destination.image} alt={destination.name} loading="lazy" />
+                <img
+                  src={destination.image}
+                  alt={destination.isSample ? `Illustrative travel photo for ${destination.name}` : destination.name}
+                  loading="lazy"
+                />
+                {destination.isSample && <span className="sample-badge">SAMPLE</span>}
                 <span className="featured-number">{String(index + 1).padStart(2, '0')}</span>
                 <div className="featured-card-caption">
                   <span>{destination.region || destination.category}</span>
@@ -98,6 +109,8 @@ export default function HomePage() {
                   <span className="featured-price">
                     {destination.price === null
                       ? 'Price on request'
+                      : destination.isSample
+                        ? `Indicative ${formatMoney(destination.price, destination.currency)}`
                       : destination.currency
                         ? `From ${formatMoney(destination.price, destination.currency)}`
                         : `${destination.price.toLocaleString()} · currency not specified`}
@@ -107,6 +120,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          </>
         )}
       </section>
 

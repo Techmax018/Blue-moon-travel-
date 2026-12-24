@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
 
-from app.api.v1 import catalog, contact
+from app.api.v1 import bookings, catalog, contact
 from app.core import database
 from app.core.security import get_current_user
 from app.main import app
@@ -115,6 +115,58 @@ def test_booking_amount_cannot_be_supplied_by_the_client():
         app.dependency_overrides.clear()
 
     assert response.status_code == 422
+
+
+def test_sample_packages_cannot_be_booked(monkeypatch):
+    class SamplePackageQuery:
+        def select(self, fields):
+            return self
+
+        def eq(self, *args):
+            return self
+
+        def maybe_single(self):
+            return self
+
+        def execute(self):
+            return SimpleNamespace(data={"is_sample": True})
+
+    class SamplePackageSupabase:
+        def __init__(self):
+            self.booking_rpc_called = False
+
+        def table(self, table_name):
+            assert table_name == "packages"
+            return SamplePackageQuery()
+
+        def rpc(self, *args, **kwargs):
+            self.booking_rpc_called = True
+            raise AssertionError("Sample package booking must stop before the RPC.")
+
+    fake = SamplePackageSupabase()
+    monkeypatch.setattr(bookings, "get_supabase", lambda: fake)
+    app.dependency_overrides[get_current_user] = lambda: {
+        "id": "c0a80101-0000-4000-8000-000000000002",
+        "email": "traveller@example.com",
+        "role": "customer",
+    }
+    try:
+        response = client.post(
+            "/api/v1/bookings",
+            json={
+                "package_id": "c0a80101-0000-4000-8000-000000000001",
+                "start_date": "2099-01-01",
+                "end_date": "2099-01-03",
+                "travelers": [{"full_name": "A Traveller"}],
+            },
+            headers={"Idempotency-Key": "sample-package-test"},
+        )
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 409
+    assert "Sample packages cannot be booked" in response.json()["detail"]
+    assert not fake.booking_rpc_called
 
 
 def test_booking_and_admin_data_require_authentication():

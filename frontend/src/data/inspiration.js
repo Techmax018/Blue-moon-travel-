@@ -68,6 +68,7 @@ export function normalizeDestination(record) {
     price: Number.isFinite(parsedPrice) ? parsedPrice : null,
     currency: typeof record.currency === 'string' ? record.currency : null,
     available: record.is_available !== false && record.isAvailable !== false,
+    isSample: record.is_sample === true || record.isSample === true,
     isInspiration: false,
   }
 }
