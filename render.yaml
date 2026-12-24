@@ -14,11 +14,8 @@ services:
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false
-      - key: PAYHERO_BASIC_AUTH_TOKEN
-        sync: false
-      - key: PAYHERO_CHANNEL_ID
-        sync: false
       - key: PAYHERO_CALLBACK_URL
         value: https://blue-moon-travel-1.onrender.com/api/v1/payments/callback
       - key: PAYHERO_RETURN_URL
         value: https://blue-moon-travel.vercel.app/payment
+      - fromGroup: PAYHERO
