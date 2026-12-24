@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
+    "@vercel/speed-insights": "^2.1.1",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",

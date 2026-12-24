@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import SiteLayout from './components/SiteLayout'
 import { LoadingState } from './components/States'
 
@@ -34,22 +35,25 @@ function PageMotion({ children }) {
 export default function App() {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
-        <Route element={<SiteLayout />}>
-          <Route index element={<PageMotion><Suspense fallback={<LoadingState />}><HomePage /></Suspense></PageMotion>} />
-          <Route path="gallery" element={<PageMotion><Suspense fallback={<LoadingState />}><GalleryPage /></Suspense></PageMotion>} />
-          <Route path="packages" element={<PageMotion><Suspense fallback={<LoadingState />}><PackagesPage /></Suspense></PageMotion>} />
-          <Route path="booking" element={<PageMotion><Suspense fallback={<LoadingState />}><BookingPage /></Suspense></PageMotion>} />
-          <Route path="payment" element={<PageMotion><Suspense fallback={<LoadingState />}><PaymentPage /></Suspense></PageMotion>} />
-          <Route path="booking/success" element={<PageMotion><Suspense fallback={<LoadingState />}><ConfirmationPage /></Suspense></PageMotion>} />
-          <Route path="about" element={<PageMotion><Suspense fallback={<LoadingState />}><AboutPage /></Suspense></PageMotion>} />
-          <Route path="contact" element={<PageMotion><Suspense fallback={<LoadingState />}><ContactPage /></Suspense></PageMotion>} />
-          <Route path="bookings" element={<PageMotion><Suspense fallback={<LoadingState />}><BookingsPage /></Suspense></PageMotion>} />
-          <Route path="profile" element={<PageMotion><Suspense fallback={<LoadingState />}><ProfilePage /></Suspense></PageMotion>} />
-          <Route path="*" element={<PageMotion><Suspense fallback={<LoadingState />}><NotFoundPage /></Suspense></PageMotion>} />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+    <>
+      <AnimatePresence mode="wait" initial={false}>
+        <Routes location={location} key={location.pathname}>
+          <Route element={<SiteLayout />}>
+            <Route index element={<PageMotion><Suspense fallback={<LoadingState />}><HomePage /></Suspense></PageMotion>} />
+            <Route path="gallery" element={<PageMotion><Suspense fallback={<LoadingState />}><GalleryPage /></Suspense></PageMotion>} />
+            <Route path="packages" element={<PageMotion><Suspense fallback={<LoadingState />}><PackagesPage /></Suspense></PageMotion>} />
+            <Route path="booking" element={<PageMotion><Suspense fallback={<LoadingState />}><BookingPage /></Suspense></PageMotion>} />
+            <Route path="payment" element={<PageMotion><Suspense fallback={<LoadingState />}><PaymentPage /></Suspense></PageMotion>} />
+            <Route path="booking/success" element={<PageMotion><Suspense fallback={<LoadingState />}><ConfirmationPage /></Suspense></PageMotion>} />
+            <Route path="about" element={<PageMotion><Suspense fallback={<LoadingState />}><AboutPage /></Suspense></PageMotion>} />
+            <Route path="contact" element={<PageMotion><Suspense fallback={<LoadingState />}><ContactPage /></Suspense></PageMotion>} />
+            <Route path="bookings" element={<PageMotion><Suspense fallback={<LoadingState />}><BookingsPage /></Suspense></PageMotion>} />
+            <Route path="profile" element={<PageMotion><Suspense fallback={<LoadingState />}><ProfilePage /></Suspense></PageMotion>} />
+            <Route path="*" element={<PageMotion><Suspense fallback={<LoadingState />}><NotFoundPage /></Suspense></PageMotion>} />
+          </Route>
+        </Routes>
+      </AnimatePresence>
+      <SpeedInsights />
+    </>
   )
 }
