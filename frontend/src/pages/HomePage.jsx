@@ -14,7 +14,7 @@ const collections = [
 ]
 
 export default function HomePage() {
-  const { packages, loading, source, error, reload } = usePackages()
+  const { packages, loading, usingFallback, retrying, reload } = usePackages()
   const { testimonials, loading: testimonialsLoading, error: testimonialsError, reload: reloadTestimonials } = useTestimonials()
   const selectedPackages = packages.filter((item) => item.is_featured)
   const featured = (selectedPackages.length ? selectedPackages : packages).slice(0, 3)
@@ -64,21 +64,17 @@ export default function HomePage() {
           </div>
           <Link className="text-link" to="/packages">See all journeys <ArrowRight size={16} /></Link>
         </div>
-        {error && <Notice tone="error" onRetry={reload}>{error}</Notice>}
+        {usingFallback && !loading && (
+          <button className="catalog-retry-pill" type="button" onClick={reload} disabled={retrying}>
+            {retrying ? 'Checking live prices…' : 'Retry live catalogue'}
+          </button>
+        )}
         {loading && <div className="loading-state" role="status">Loading published journeys…</div>}
-        {!loading && source === 'api' && featured.length === 0 && (
+        {!loading && featured.length === 0 && (
           <div className="empty-panel">
             <span className="eyebrow">CATALOGUE UPDATE</span>
             <h2>No published journeys yet.</h2>
             <p>Our team can help you explore options while the online catalogue is being updated.</p>
-            <Link className="button button-outline" to="/contact">Talk to our team</Link>
-          </div>
-        )}
-        {!loading && source !== 'api' && (
-          <div className="empty-panel">
-            <span className="eyebrow">CATALOGUE UNAVAILABLE</span>
-            <h2>Let’s plan this together.</h2>
-            <p>We can’t show live journeys until the travel catalogue is available.</p>
             <Link className="button button-outline" to="/contact">Talk to our team</Link>
           </div>
         )}

@@ -19,10 +19,15 @@ the server; the browser only calls this API.
    The migration preserves legacy booking/payment rows and adds the columns
    needed by this API. Existing bookings are not automatically assigned a
    package; their new `package_id` remains null until you map them.
-   To add the 25 Kenya and 25 international sample journeys, apply
-   `supabase/migrations/0002_sample_catalog.sql` after the base migration in
-   the Supabase SQL Editor. The sample listings are enquiry-only, and the
-   booking API rejects them until real offers replace the examples.
+   To publish 50 destinations (25 in Kenya and 25 international) and 51
+   journey options, apply `supabase/migrations/0003_verified_travel_catalog.sql`
+   in the Supabase SQL Editor after the base migration. The additional option
+   is a fly-in Maasai Mara package alongside the road journey. The migration
+   can replace the earlier sample catalog if `0002_sample_catalog.sql` was
+   applied; it also works directly after the base migration. It unpublishes
+   obsolete sample listings and publishes the supplied package rates.
+   Enquiries still require availability and final arrangements to be confirmed
+   by BlueMoon.
 4. Install and start the API:
 
    ```sh

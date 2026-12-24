@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useBookingContext } from '../context/BookingContext'
 import { usePackages } from '../hooks/usePackages'
 import { Notice, PageIntro } from '../components/States'
-import { api } from '../services/api'
+import { api, formatMoney } from '../services/api'
 
 const blankTraveler = { name: '', email: '', phone: '', country: '', requests: '' }
 const steps = ['Journey', 'Your details', 'Review']
@@ -26,7 +26,7 @@ export default function BookingPage() {
   const [submitError, setSubmitError] = useState('')
   const destinationId = params.get('destination') || selectedDestinationId
   const destination = useMemo(
-    () => packages.find((item) => item.id === destinationId),
+    () => packages.find((item) => item.id === destinationId || item.slug === destinationId),
     [packages, destinationId],
   )
 
@@ -39,8 +39,8 @@ export default function BookingPage() {
 
   function continueToDetails(event) {
     event.preventDefault()
-    if (!destination || !destination.id?.match(/^[a-f\d-]{36}$/i)) {
-      setValidation('Choose a destination published in the live catalogue before continuing.')
+    if (!destination) {
+      setValidation('Choose a journey from the travel collection before continuing.')
       return
     }
     if (!dates.startDate || !dates.endDate || new Date(dates.endDate) < new Date(dates.startDate)) {
@@ -71,7 +71,8 @@ export default function BookingPage() {
         email: form.email,
         phone: form.phone,
         message: [
-          `Package enquiry: ${destination?.name || 'BlueMoon journey'}`,
+          `Package enquiry: ${destination?.packageName || destination?.name || 'BlueMoon journey'}`,
+          `Per-person sharing price: ${formatMoney(destination?.price, destination?.currency)}`,
           `Travel dates: ${dates.startDate} to ${dates.endDate}`,
           `Travellers: ${dates.travelers}`,
           `Special requests: ${form.requests || 'None'}`,
@@ -91,11 +92,6 @@ export default function BookingPage() {
         Tell us what you have in mind. We’ll show what we can confirm and make any missing booking requirements clear.
       </PageIntro>
       {error && <Notice tone="error" onRetry={reload}>{error}</Notice>}
-      {destination?.isSample && (
-        <p className="sample-notice" role="note">
-          This is an illustrative sample journey with an indicative price. This form sends an enquiry only; the package cannot be booked until BlueMoon confirms the details.
-        </p>
-      )}
       <div className="booking-layout">
         <section className="booking-form-panel">
           {!loading && !error && packages.length === 0 && (
@@ -121,10 +117,10 @@ export default function BookingPage() {
               <div className="form-heading"><span className="eyebrow">STEP 01</span><h2>Where will you go?</h2></div>
               <Field label="Destination" id="destination">
                 <select id="destination" value={destination?.id || ''} onChange={(event) => { selectDestination(event.target.value); setValidation('') }} required>
-                  <option value="">Choose a published package</option>
+                  <option value="">Choose a journey</option>
                   {packages.map((item) => (
                     <option value={item.id} key={item.id}>
-                      {item.name}{item.region ? ` · ${item.region}` : ''}{item.isSample ? ' · SAMPLE' : ''}
+                      {item.packageName || item.name}{item.region ? ` · ${item.region}` : ''}
                     </option>
                   ))}
                 </select>
@@ -169,9 +165,8 @@ export default function BookingPage() {
               <div className="review-row"><span>Contact</span><strong>{form.email} · {form.phone}</strong></div>
               {form.requests && <div className="review-row"><span>Special requests</span><strong>{form.requests}</strong></div>}
               <div className="price-disclaimer"><CircleHelp size={17} /><span>
-                {destination?.isSample
-                  ? 'This sample package and its indicative price are not a confirmed offer. Sending this enquiry does not create a booking or payment; our team must confirm the itinerary, availability, and final price.'
-                  : 'Final package price and currency are not available until confirmed by the travel catalogue. No price has been estimated here.'}
+                {destination && `${formatMoney(destination.price, destination.currency)} per person sharing. `}
+                Sending this enquiry does not create a confirmed booking or initiate payment.
               </span></div>
               <Notice tone="info">
                 {submitted
@@ -193,7 +188,7 @@ export default function BookingPage() {
         <aside className="booking-aside">
           <span className="eyebrow">A LITTLE CLARITY</span>
           <h2>Good plans start with good information.</h2>
-          <p>We’ll only show catalogue details returned by the travel service. Sample packages are enquiry-only; itinerary, availability, final price, and payment currency must be confirmed before booking.</p>
+          <p>The listed rate is per person sharing. This form sends a journey enquiry; our team confirms dates, availability, and final arrangements before a booking is confirmed.</p>
           {destination && <div className="booking-preview">
             <img src={destination.image} alt="" />
             <div><span className="eyebrow">YOUR SELECTION</span><strong>{destination.name}</strong><span>{destination.region || destination.category}</span></div>

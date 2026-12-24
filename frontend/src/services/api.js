@@ -3,9 +3,9 @@ const API_BASE_URL = (
 ).replace(/\/+$/, '')
 const REQUEST_TIMEOUT_MS = 15000
 
-async function request(path, options = {}) {
+async function request(path, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
   const controller = new AbortController()
-  const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+  const timeout = window.setTimeout(() => controller.abort(), timeoutMs)
   const token = localStorage.getItem('authToken')
 
   try {
@@ -52,7 +52,7 @@ export const api = {
     return result?.data
   },
   packages: async () => {
-    const result = await request('/v1/packages')
+    const result = await request('/v1/packages', {}, 10000)
     if (!Array.isArray(result?.data)) {
       throw new Error('The travel packages returned an invalid response.')
     }
@@ -110,7 +110,7 @@ export const api = {
 
 export function formatMoney(amount, currency = 'KES') {
   if (!Number.isFinite(Number(amount))) return 'Price on request'
-  return new Intl.NumberFormat('en-KE', {
+  return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'en-KE', {
     style: 'currency',
     currency,
     maximumFractionDigits: 0,
