@@ -41,8 +41,9 @@ the server; the browser only calls this API.
    uvicorn app.main:app --reload --host 127.0.0.1 --port 8008
    ```
 
-5. Set `VITE_API_URL=http://127.0.0.1:8008` in the frontend's local
-   `.env.development.local` and run `npm run dev -- --port 5173` from
+5. Set `VITE_API_URL=http://127.0.0.1:8008`,
+   `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` in the frontend's
+   local `.env.development.local`, then run `npm run dev -- --port 5173` from
    `frontend/`.
 
 The API health endpoint is `/api/health`; interactive API documentation is
@@ -94,8 +95,16 @@ credentials in Vercel/frontend variables.
 `SUPABASE_DB_URL` is needed only by the one-time local migration script. Do not
 add it to Render or Vercel.
 
-In Vercel, set the public build variable `VITE_API_URL` to the Render API
-origin, for example `https://blue-moon-travel-1.onrender.com`.
+In Vercel, set the public build variables `VITE_API_URL` to the Render API
+origin, `VITE_SUPABASE_URL` to the Supabase project URL, and
+`VITE_SUPABASE_PUBLISHABLE_KEY` to the project's publishable key. These are
+public frontend configuration values; never expose `SUPABASE_SECRET_KEY` or
+PayHero credentials.
+
+In Supabase **Authentication → URL Configuration**, set the Site URL to
+`https://blue-moon-travel.vercel.app` and add
+`https://blue-moon-travel.vercel.app/**` to the allowed Redirect URLs. Keep
+localhost redirect URLs only if they are needed for local development.
 
 ## PayHero M-Pesa checkout
 

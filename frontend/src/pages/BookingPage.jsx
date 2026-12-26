@@ -88,7 +88,7 @@ export default function BookingPage() {
         setAuthInfo(authResult?.message || 'Verify your email, then sign in before continuing to checkout.')
         return
       }
-      localStorage.setItem('authToken', token)
+      await api.persistAuthSession(authResult.data)
       setValidation('')
       setStep(2)
     } catch (requestError) {

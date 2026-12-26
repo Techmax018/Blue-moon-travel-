@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
     "@tanstack/react-query": "^5.108.9",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.468.0",

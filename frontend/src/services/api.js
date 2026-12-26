@@ -1,3 +1,5 @@
+import { getAccessToken, persistAuthSession } from '../lib/supabase'
+
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || 'https://blue-moon-travel-1.onrender.com'
 ).replace(/\/+$/, '')
@@ -6,9 +8,9 @@ const REQUEST_TIMEOUT_MS = 15000
 async function request(path, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
   const controller = new AbortController()
   const timeout = window.setTimeout(() => controller.abort(), timeoutMs)
-  const token = localStorage.getItem('authToken')
 
   try {
+    const token = await getAccessToken()
     const response = await fetch(`${API_BASE_URL}/api${path}`, {
       ...options,
       signal: controller.signal,
@@ -84,6 +86,7 @@ export const api = {
     method: 'POST',
     body: JSON.stringify(details),
   }),
+  persistAuthSession,
   me: async () => {
     const result = await request('/v1/auth/me')
     return result?.data
