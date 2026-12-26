@@ -1,29 +1,117 @@
-import { ArrowUpRight, Mail, MapPin, Phone, ShieldAlert } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, ShieldAlert } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Notice, PageIntro } from '../components/States'
 import { api } from '../services/api'
+import founderPhoto from '../../../public/founderphoto.jpeg'
+
+function StoryRow({ number, eyebrow, title, image, alt, shape, reverse = false, badge, children }) {
+  const [imageUnavailable, setImageUnavailable] = useState(false)
+
+  return (
+    <motion.section
+      className={`about-story-row${reverse ? ' about-story-row--reverse' : ''}`}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.65, ease: 'easeOut' }}
+    >
+      <div className={`about-story-visual about-story-visual--${shape} group`}>
+        <span className="about-story-glow" aria-hidden="true" />
+        <div className={`about-story-frame about-story-frame--${shape}`}>
+          {imageUnavailable
+            ? <div className="about-story-fallback"><span>BLUEMOON TRAVELS</span></div>
+            : <img src={image} alt={alt} loading="lazy" onError={() => setImageUnavailable(true)} />}
+          {badge && <span className="about-founder-badge">{badge}</span>}
+        </div>
+      </div>
+      <div className="about-story-copy">
+        <span className="eyebrow">{number ? `${number} — ` : ''}{eyebrow}</span>
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </motion.section>
+  )
+}
 
 export function AboutPage() {
   return (
-    <div className="page-wrap info-page">
+    <div className="page-wrap info-page about-page">
       <PageIntro eyebrow="OUR STORY" title={<>A little more <em>meaning.</em></>}>
-        BlueMoonJourneys is here to make it easier to discover the places, people, and moments that make a journey your own.
+        Rooted in Eldoret, Kenya, BlueMoon brings thoughtful planning and a local point of view to journeys close to home and around the world.
       </PageIntro>
-      <div className="about-editorial">
-        <img src="/assets/images/Adventure%20Trails.jpg" alt="A trail through a wide open landscape" />
-        <div>
-          <span className="eyebrow">ROOTED IN ELDORET, KENYA</span>
-          <h2>Every trip should feel as <em>unique as you are.</em></h2>
-          <p>Our passion is to craft personalized adventures that lead you to discover remarkable landscapes and immerse yourself in diverse cultures. We believe the best travel starts with listening—to what you love, how you like to move, and what you hope to remember.</p>
-          <p>From Kenya’s open horizons to the cities and coastlines beyond, we’re here to help turn your travel dreams into a thoughtful plan.</p>
-          <Link className="text-link" to="/contact">Tell us what you’re dreaming of <ArrowUpRight size={16} /></Link>
-        </div>
+      <div className="about-story-list">
+        <StoryRow
+          eyebrow="MEET THE FOUNDER"
+          title={<>Every destination begins with a <em>story.</em></>}
+          image={founderPhoto}
+          alt="Max Njuguna, founder and curator of BlueMoon Travels"
+          shape="founder"
+          badge="Max Njuguna · Founder & Curator"
+        >
+          <p>I’m Max Njuguna, founder of BlueMoon Travels. I started the company with a simple belief: planning a meaningful trip should feel as considered as the journey itself.</p>
+          <p>Too often, putting together a safari, a quiet stretch of coast, or an overseas escape means juggling scattered details and uncertain prices. BlueMoon brings those pieces together with clear information, seamless digital planning, and hand-picked journeys.</p>
+          <p>Rooted in Kenya and curious about the wider world, we pair local perspective with carefully selected international escapes—so travellers can spend less time coordinating and more time looking forward to the moments that stay.</p>
+        </StoryRow>
+
+        <StoryRow
+          number="01"
+          eyebrow="THE SPARK"
+          title={<>A better way to <em>begin.</em></>}
+          image="/assets/images/catalog/maasai-mara-safari.webp"
+          alt="Golden light over the Maasai Mara savanna"
+          shape="spark"
+          reverse
+        >
+          <p>The idea was simple: booking a dream escape across Kenya or abroad should feel as inspiring as the trip itself. We set out to make the first step clear, considered, and full of possibility.</p>
+        </StoryRow>
+
+        <StoryRow
+          number="02"
+          eyebrow="ROOTED IN KENYA"
+          title={<>A home ground with <em>endless horizons.</em></>}
+          image="/assets/images/catalog/diani-beach-holiday.webp"
+          alt="Indian Ocean coastline at Diani Beach"
+          shape="kenya"
+        >
+          <p>We began with 25 hand-picked Kenyan gems—from the Mara plains and northern frontiers to the easy rhythm of the coast. Each one is chosen to make the variety and depth of home easier to discover.</p>
+        </StoryRow>
+
+        <StoryRow
+          number="03"
+          eyebrow="GOING GLOBAL"
+          title={<>The world, thoughtfully <em>within reach.</em></>}
+          image="/assets/images/catalog/santorini-sunset-escape.webp"
+          alt="Whitewashed Santorini buildings above the Aegean Sea"
+          shape="global"
+          reverse
+        >
+          <p>Our horizons now reach 25 curated international escapes, with transparent USD pricing and clear inclusions. From a city break to an island pause, the details are there before you go.</p>
+        </StoryRow>
+
+        <StoryRow
+          number="04"
+          eyebrow="THE BLUEMOON STANDARD"
+          title={<>Thoughtful details, from first click to <em>return flight.</em></>}
+          image="/assets/images/catalog/seychelles-island-escape.webp"
+          alt="A quiet tropical coastline at a Seychelles island resort"
+          shape="standard"
+        >
+          <p>Seamless booking, M-Pesa &amp; card readiness, and personal concierge support from your first click to the return flight.</p>
+        </StoryRow>
       </div>
-      <section className="about-values">
-        <article><span>01</span><h3>Curiosity first</h3><p>We start with the traveller, not a template.</p></article>
-        <article><span>02</span><h3>Considered details</h3><p>Good planning makes room for the unexpected.</p></article>
-        <article><span>03</span><h3>Open horizons</h3><p>Local experiences and faraway places belong in the same story.</p></article>
+
+      <section className="about-location-strip" aria-label="BlueMoon Travels contact information">
+        <div className="about-location-details">
+          <span className="eyebrow">ROOTED IN ELDORET, KENYA</span>
+          <div className="about-location-links">
+            <span><MapPin size={16} /> Eldoret, Kenya</span>
+            <a href="tel:+254703161031"><Phone size={16} /> +254 (703) 161-031</a>
+            <a href="mailto:info@bluemoonjourneys.com"><Mail size={16} /> info@bluemoonjourneys.com</a>
+          </div>
+        </div>
+        <Link className="button button-gold" to="/gallery">Explore 50 Curated Journeys <ArrowRight size={16} /></Link>
       </section>
     </div>
   )
